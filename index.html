@@ -613,13 +613,8 @@ html:not(.reading) .main{height:calc(100vh - 16px);height:calc(100dvh - 16px);mi
 
 /* ───────── more about me ───────── */
 .cs[data-case=more]{--li:var(--accent);--te:var(--accent)}
-.ma-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:clamp(32px,6vw,80px);align-items:center;padding:28px 4px 40px}
-.ma-hero h1{margin:0 0 24px;font-size:clamp(60px,9vw,124px);line-height:1}
-.ma-hero p{margin:0;max-width:18em;font-size:clamp(20px,2.1vw,27px);line-height:1.4;color:var(--ink2)}
-.ma-hero figure,.ma-pic{margin:0}
-.ma-hero img,.ma-pic img{display:block;width:100%;height:auto;border-radius:16px}
-.ma-hero figcaption,.ma-pic figcaption{margin-top:10px;font-size:12.5px;color:var(--ink3)}
-.ma-pic{margin:30px 0 8px}
+/* the scrapbook opens the page; this title is for screen readers */
+.ma-h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .cs[data-case=more] .cs-meta{border-top:1px solid var(--line);padding-inline:0}
 .cs-sec.sb{position:relative;overflow:hidden;margin-top:28px;padding:clamp(64px,8vw,110px) clamp(20px,5vw,72px);border-radius:28px;--sb:#FAF2E3;background:var(--sb);color:#1B1613}
 .sb-way{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -727,8 +722,6 @@ html:not(.reading) .main{height:calc(100vh - 16px);height:calc(100dvh - 16px);mi
 .ma-links>*{padding:9px 16px;border:1px solid var(--line2);border-radius:999px;font-size:14px;line-height:1.4;text-decoration:none;transition:background .2s}
 .ma-links>*:hover{background:var(--hover)}
 @media (max-width:700px){
-  .ma-hero{grid-template-columns:minmax(0,1fr);gap:28px;padding:14px 0 28px}
-  .ma-hero figure{max-width:260px}
   .xp-h{grid-template-columns:minmax(0,1fr);row-gap:2px;padding:14px 40px 14px 0}
   .xp-h span:first-child{color:var(--ink);font-weight:500}
   .xp-h span:nth-child(n+2){font-size:15px}
@@ -1525,8 +1518,6 @@ const ITEMS=[
 ];
 /* More about me page. Rows with todo:true are shown as dashed blanks: fill them in, then drop the flag. */
 const ABOUT={
-  title:'<svg class="lt" role="img" aria-label="My Story" viewBox="23 -750 3705 1000" style="width:3.705em"><path d="M667 0V-664H467L347 -177L227 -664H23V0H152V-453L275 0H413L537 -455V0ZM1026 15C1026 80 983 121 936 121C868 121 834 85 834 27H713C713 154 786 233 930 233C1056 233 1156 152 1156 13V-492H1026V-192C1026 -139 985 -100 926 -100C871 -100 843 -131 843 -192V-492H713V-173C713 -65 790 5 893 5C954 5 1008 -21 1026 -65ZM1945 -468C1940 -595 1846 -686 1678 -686C1516 -686 1435 -601 1435 -482C1435 -398 1475 -350 1546 -318C1593 -297 1646 -285 1728 -267C1811 -249 1831 -222 1831 -183C1831 -124 1784 -89 1702 -89C1613 -89 1556 -131 1554 -199H1420C1423 -50 1537 23 1701 23C1856 23 1966 -42 1966 -188C1966 -282 1920 -323 1862 -349C1813 -371 1740 -389 1665 -407C1591 -425 1562 -449 1562 -491C1562 -541 1603 -569 1681 -569C1765 -569 1806 -536 1813 -468ZM2274 -196C2274 -135 2250 -100 2198 -100C2145 -100 2123 -136 2123 -198V-400H2395V-492H2123V-625H1995V-185C1995 -79 2052 13 2196 13C2335 13 2395 -80 2395 -184V-324H2274ZM2682 -96C2603 -96 2563 -146 2563 -246C2563 -346 2603 -395 2682 -395C2761 -395 2801 -346 2801 -246C2801 -146 2761 -96 2682 -96ZM2682 13C2835 13 2932 -90 2932 -246C2932 -403 2836 -505 2682 -505C2526 -505 2429 -402 2429 -246C2429 -93 2523 13 2682 13ZM3101 0V-256C3101 -335 3140 -375 3220 -375C3232 -375 3244 -374 3256 -372V-505H3239C3186 -505 3136 -499 3093 -433V-492H2971V0ZM3597 15C3597 80 3554 121 3507 121C3439 121 3405 85 3405 27H3284C3284 154 3357 233 3501 233C3627 233 3727 152 3727 13V-492H3597V-192C3597 -139 3556 -100 3497 -100C3442 -100 3414 -131 3414 -192V-492H3284V-173C3284 -65 3361 5 3464 5C3525 5 3579 -21 3597 -65Z"/></svg>',
-  lead:'My design journey wasn’t exactly a straight line.',
   facts:[['From','Nigeria'],['Living in','Latvia'],['Studying','Service Design Strategies and Innovations'],['Designing for','Five years']],
   /* My Story: each chapter has a drawn title, one line, and photos. A photo's `back` is what you read when it is flipped.
      Titles and captions are Coolvetica drawn as artwork, so new wording has to be redrawn. */
@@ -2129,7 +2120,7 @@ function openMore(){
   ];
   $('#v-case').innerHTML=`<div class="cs" id="cs" data-case="more">
     <div class="cs-top"><button class="cs-back" id="csBack"><span>←</span> About me</button></div>
-    <header class="ma-hero"><div><h1>${A.title}</h1><p>${A.lead}</p></div><figure><img src="img/story/portrait.webp" width="1040" height="1300" alt="Studio portrait of Ose seated in a cream suit"><figcaption>Photo by Doyin Deji</figcaption></figure></header>
+    <h1 class="ma-h1">My Story</h1>
     <dl class="cs-meta">${A.facts.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
     <nav class="cs-toc ma-jump" id="csToc" aria-label="On this page">${[['story','My story'],...secs].map(([id,n])=>`<a href="#more-about" data-s="cs-${id}">${n}</a>`).join('')}<i id="csProg" hidden></i></nav>
     <article id="csMain">${story}${secs.map(([id,,t,b])=>`<section class="cs-sec ma-sec" id="cs-${id}"><h2>${t}</h2><div class="cs-body">${b}</div></section>`).join('')}</article>
