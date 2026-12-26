@@ -2094,7 +2094,7 @@ function openMore(){
   const story=`<section class="cs-sec sb" id="cs-story" aria-label="My story">
     <svg class="sb-way" aria-hidden="true"><path/><g><path d="M0-15 11 13 0 7-11 13Z"/><path class="f" d="M0-15V7"/></g></svg>
     ${A.story.map((c,i)=>`<div class="sb-ch n${c.photos.length}" data-seen>
-      <div class="sb-tx"><h2>${c.h}</h2><p>${c.p}</p>${i?'':'<p class="sb-tip">Flip a photo to read the story behind it.</p>'}</div>
+      <div class="sb-tx"><h2>${c.h}</h2><p>${c.p}</p>${i?'':'<p class="sb-tip">Click a photo to read the story behind it.</p>'}</div>
       <div class="sb-ph">${c.photos.map(f=>`<button type="button" class="pol t-${f.tape}" aria-expanded="false">
         <span class="pol-in"><span class="pol-f"><img src="img/story/${f.f}.webp" width="800" height="1000" loading="lazy" alt="${f.alt}"><span class="pol-c">${f.cap}</span></span><span class="pol-b"><span>${f.back}</span></span></span></button>`).join('')}</div>
     </div>`).join('')}
