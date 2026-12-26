@@ -1470,6 +1470,7 @@ article.folder:hover .cover .phone{transform:rotate(2deg) translateY(-8px)}
 </dialog>
 <div class="wpill" id="wpill">✍🏼 Ose is still writing</div>
 <script src="cases.js"></script>
+<script src="paper-sounds.js"></script>
 
 <script>
 {
@@ -1630,18 +1631,16 @@ const sfx=(()=>{
     tick(){tone(1900,.03,.025,'square',.8)},
     riffle(){if(!ok())return;const t0=c.currentTime,s=noise(),f=c.createBiquadFilter(),g=c.createGain();f.type='lowpass';f.frequency.value=900;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.07,t0+.04);g.gain.exponentialRampToValueAtTime(.0001,t0+.24);s.connect(f).connect(g).connect(m);s.start(t0);s.stop(t0+.26);
       const n=8+Math.floor(Math.random()*4);for(let i=0;i<n;i++){const t=t0+.05+i*(.02+Math.random()*.014)*(1+i*.06),b=noise(),bf=c.createBiquadFilter(),bg=c.createGain();bf.type='bandpass';bf.frequency.value=2200+Math.random()*2800;bf.Q.value=1.1;const v=(.05+Math.random()*.05)*(1-i/(n+4));bg.gain.setValueAtTime(0,t);bg.gain.linearRampToValueAtTime(v,t+.003);bg.gain.exponentialRampToValueAtTime(.0001,t+.04);b.connect(bf).connect(bg).connect(m);b.start(t,Math.random());b.stop(t+.06)}},
-/* crumpling paper: hundreds of tiny dry snaps in uneven clusters over a faint rustle, rendered once and replayed at varying speed */
+    /* real paper: each crumple overlaps a few of the recordings, picked and pitched slightly differently every time */
     crumple(len=.6,vol=1){if(!ok())return;
-      if(!cb){const R=c.sampleRate,n=R*2|0;cb=c.createBuffer(1,n,R);const d=cb.getChannelData(0);
-        let grip=.5,lp=0,hp=0;
-        for(let i=0;i<n;i++){if(i%(R*.03|0)===0)grip=Math.random()**2;const w=Math.random()*2-1;lp+=(w-lp)*.55;hp+=(lp-hp)*.12;d[i]=(lp-hp)*.05*(.25+grip)}
-        for(let t=0;t<2;){t+=-Math.log(1-Math.random())*(Math.random()<.3?.022:.0045);
-          const a=Math.min(1,.05/Math.pow(Math.random()+.02,.75)),dur=(.0006+Math.random()**3*.007)*R,f=(900+Math.random()**1.6*6500)/R*6.283,at=t*R|0;let y=0;
-          for(let k=0;k<dur*5&&at+k<n;k++){y+=((Math.random()*2-1)-y)*.6;d[at+k]+=a*Math.exp(-k/dur)*(y*.75+Math.sin(k*f)*.3)}}
-        for(let i=0;i<n;i++)d[i]=Math.tanh(d[i]*7)}   /* loud enough to hear, without clipping */
-      const s=c.createBufferSource(),g=c.createGain(),f=c.createBiquadFilter(),t=c.currentTime,v=.42*vol;s.buffer=cb;s.loop=true;s.playbackRate.value=.85+Math.random()*.35;f.type='highpass';f.frequency.value=350;
-      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+len*.12);g.gain.linearRampToValueAtTime(v*.55,t+len*.45);g.gain.linearRampToValueAtTime(v*.8,t+len*.65);g.gain.linearRampToValueAtTime(0,t+len);
-      s.connect(f).connect(g).connect(m);s.start(t,Math.random()*1.9);s.stop(t+len+.05)},
+      cb||=Promise.all((window.PAPER_SOUNDS||[]).map(b=>c.decodeAudioData(Uint8Array.from(atob(b),x=>x.charCodeAt(0)).buffer).catch(()=>null))).then(a=>a.filter(Boolean));
+      cb.then(takes=>{if(!takes.length||!ok())return;
+        const t0=c.currentTime+.005,hp=c.createBiquadFilter(),lp=c.createBiquadFilter(),g=c.createGain();
+        hp.type='highpass';hp.frequency.value=220;lp.type='lowpass';lp.frequency.value=5200;lp.Q.value=.3;g.gain.value=.5*vol;hp.connect(lp).connect(g).connect(m);
+        const n=Math.max(1,Math.round(len/.17));let k=Math.random()*takes.length|0;
+        for(let i=0;i<n;i++){k=(k+1+(Math.random()*(takes.length-1)|0))%takes.length;
+          const s=c.createBufferSource(),a=c.createGain(),t=t0+i*len/n*(.8+Math.random()*.3);s.buffer=takes[k];s.playbackRate.value=.78+Math.random()*.27;
+          a.gain.value=n>1?.55+Math.random()*.45:1;s.connect(a).connect(hp);s.start(t)}})},
     page(){if(!ok())return;const s=noise(),f=c.createBiquadFilter(),g=c.createGain(),t=c.currentTime;f.type='highpass';f.frequency.value=2500;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.09,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.18);s.connect(f).connect(g).connect(m);s.start(t);s.stop(t+.2)},
     pick(){tone(330,.09,.12,'triangle',1.6)},
     drop(){tone(260,.14,.16,'sine',.55);tone(130,.12,.08,'sine',.7)},
