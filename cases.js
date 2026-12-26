@@ -75,7 +75,7 @@ const odiseja={
       </div>
       <svg class="cs-hero-trees" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120V96l40-46 40 46 30-70 34 70 40-40 30 40 36-80 38 80 28-30 30 30 44-64 40 64 34-38 30 38 40-76 40 76 30-44 34 44 38-58 36 58 32-34 30 34 42-84 44 84 30-40 32 40 40-62 38 62 34-30 30 30 42-72 40 72 32-46 36 46 40-60 36 60 30-38 34 38 40-70 38 70 30-30 30 30V120z" fill="#C5EF1A"/></svg>
     </div>`,
-  meta:[['Client','LVM (Latvia’s State Forests) Nature Park, Tērvete'],['Team','Ozioma, Ayşenur, Isabela, Khalid and Pratika'],['Duration','October to December 2026']],
+  meta:[['Client','Latvia’s State Forest (LVM) Nature Park, Tērvete'],['Team','Ozioma, Ayşenur, Isabela, Khalid and Pratika'],['Duration','October to December 2026']],
   sections:[
   {id:'overview',nav:'Overview',kicker:'Overview',title:'The park had a story and a forest. What it lacked was a way to carry one through the other.',
    tldr:'International visitors walked past Tērvete’s fairytale statues without understanding any of them. We designed Odiseja, a sticker book, sticker posts, a web app and a trail map that turn the Sprīdītis folk tale into the route itself.',
@@ -104,8 +104,8 @@ const odiseja={
      <div><b>Marketing</b><span>The fairytale train and the new visitor centre were promoted on site in Latvian only.</span></div>
    </div>
    <h3>Asking locals what keeps people away</h3>
-   <p>On 27 October we ran a two-hour co-creation workshop with six locals who work with visitors or other cultures. Across seven activities they produced 36 ideas, ranked the best and worst moments of a visit, and split a budget of €2,310 between three costumed characters.</p>
-   ${slot('Co-creation workshop, 27 October')}
+   <p>We ran a two-hour co-creation workshop with six locals who work with visitors or other cultures. Across seven activities they produced 36 ideas, ranked the best and worst moments of a visit, and split a budget of €2,310 between three costumed characters.</p>
+   ${slot('Co-creation workshop')}
    <figure class="cs-card key"><figcaption><b>Only €55 separated first from last</b><span>How six locals split €2,310 between three characters</span></figcaption>
      <div class="cs-split"><div style="--w:34.4;--c:#C5EF1A"><b>€795</b><span>Hype Master · marketing</span></div><div style="--w:33.5;--c:#CDB6F7"><b>€775</b><span>Lost Explorer · navigation</span></div><div style="--w:32.1;--c:#FF6A3D"><b>€740</b><span>Forgotten Storyteller · stories</span></div></div>
      <p class="cs-cap">Nobody was willing to give up any of the three.</p></figure>
@@ -117,7 +117,7 @@ const odiseja={
    <p>We set ourselves one rule: participants were locals, not tourists. Anything they said about foreign visitors went on the wall as a hypothesis, under an Observed vs Inferred key.</p>
    <h3>The bunny in the gnome village</h3>
    <div class="cs-split2"><img src="${I}gnome-photo.webp" alt="Carved wooden gnome statue beside a forest path"><div>
-   <p>On 18 November we interviewed the guide who runs the park’s children’s workshop, playing a bunny in a gnome village.</p>
+   <p>We interviewed the guide who runs the park’s children’s workshop, playing a bunny in a gnome village.</p>
    <ul class="cs-list sm">
      <li>Many parents treat the workshop as childcare.</li>
      <li>Teenagers and adults without children have little to do.</li>
@@ -147,8 +147,8 @@ const odiseja={
 
   {id:'concept',nav:'Concept',kicker:'Chapter 4',title:'From a story you read to a story you walk.',
    tldr:'Ideation merged a planning app with a sticker passport and a two-sided map. The Sprīdītis Sticker Book follows the tale across twelve real places in the park, with sticker posts, a web app and a trail map around it.',
-   body:`<p>On 23 November we put the question on a whiteboard and let it branch. On one side, a digital app: routes, time, costs, facilities, events. On the other, physical ideas: a colouring book, a passport with stickers and short theme stories, and a two-sided map. One line tied it together: <b>put all the information about the park in one place, and make it easy to understand for international visitors.</b></p>
-   ${slot('Ideation session, 23 November')}
+   body:`<p>We put the question on a whiteboard and let it branch. On one side, a digital app: routes, time, costs, facilities, events. On the other, physical ideas: a colouring book, a passport with stickers and short theme stories, and a two-sided map. One line tied it together: <b>put all the information about the park in one place, and make it easy to understand for international visitors.</b></p>
+   ${slot('Ideation session')}
    <p>The passport became the <b>Sprīdītis Sticker Book</b>: twelve chapters following Sprīdītis’s journey, from Mother Wind’s Hill to the Witch’s Grove and Swans’ Bridge, each matched to a real place in the park. Each chapter ends with a <i>Your Turn</i> prompt, like clapping three times and saying the magic words at Swans’ Bridge.</p>
    <div class="cs-touch">
      <div><i>📖</i><b>Sticker Book</b><span>The story in the hand: chapters, characters and stickers, and a keepsake to take home.</span></div>
@@ -160,8 +160,8 @@ const odiseja={
 
   {id:'testing',nav:'Testing',kicker:'Chapter 5',title:'Twelve testers in one room.',
    tldr:'We built a compressed Tērvete indoors and tested with 12 people in 5 sessions. Children engaged instantly. Three problems repeated: three numbering systems, price as another add-on, and nothing for adults without children.',
-   body:`<p>On 1 December we built a compressed Tērvete indoors: station labels on the floor, printed sticker books, a working web app and a photobooth prop. We chose testers to stretch the concept, including a former Latvian National Tourism Agency evaluator who had assessed Tērvete for European tourism awards.</p>
-   ${slot('Indoor user testing, 1 December')}
+   body:`<p>We built a compressed Tērvete indoors: station labels on the floor, printed sticker books, a working web app and a photobooth prop. We chose testers to stretch the concept, including a former Latvian National Tourism Agency evaluator who had assessed Tērvete for European tourism awards.</p>
+   ${slot('Indoor user testing')}
    <div class="cs-testers">
      ${[['Rosanna','Italian adult, no kids','Story and navigation blended in one app; far fewer staff than actor-led concepts','Juggling app and book; a full book is hard to justify for adults'],
         ['Katrina & family','Parent of two, geocaching fans','Kids raced ahead to find stickers and asked to come back; €5 felt fair for two','Chapter numbers didn’t match station numbers; app labels too small'],
@@ -419,16 +419,16 @@ const smartmenu={
   hero:`<div class="cs-hero sm-hero">
       <div class="cs-hero-copy">
         <span class="cs-badge">Product design</span>
-        <h1><span class="sm-title">Smart Menu AI</span><em>The restaurant side</em></h1>
+        <h1><span class="sm-title"><svg class="lt" role="img" aria-label="Smart Menu AI" viewBox="6 -750 5964 1000" style="width:5.964em"><path d="M531 -468C526 -595 432 -686 264 -686C102 -686 21 -601 21 -482C21 -398 61 -350 132 -318C179 -297 232 -285 314 -267C397 -249 417 -222 417 -183C417 -124 370 -89 288 -89C199 -89 142 -131 140 -199H6C9 -50 123 23 287 23C442 23 552 -42 552 -188C552 -282 506 -323 448 -349C399 -371 326 -389 251 -407C177 -425 148 -449 148 -491C148 -541 189 -569 267 -569C351 -569 392 -536 399 -468ZM1285 0V-341C1285 -433 1216 -505 1117 -505C1055 -505 1011 -481 984 -427C946 -484 914 -505 847 -505C782 -505 736 -485 703 -420V-492H581V0H711V-299C711 -363 738 -395 790 -395C847 -395 868 -375 868 -296V0H998V-294C998 -354 1033 -399 1081 -399C1127 -399 1158 -357 1158 -298V0ZM1625 -187C1624 -129 1574 -80 1507 -80C1466 -80 1444 -98 1444 -135C1444 -177 1468 -198 1542 -212C1590 -221 1613 -228 1626 -241ZM1756 0V-311C1756 -435 1702 -505 1546 -505C1388 -505 1332 -434 1330 -332H1451C1457 -376 1481 -405 1540 -405C1591 -405 1623 -386 1623 -354C1623 -320 1605 -307 1540 -298C1409 -280 1314 -264 1314 -122C1314 -42 1366 13 1478 13C1544 13 1596 -10 1627 -44C1628 -29 1631 -12 1635 0ZM1935 0V-256C1935 -335 1974 -375 2054 -375C2066 -375 2078 -374 2090 -372V-505H2073C2020 -505 1970 -499 1927 -433V-492H1805V0ZM2397 -196C2397 -135 2373 -100 2321 -100C2268 -100 2246 -136 2246 -198V-400H2518V-492H2246V-625H2118V-185C2118 -79 2175 13 2319 13C2458 13 2518 -80 2518 -184V-324H2397ZM3437 0V-664H3237L3117 -177L2997 -664H2793V0H2922V-453L3045 0H3183L3307 -455V0ZM3606 -294C3611 -362 3654 -402 3706 -402C3757 -402 3805 -367 3807 -294ZM3941 -212C3941 -407 3861 -505 3710 -505C3559 -505 3472 -407 3472 -255C3472 -77 3554 13 3718 13C3823 13 3904 -44 3934 -145H3800C3791 -111 3754 -90 3712 -90C3648 -90 3606 -138 3602 -212ZM4424 0V-341C4424 -448 4355 -505 4261 -505C4182 -505 4132 -475 4102 -420V-492H3978V0H4108V-282C4108 -357 4141 -395 4209 -395C4271 -395 4293 -374 4293 -298V0ZM4916 0V-492H4787V-208C4787 -143 4752 -96 4686 -96C4631 -96 4603 -126 4603 -188V-492H4473V-168C4473 -60 4542 13 4640 13C4708 13 4759 -13 4793 -69V0ZM5574 -251H5405L5490 -515H5491ZM5807 0 5573 -664H5412L5175 0H5322L5369 -137H5614L5656 0ZM5969 0V-664H5830V0Z"/></svg></span><em>The restaurant side</em></h1>
         <p>Digitising menus and order management for restaurants.</p>
       </div>
       <div class="sm-hero-lap">${lap('dashboard','Smart Menu restaurant dashboard: total scans, total orders and total revenue, with recent orders and available menus')}<span class="sm-chip c1">🧾 New order · Table 2</span><span class="sm-chip c2">${pill('Preparing','or')}</span></div>
     </div>`,
   meta:[['Client','Dado Foods'],['Product','Smart Menu AI'],['Focus','Restaurant dashboard'],['Platform','Web, desktop']],
   sections:[
-  {id:'nutshell',nav:'In a nutshell',kicker:'In a nutshell',title:'A QR menu for diners. A control room for restaurants.',
-   tldr:'Smart Menu AI lets diners scan a QR code at their table to order and pay from their phone. Behind it sits a dashboard where restaurants manage menus, tables, orders, delivery, stock and promotions. This case study is about that dashboard.',
-   body:`<p>Smart Menu AI is a QR ordering platform for restaurants, built for Dado Foods. Guests scan a code on their table, browse the menu, order and pay from their phone, without waiting for a waiter or a paper menu.</p>
+  {id:'nutshell',nav:'In a nutshell',kicker:'In a nutshell',title:'A digital menu for diners. A control room for restaurants.',
+   tldr:'Smart Menu AI lets diners scan a digital code at their table to order and pay from their phone. Behind it sits a dashboard where restaurants manage menus, tables, orders, delivery, stock and promotions. This case study is about that dashboard.',
+   body:`<p>Smart Menu AI is a digital ordering platform for restaurants, built for Dado Foods. Guests scan a code on their table, browse the menu, order and pay from their phone, without waiting for a waiter or a paper menu.</p>
    <p class="key">Every one of those orders lands in a dashboard. That is where restaurants manage their menus, tables and incoming orders, and, as the product grew, their delivery riders, their stock and their promotions. This case study is about that side: the tools restaurants use to run the service.</p>`},
 
   {id:'problem',nav:'The problem',kicker:'The problem',title:'Restaurants run on minutes. Their tools waste them.',
@@ -459,17 +459,17 @@ const smartmenu={
    <p>The dashboard was organised around those needs, with one section in the sidebar for each job: <b>Dashboard, Orders, Menu, Tables, Delivery, Inventory and Marketing</b>.</p>`},
 
   {id:'dashboard',nav:'The dashboard',kicker:'Designing the restaurant dashboard',title:'Built around how a restaurant actually works.',
-   tldr:'The dashboard opens on scans, orders and revenue. Orders move from received to served with one dropdown. Menus are edited in minutes, with AI-generated dish photos. Every table gets its own QR code, so orders arrive knowing where to go.',
+   tldr:'The dashboard opens on scans, orders and revenue. Orders move from received to served with one dropdown. Menus are edited in minutes, with AI-generated dish photos. Every table gets its own digital code, so orders arrive knowing where to go.',
    body:`<p>The home screen answers the first question of every shift: how is today going? It shows the day’s scans, orders and revenue, updated with every new scan and order, beside the latest orders and the menus that are live.</p>
    <h3>Orders</h3>
    <p>Orders arrive in real time. Opening one slides in its details (the table, each dish and any changes the guest asked for) and a single status that staff move from <b>received</b> to <b>preparing</b>, <b>ready</b> and <b>served</b>. The guest sees the same status on their phone.</p>
    <div class="sm-stage mi key" data-seen>${lap('orders','Order history with status pills for received, preparing, ready and served orders')}</div>
    <h3>Menu</h3>
    <p>Restaurants can run several menus at once, like a lounge menu or a Friday special, and add a dish with its price, prep time and photo. No food photographer? AI can generate the photo. Restaurants can even upload the menu they already have and get it back as a digital menu, ready to edit.</p>
-   <div class="sm-stage dk key" data-seen>${lap('menus','Menus list with item counts and a QR code for each menu')}</div>
+   <div class="sm-stage dk key" data-seen>${lap('menus','Menus list with item counts and a digital code for each menu')}</div>
    <h3>Tables</h3>
-   <p>Each table gets its own QR code and a printable card with the restaurant’s logo and the table number. Because the code knows the table, every order arrives already tagged with where it needs to go.</p>
-   <div class="sm-stage mi sm-qr key" data-seen><img src="${S}placard.webp" alt="Printable table card: The First-place Restaurant, Table 05, Scan for Menu, a QR code and Powered by smartmenu" loading="lazy"></div>`},
+   <p>Each table gets its own digital code and a printable card with the restaurant’s logo and the table number. Because the code knows the table, every order arrives already tagged with where it needs to go.</p>
+   <div class="sm-stage mi sm-qr key" data-seen><img src="${S}placard.webp" alt="Printable table card: The First-place Restaurant, Table 05, Scan for Menu, a digital code and Powered by smartmenu" loading="lazy"></div>`},
 
   {id:'expanding',nav:'Expanding',kicker:'Expanding the platform',title:'From taking orders to running the business.',
    tldr:'As the product grew, the dashboard gained in-house delivery with riders, inventory that updates itself from orders, and ads that appear inside the digital menu.',
