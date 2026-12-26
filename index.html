@@ -616,7 +616,13 @@ html:not(.reading) .main{height:calc(100vh - 16px);height:calc(100dvh - 16px);mi
 /* the scrapbook opens the page; this title is for screen readers */
 .ma-h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .cs-sec.sb{position:relative;margin-top:12px;padding:clamp(48px,6vw,84px) clamp(0px,3vw,40px)}
-.sb-ch{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px);align-items:center;margin-bottom:clamp(76px,9vw,128px)}
+.sb-road{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;--rw:42px}
+.sb-road>path{fill:none;stroke-linejoin:round}
+.sb-road .kerb{stroke:#D9D6CC;stroke-width:calc(var(--rw) + 8px);stroke-linecap:round}
+.sb-road .tar{stroke:#46464B;stroke-width:var(--rw);stroke-linecap:round}
+.sb-road .mid{stroke:#FFF;stroke-width:2.5;stroke-dasharray:14 13}
+[data-theme=dark] .sb-road .kerb{stroke:#5A5A60}[data-theme=dark] .sb-road .tar{stroke:#333338}
+.sb-ch{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(110px,10vw,140px);align-items:center;margin-bottom:clamp(170px,15vw,220px)}
 .sb-ch:nth-of-type(odd) .sb-ph{order:-1}
 .sb-tx h2{margin:0 0 20px;font-size:clamp(40px,5.4vw,72px);line-height:.98}
 .sb-tx h2 .lt{display:block;height:1em;margin-bottom:-.02em;max-width:none}
@@ -625,7 +631,7 @@ html:not(.reading) .main{height:calc(100vh - 16px);height:calc(100dvh - 16px);mi
 .sb-ph{display:flex;justify-content:center;align-items:flex-start}
 /* three photos: the words sit on top, the photos fan out below */
 .sb-ch.n3{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}
-.sb-ch.n3 .sb-ph{order:0;width:100%}.sb-ch.n3 .sb-tx p{margin-inline:auto}
+.sb-ch.n3 .sb-ph{order:0;width:100%;padding-inline:84px}.sb-ch.n3 .sb-tx p{margin-inline:auto}
 .sb-ch.n3 h2{display:flex;flex-wrap:wrap;justify-content:center;column-gap:.24em}
 /* taped photo frame */
 .pol{--r:-3deg;position:relative;flex:0 1 310px;min-width:0;padding:0;border:0;background:none;color:#1B1613;font:inherit;text-align:left;cursor:pointer;perspective:1400px;transform:rotate(var(--r));transition:transform .55s var(--spring),opacity .4s}
@@ -646,29 +652,31 @@ html:not(.reading) .main{height:calc(100vh - 16px);height:calc(100dvh - 16px);mi
 .pol:focus-visible{outline:2.5px solid var(--ink);outline-offset:6px}
 .n2 .pol{flex-basis:285px}.n2 .pol:nth-child(1){--r:-5deg;margin-right:-26px}.n2 .pol:nth-child(2){--r:4deg;margin-top:56px}
 /* a landscape photo beside a portrait one */
-.sb-ch:has(.wide){grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,4vw,52px)}
+.sb-ch:has(.wide){grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(100px,8vw,120px)}
 .n2 .pol:not(.wide):has(+.wide){flex-basis:235px}.n2 .pol:not(.wide):has(+.wide) .pol-c{font-size:19px;justify-content:flex-start;padding-left:4%}.n2 .pol.wide{flex-basis:385px;margin-top:104px;margin-left:-4px}
 .n3 .pol:nth-child(1){--r:-6deg;margin-top:26px}.n3 .pol:nth-child(2){--r:2deg;z-index:1;margin-inline:-14px}.n3 .pol:nth-child(3){--r:6deg;margin-top:34px}
 .sb-ch:not(.seen) .pol{opacity:0;transform:translateY(-70px) rotate(calc(var(--r)*4)) scale(1.08)}
 .sb-ch:not(.seen) .pol::before{opacity:0;transform:rotate(-5deg) scale(1.5)}
 .sb-ch .pol:nth-child(2){transition-delay:.09s}.sb-ch .pol:nth-child(3){transition-delay:.18s}.sb-ch .pol:is(:hover,[aria-expanded=true]){transition-delay:0s}
 .ma-cr{margin:40px 0 0;font-size:12px;opacity:.6}.ma-cr a{color:inherit}
-.sb-ch:last-child{margin-bottom:0}
+.sb-ch:last-child{margin-bottom:120px}
 /* a whole sentence as the title: drawn word by word so it can wrap */
-.sb-ch.say h2{max-width:20em;font-size:clamp(28px,3.7vw,50px);row-gap:.12em;margin:0}
+.sb-ch.say h2{max-width:20em;padding-inline:64px;font-size:clamp(28px,3.7vw,50px);row-gap:.12em;margin:0}
 @media (max-width:1000px){
-  .sb-ch,.sb-ch:has(.wide){grid-template-columns:minmax(0,1fr);gap:44px}
+  .sb-ch,.sb-ch.n3,.sb-ch:has(.wide){grid-template-columns:minmax(0,1fr);gap:120px}
   .sb-ch .sb-ph,.sb-ch:nth-of-type(odd) .sb-ph{order:0}
-  .sb-tx{position:relative;background:var(--panel)}
+  .sb-ch{margin-bottom:130px}.sb-ch.n3 .sb-ph{padding-inline:64px}
 }
 @media (max-width:760px){
   .cs-sec.sb{padding:40px 4px}
-  .sb-ch,.sb-ch.n3{gap:40px}
+  .sb-road{--rw:22px}.sb-road .mid{stroke-width:1.8;stroke-dasharray:9 9}
+  .sb-ch,.sb-ch.n3,.sb-ch:has(.wide){gap:64px}.sb-ch{margin-bottom:96px}.sb-ch.n3 .sb-ph{padding:0}
+  .sb-ch.n1 .sb-ph{justify-content:flex-end}
   .sb-tx h2{font-size:clamp(40px,12.4vw,56px)}
-  .sb-ch.say h2{font-size:clamp(27px,8vw,36px)}
+  .sb-ch.say h2{padding-inline:30px;font-size:clamp(25px,7.2vw,34px)}
   .n1 .pol{flex-basis:270px}
   /* pairs and threes become a loose stack, each photo big enough to read when flipped */
-  .n2 .sb-ph,.n3 .sb-ph{flex-direction:column;align-items:center;gap:20px}
+  .n2 .sb-ph,.n3 .sb-ph{flex-direction:column;align-items:center;gap:60px}
   .n2 .pol,.n3 .pol{flex:none;width:min(268px,82%);margin:0!important}
   .n2 .pol,.n2 .pol.wide,.n2 .pol:not(.wide):has(+.wide){flex-basis:auto}
   .n2 .pol:not(.wide):has(+.wide) .pol-c{font-size:22px;justify-content:center;padding:0}
@@ -1837,6 +1845,77 @@ async function copyMail(e){
   const b=e.currentTarget,was=b.textContent;let ok=true;try{await navigator.clipboard.writeText('ezesarah82@gmail.com')}catch(err){ok=false}
   b.textContent=ok?'Copied':'Copy didn’t work, please select it above';setTimeout(()=>b.textContent=was,1800);
 }
+/* ═════════ My Story: the road ═════════
+   A road winds through the free space between the words and the photos, and a little car drives it as you scroll.
+   lay() measures the page and draws the road as straight stretches with rounded corners; drive() moves the car. */
+let roadOff=null;
+function road(el){
+  roadOff?.();
+  const svg=el.querySelector('.sb-road'),lines=[...svg.querySelectorAll(':scope>path')],car=svg.querySelector('.car'),fin=svg.querySelector('.fin');
+  const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let len=0,at=-1,ang=180,raf=0,size=1,stops=[];
+  /* position inside the section, ignoring the photos' tilt and drop-in animation */
+  const box=n=>{let x=0,y=0,m=n;while(m&&m!==el){x+=m.offsetLeft;y+=m.offsetTop;m=m.offsetParent}return {l:x,t:y,r:x+n.offsetWidth,b:y+n.offsetHeight}};
+  const join=a=>({l:Math.min(...a.map(b=>b.l)),t:Math.min(...a.map(b=>b.t)),r:Math.max(...a.map(b=>b.r)),b:Math.max(...a.map(b=>b.b))});
+  const words=tx=>{const o=el.getBoundingClientRect(),g=document.createRange();g.selectNodeContents(tx);const q=[...g.getClientRects()].filter(k=>k.width>2);return {...box(tx),l:Math.min(...q.map(k=>k.left))-o.left,r:Math.max(...q.map(k=>k.right))-o.left}};
+  function route(W,H){
+    const P=[],to=(x,y)=>P.push([x,y]),ch=[...el.querySelectorAll('.sb-ch')],edge=W<700?8:30;
+    if(innerWidth>1000){
+      const C=ch.map(c=>({w:words(c.querySelector('.sb-tx')),p:join([...c.querySelectorAll('.pol')].map(box)),all:box(c),wide:c.classList.contains('n3')}));
+      C.forEach((c,i)=>{const left=c.p.l<c.w.l;c.side=left?1:-1;c.x=c.wide?W-edge:left?(c.p.r+c.w.l)/2+4:(c.w.r+c.p.l)/2-4});
+      to(C[0].x,0);
+      C.forEach((c,i)=>{const n=C[i+1];if(!n)return;
+        const out=c.side>0?W*.86:W*.14,mid=(c.all.b+n.all.t)/2+6,y=Math.min(c.w.b+64,mid-96);
+        to(c.x,y);
+        if(n.wide){to(n.x,y);return}
+        to(out,y);to(out,mid);
+        const back=n.side>0?W*.86:W*.14,y2=Math.max(n.w.t-64,mid+96);
+        to(back,mid);to(back,y2);to(n.x,y2)});
+    }else{
+      /* one column: keep to the free edge beside each block and cross over in the gaps */
+      const B=[];
+      ch.forEach((c,i)=>{const phone=innerWidth<=760,ph=[...c.querySelectorAll('.pol')].map(box);
+        B.push({...box(c.querySelector('.sb-tx')),x:W-edge});
+        if(phone)ph.forEach(b=>B.push({...b,x:b.l>W-b.r?edge:W-edge}));else B.push({...join(ph),x:i%2?W-edge:edge})});
+      to(B[0].x,0);
+      B.forEach((b,i)=>{const n=B[i+1];if(n&&n.x!==b.x){const y=(b.b+n.t)/2;to(b.x,y);to(n.x,y)}});
+    }
+    const e=H-(W<700?56:72);to(P[P.length-1][0],e);to(W/2,e);return P;
+  }
+  function lay(){
+    const W=el.clientWidth,H=el.offsetHeight;if(!W)return;
+    svg.setAttribute('viewBox',`0 0 ${W} ${H}`);size=W<700?.62:1;
+    const P=route(W,H).filter((p,i,a)=>!i||Math.hypot(p[0]-a[i-1][0],p[1]-a[i-1][1])>1),max=W<700?30:78;
+    let d=`M${P[0]}`;
+    for(let i=1;i<P.length-1;i++){
+      const [a,b,c]=[P[i-1],P[i],P[i+1]],u=Math.hypot(b[0]-a[0],b[1]-a[1]),v=Math.hypot(c[0]-b[0],c[1]-b[1]),k=Math.min(max,u/2,v/2);
+      const f=[b[0]+(a[0]-b[0])/u*k,b[1]+(a[1]-b[1])/u*k],g=[b[0]+(c[0]-b[0])/v*k,b[1]+(c[1]-b[1])/v*k],z=(b[0]-a[0])*(c[1]-b[1])-(b[1]-a[1])*(c[0]-b[0]);
+      d+=Math.abs(z)<1?` L${b}`:` L${f} A${k} ${k} 0 0 ${z>0?1:0} ${g}`;
+    }
+    d+=` L${P[P.length-1]}`;
+    lines.forEach(p=>p.setAttribute('d',d));len=lines[0].getTotalLength();
+    /* how far along the road each height is; the road never climbs, so this only goes up */
+    stops=[];for(let l=0;l<=len;l+=12)stops.push(lines[0].getPointAtLength(l).y);
+    const q=P[P.length-1];fin.setAttribute('transform',`translate(${q[0]+(P[P.length-2][0]>q[0]?-8:8)*size} ${q[1]}) scale(${size*.98})`);
+    at=-1;wake();
+  }
+  function drive(){
+    raf=0;if(!el.isConnected)return off();if(!len)return;
+    const want=innerHeight*.56-el.getBoundingClientRect().top;
+    let a=0,b=stops.length-1;while(a<b){const m=(a+b+1)>>1;if(stops[m]<=want)a=m;else b=m-1}
+    const goal=Math.min(len-44*size,Math.max(30*size,a*12)),gap=goal-at;
+    if(at<0||still)at=goal;else at+=Math.sign(gap)*Math.min(Math.abs(gap),Math.max(1.2,Math.abs(gap)*.085));
+    const p=lines[0].getPointAtLength(at),q=lines[0].getPointAtLength(at-4),r=lines[0].getPointAtLength(at+4);
+    const face=Math.atan2(r.y-q.y,r.x-q.x)*57.2958+90+(gap<-2&&!still?180:0),turn=((face-ang)%360+540)%360-180;
+    ang+=still||Math.abs(turn)<.5?turn:turn*.2;
+    car.setAttribute('transform',`translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${ang.toFixed(1)}) scale(${size*1.15})`);
+    if(Math.abs(goal-at)>.5||Math.abs(turn)>.5)wake();
+  }
+  const wake=()=>{raf||=requestAnimationFrame(drive)};
+  const ro=new ResizeObserver(lay);ro.observe(el);addEventListener('scroll',wake,{passive:true});
+  function off(){ro.disconnect();removeEventListener('scroll',wake);cancelAnimationFrame(raf);roadOff=null}
+  roadOff=off;
+}
 /* ═════════ crumpled papers (skills) ═════════
    Each paper is a real sheet of points. Crumpling folds it, over and over, along random planes that close in
    on the middle, so the creases stay sharp and the sheet never stretches. c = 0 is flat, 1 is a tight ball. */
@@ -2069,6 +2148,12 @@ function openMore(){
     </div></div></div></li>`}).join('')}</ul>`;
   /* a scrapbook: taped photos you can flip over to read the longer story, joined by a paper plane's route */
   const story=`<section class="cs-sec sb" id="cs-story" aria-label="My story">
+    <svg class="sb-road" aria-hidden="true"><path class="kerb"/><path class="tar"/><path class="mid"/>
+      <g class="fin">${[0,1,2,3,4,5,6,7].map(i=>`<rect x="${i%2?0:-5}" y="${i*5-20}" width="5" height="5" fill="#fff"/><rect x="${i%2?-5:0}" y="${i*5-20}" width="5" height="5" fill="#161614"/>`).join('')}</g>
+      <g class="car"><g fill="#1D1D1B"><rect x="-13" y="-15" width="4" height="9" rx="1.5"/><rect x="9" y="-15" width="4" height="9" rx="1.5"/><rect x="-13" y="8" width="4" height="9" rx="1.5"/><rect x="9" y="8" width="4" height="9" rx="1.5"/></g>
+        <rect x="-11" y="-22" width="22" height="44" rx="7.5" fill="#F2C230" stroke="#1D1D1B" stroke-width="1.6"/>
+        <path d="M-7.5-7.5Q0-12.5 7.5-7.5L6-1.5H-6ZM-6 12H6L7.2 16Q0 18.5-7.2 16Z" fill="#2B3A46"/><rect x="-6.4" y="0" width="12.8" height="10.5" rx="2.4" fill="#FFD964"/>
+        <path d="M-7.6-19.2h3.6M4-19.2h3.6" stroke="#FFF8DC" stroke-width="2.6" stroke-linecap="round"/><path d="M-7.6 19.6h3M4.6 19.6h3" stroke="#D8432B" stroke-width="2.2" stroke-linecap="round"/></g></svg>
     ${A.story.map((c,i)=>`<div class="sb-ch n${c.photos.length}${c.say?' say':''}" data-seen>
       <div class="sb-tx"><h2>${c.h}</h2>${c.p?`<p>${c.p}</p>`:''}${i?'':'<p class="sb-tip">Click a photo to read the story behind it.</p>'}</div>
       <div class="sb-ph">${c.photos.map(f=>`<button type="button" class="pol t-${f.tape}${f.wide?' wide':''}" aria-expanded="false">
@@ -2110,6 +2195,7 @@ function openMore(){
     $$('.pol[aria-expanded=true]').forEach(o=>o.setAttribute('aria-expanded','false'));
     b.setAttribute('aria-expanded',open);
   }));
+  road($('#cs-story'));
   const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');seen.unobserve(e.target)}}),{threshold:.15});
   $$('#cs [data-seen]').forEach(x=>seen.observe(x));
   showReading('about','About me','My Story','more-about');
