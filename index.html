@@ -2104,7 +2104,7 @@ function openMore(){
     ['experience','Work experience','Work experience',`${xp(A.jobs,'j')}
       <h3>Education</h3>${xp(A.study,'s')}
       <h3>Community</h3>${xp(A.community,'c')}`],
-    ['skills','Skills','Skills',`<p>Click on a paper to reveal the arsenal.</p>
+    ['skills','Skills','Skills',`<p>Click on a paper to reveal an arsenal.</p>
       <div class="pp" id="pp"><canvas aria-hidden="true"></canvas>
         <div class="pp-row">${A.skills.map((k,i)=>`<button type="button" class="pp-b" aria-expanded="false" aria-controls="ppSay" data-i="${i}"><span>${k.l}</span></button>`).join('')}</div>
         <button type="button" class="pp-x" tabindex="-1" aria-hidden="true" hidden></button>
