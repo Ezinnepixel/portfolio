@@ -319,14 +319,26 @@ html:not(.reading) .main{height:calc(100vh - 16px);height:calc(100dvh - 16px);mi
 .row-a:hover .arrow{transform:rotate(-45deg);background:var(--ink);color:var(--panel);border-color:var(--ink)}
 .more{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--ink);text-decoration:none;border:1px solid var(--line2);border-radius:999px;padding:6px 14px;transition:background .2s}
 .more:hover{background:var(--hover)}
-.about{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:40px}
-.about .pic{border-radius:16px;overflow:hidden;aspect-ratio:4/5;background:var(--hover)}
-.about .pic img{width:100%;height:100%;object-fit:cover;display:block}
-.tl{margin-top:28px;border-left:1px dashed var(--line2);padding-left:20px}
-.tl div{position:relative;padding:0 0 22px}
-.tl div::before{content:"";position:absolute;left:-25px;top:6px;width:9px;height:9px;border-radius:50%;background:var(--panel);border:2px solid var(--ink3)}
-.tl b{display:block;font-weight:500}
-.tl span{color:var(--ink3);font-size:13px}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,372px);gap:clamp(36px,6vw,84px);align-items:center;min-height:100%}
+.about h1{font-size:clamp(32px,4vw,46px);line-height:1.12;margin:0 0 24px}
+.about .nb{white-space:nowrap}
+.eyes{display:inline-block;font-size:.82em}
+.about-copy:hover .eyes{animation:peek 1.4s var(--ease)}
+@keyframes peek{20%,40%{transform:translateX(-5px)}60%,80%{transform:translateX(5px)}}
+.about-copy p{margin:0 0 16px;max-width:56ch;font-size:16.5px;line-height:1.62;color:var(--ink2)}
+.about-go{display:inline-flex;align-items:center;gap:10px;margin-top:12px;padding:12px 22px;border-radius:999px;background:var(--ink);color:var(--panel);font-size:15px;font-weight:500;line-height:1.3;text-decoration:none;transition:background .2s,color .2s}
+.about-go:hover{background:var(--accent);color:var(--accent-ink)}
+.about-go span{transition:transform .35s var(--spring)}.about-go:hover span{transform:translateX(5px)}
+/* jigsaw portrait: the canvas is larger than the photo so loose pieces can lie around it */
+.pz{position:relative;display:block;width:100%;aspect-ratio:4/5;border-radius:16px}
+.pz:focus-visible{outline-offset:5px;border-radius:18px}
+.pz img{display:block;width:100%;height:100%;object-fit:cover;border-radius:16px}
+.pz canvas{position:absolute;z-index:2;left:-30%;top:-24%;width:160%;height:148%;opacity:0;pointer-events:none;transition:opacity .5s var(--ease)}
+.pz:hover canvas,.pz.loose canvas{opacity:1}
+.pz.loose canvas{transition:none}
+.pz.loose img{visibility:hidden}
+.pz.loose+.pz-hint{opacity:0}
+.pz-hint{transition:opacity .4s var(--ease);margin:14px 0 0;text-align:center;font-size:12.5px;color:var(--ink3)}
 .soon{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--ink2);background:var(--hover);border-radius:999px;padding:3px 10px}
 .soon::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
 
@@ -597,6 +609,43 @@ html:not(.reading) .main{height:calc(100vh - 16px);height:calc(100dvh - 16px);mi
   .cs-road{grid-template-columns:minmax(0,1fr)}.cs-road div,.cs-road div:first-child{clip-path:none;padding-left:12px}
   .cs-fix div{grid-template-columns:minmax(0,1fr)}.cs-fix i{display:none}
   .cs-nextcard{grid-template-columns:minmax(0,1fr)}
+}
+
+/* ───────── more about me ───────── */
+.cs[data-case=more]{--li:var(--accent);--te:var(--accent)}
+.ma-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:clamp(32px,6vw,80px);align-items:center;padding:28px 4px 40px}
+.ma-hero h1{margin:0 0 24px;font-size:clamp(46px,7vw,88px);line-height:1}
+.ma-hero p{margin:0;max-width:30em;font-size:clamp(18px,1.7vw,21px);line-height:1.5;color:var(--ink2)}
+.ma-hero figure,.ma-pic{margin:0}
+.ma-hero img,.ma-pic img{display:block;width:100%;height:auto;border-radius:16px}
+.ma-hero figcaption,.ma-pic figcaption{margin-top:10px;font-size:12.5px;color:var(--ink3)}
+.ma-pic{margin:30px 0 8px}
+.cs[data-case=more] .cs-meta{border-top:1px solid var(--line);padding-inline:0}
+.ma-q{width:min(100%,330px);margin:34px 0 10px;padding:26px 26px 32px;background:#FFA552;color:#3b2310;font:700 21px/1.22 var(--head);transform:rotate(-1.6deg);clip-path:polygon(0 0,100% 0,100% 86%,90% 100%,0 100%)}
+.ma-q small{display:block;margin-bottom:10px;font:500 12px/1.3 var(--body)}
+.ma-list{list-style:none;margin:0 0 8px;padding:0;border-top:1px solid var(--line)}
+.ma-list>li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 24px;padding:18px 0;border-bottom:1px solid var(--line)}
+.ma-list time,.ma-list .k{font-size:14px;line-height:1.7;color:var(--ink3)}
+.ma-list b{display:block;font-size:17px;font-weight:500;line-height:1.4}
+.ma-list b a{text-decoration:none;background:linear-gradient(var(--accent),var(--accent)) 0 100%/100% 2px no-repeat;transition:background-size .3s var(--ease),color .2s}
+.ma-list b a:hover{background-size:100% 100%;color:var(--accent-ink)}
+.ma-list span{display:block;margin-top:2px;font-size:15px;line-height:1.55;color:var(--ink2)}
+.ma-list .todo{margin:10px 0;padding:16px;border:1.5px dashed var(--line2);border-radius:12px}
+.ma-list .todo b{color:var(--ink2)}
+.ma-sk{margin:0;border-top:1px solid var(--line)}
+.ma-sk>div{padding:22px 0 24px;border-bottom:1px solid var(--line)}
+.ma-sk dt{font:700 20px/1.3 var(--head)}
+.ma-sk dd{margin:6px 0 0;font-size:16.5px;line-height:1.6;color:var(--ink2)}
+.ma-sk .in{font-size:14px;color:var(--ink3)}.ma-sk .in a{color:var(--ink2);text-underline-offset:3px;text-decoration-color:var(--line2)}.ma-sk .in a:hover{color:var(--ink);text-decoration-color:currentColor}
+.ma-mail{display:inline-block;max-width:100%;font:700 clamp(23px,4vw,40px)/1.2 var(--head);text-decoration:none;overflow-wrap:anywhere;background:linear-gradient(var(--accent),var(--accent)) 0 100%/100% 3px no-repeat;transition:background-size .3s var(--ease),color .2s}
+.ma-mail:hover{background-size:100% 100%;color:var(--accent-ink)}
+.ma-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.ma-links>*{padding:9px 16px;border:1px solid var(--line2);border-radius:999px;font-size:14px;line-height:1.4;text-decoration:none;transition:background .2s}
+.ma-links>*:hover{background:var(--hover)}
+@media (max-width:700px){
+  .ma-hero{grid-template-columns:minmax(0,1fr);gap:28px;padding:14px 0 28px}
+  .ma-hero figure{max-width:260px}
+  .ma-list>li{grid-template-columns:minmax(0,1fr)}
 }
 
 /* ───────── JOINT case ───────── */
@@ -960,8 +1009,8 @@ a.folder:hover .cover .wavy{transform:rotate(-2deg) translateY(-8px)}
   .it{left:var(--mx);top:var(--my);width:var(--mw)}
   .it.dsk{display:none}
   .status,.clock{display:none}
-  .about{grid-template-columns:minmax(0,1fr)}
-  .about .pic{max-width:260px}
+  .about{grid-template-columns:minmax(0,1fr);align-items:start;gap:30px}
+  .pz-wrap{order:-1;width:min(230px,62vw);margin:0 auto}
   .row-a{grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:start}
   .row-a .arrow{display:none}
 }
@@ -1290,18 +1339,17 @@ article.folder:hover .cover .phone{transform:rotate(2deg) translateY(-8px)}
 
     <!-- ABOUT -->
     <section class="view" id="v-about" aria-label="About me">
-      <div class="page-wrap">
-        <div class="ph"><div><h1><svg class="lt" role="img" aria-label="About me" viewBox="3 -750 4080 1000" style="width:4.080em"><path d="M402 -251H233L318 -515H319ZM635 0 401 -664H240L3 0H150L197 -137H442L484 0ZM894 -93C832 -93 784 -151 784 -234C784 -341 821 -394 893 -394C969 -394 1005 -343 1005 -242C1005 -154 959 -93 894 -93ZM786 0 787 -60C818 -10 864 13 924 13C1048 13 1137 -85 1137 -251C1137 -400 1062 -505 935 -505C874 -505 826 -480 789 -428V-672H661V0ZM1419 -96C1340 -96 1300 -146 1300 -246C1300 -346 1340 -395 1419 -395C1498 -395 1538 -346 1538 -246C1538 -146 1498 -96 1419 -96ZM1419 13C1572 13 1669 -90 1669 -246C1669 -403 1573 -505 1419 -505C1263 -505 1166 -402 1166 -246C1166 -93 1260 13 1419 13ZM2151 0V-492H2022V-208C2022 -143 1987 -96 1921 -96C1866 -96 1838 -126 1838 -188V-492H1708V-168C1708 -60 1777 13 1875 13C1943 13 1994 -13 2028 -69V0ZM2479 -196C2479 -135 2455 -100 2403 -100C2350 -100 2328 -136 2328 -198V-400H2600V-492H2328V-625H2200V-185C2200 -79 2257 13 2401 13C2540 13 2600 -80 2600 -184V-324H2479ZM3582 0V-341C3582 -433 3513 -505 3414 -505C3352 -505 3308 -481 3281 -427C3243 -484 3211 -505 3144 -505C3079 -505 3033 -485 3000 -420V-492H2878V0H3008V-299C3008 -363 3035 -395 3087 -395C3144 -395 3165 -375 3165 -296V0H3295V-294C3295 -354 3330 -399 3378 -399C3424 -399 3455 -357 3455 -298V0ZM3747 -294C3752 -362 3795 -402 3847 -402C3898 -402 3946 -367 3948 -294ZM4082 -212C4082 -407 4002 -505 3851 -505C3700 -505 3613 -407 3613 -255C3613 -77 3695 13 3859 13C3964 13 4045 -44 4075 -145H3941C3932 -111 3895 -90 3853 -90C3789 -90 3747 -138 3743 -212Z"/></svg></h1><p>The longer story: where I come from, how I work and what I care about.</p></div><span class="soon">Content coming soon</span></div>
-        <div class="about">
-          <div class="pic"><img src="img/me.webp" alt="Portrait of Ose"></div>
-          <div>
-            <span class="sk" style="width:92%"></span><span class="sk" style="width:86%"></span><span class="sk" style="width:95%"></span><span class="sk" style="width:60%"></span>
-            <div class="tl">
-              <div><b>Master’s in Service Design</b><span>Latvia · Finland · Estonia</span></div>
-              <div><b>Five years of design practice</b><span>Roles and companies to be added</span></div>
-              <div><b>Where it started</b><span>To be written</span></div>
-            </div>
-          </div>
+      <div class="page-wrap about">
+        <div class="about-copy">
+          <h1 aria-label="A little more about me"><svg class="lt" aria-hidden="true" viewBox="3 -750 5066 1000" style="width:5.066em"><path d="M402 -251H233L318 -515H319ZM635 0 401 -664H240L3 0H150L197 -137H442L484 0ZM1024 0V-672H894V0ZM1204 0V-492H1074V0ZM1204 -551V-672H1074V-551ZM1534 -196C1534 -135 1510 -100 1458 -100C1405 -100 1383 -136 1383 -198V-400H1655V-492H1383V-625H1255V-185C1255 -79 1312 13 1456 13C1595 13 1655 -80 1655 -184V-324H1534ZM1979 -196C1979 -135 1955 -100 1903 -100C1850 -100 1828 -136 1828 -198V-400H2100V-492H1828V-625H1700V-185C1700 -79 1757 13 1901 13C2040 13 2100 -80 2100 -184V-324H1979ZM2275 0V-672H2145V0ZM2445 -294C2450 -362 2493 -402 2545 -402C2596 -402 2644 -367 2646 -294ZM2780 -212C2780 -407 2700 -505 2549 -505C2398 -505 2311 -407 2311 -255C2311 -77 2393 13 2557 13C2662 13 2743 -44 2773 -145H2639C2630 -111 2593 -90 2551 -90C2487 -90 2445 -138 2441 -212ZM3754 0V-341C3754 -433 3685 -505 3586 -505C3524 -505 3480 -481 3453 -427C3415 -484 3383 -505 3316 -505C3251 -505 3205 -485 3172 -420V-492H3050V0H3180V-299C3180 -363 3207 -395 3259 -395C3316 -395 3337 -375 3337 -296V0H3467V-294C3467 -354 3502 -399 3550 -399C3596 -399 3627 -357 3627 -298V0ZM4038 -96C3959 -96 3919 -146 3919 -246C3919 -346 3959 -395 4038 -395C4117 -395 4157 -346 4157 -246C4157 -146 4117 -96 4038 -96ZM4038 13C4191 13 4288 -90 4288 -246C4288 -403 4192 -505 4038 -505C3882 -505 3785 -402 3785 -246C3785 -93 3879 13 4038 13ZM4457 0V-256C4457 -335 4496 -375 4576 -375C4588 -375 4600 -374 4612 -372V-505H4595C4542 -505 4492 -499 4449 -433V-492H4327V0ZM4733 -294C4738 -362 4781 -402 4833 -402C4884 -402 4932 -367 4934 -294ZM5068 -212C5068 -407 4988 -505 4837 -505C4686 -505 4599 -407 4599 -255C4599 -77 4681 13 4845 13C4950 13 5031 -44 5061 -145H4927C4918 -111 4881 -90 4839 -90C4775 -90 4733 -138 4729 -212Z"/></svg> <span class="nb"><svg class="lt" aria-hidden="true" viewBox="13 -750 3913 1000" style="width:3.913em"><path d="M324 -187C323 -129 273 -80 206 -80C165 -80 143 -98 143 -135C143 -177 167 -198 241 -212C289 -221 312 -228 325 -241ZM455 0V-311C455 -435 401 -505 245 -505C87 -505 31 -434 29 -332H150C156 -376 180 -405 239 -405C290 -405 322 -386 322 -354C322 -320 304 -307 239 -298C108 -280 13 -264 13 -122C13 -42 65 13 177 13C243 13 295 -10 326 -44C327 -29 330 -12 334 0ZM737 -93C675 -93 627 -151 627 -234C627 -341 664 -394 736 -394C812 -394 848 -343 848 -242C848 -154 802 -93 737 -93ZM629 0 630 -60C661 -10 707 13 767 13C891 13 980 -85 980 -251C980 -400 905 -505 778 -505C717 -505 669 -480 632 -428V-672H504V0ZM1262 -96C1183 -96 1143 -146 1143 -246C1143 -346 1183 -395 1262 -395C1341 -395 1381 -346 1381 -246C1381 -146 1341 -96 1262 -96ZM1262 13C1415 13 1512 -90 1512 -246C1512 -403 1416 -505 1262 -505C1106 -505 1009 -402 1009 -246C1009 -93 1103 13 1262 13ZM1994 0V-492H1865V-208C1865 -143 1830 -96 1764 -96C1709 -96 1681 -126 1681 -188V-492H1551V-168C1551 -60 1620 13 1718 13C1786 13 1837 -13 1871 -69V0ZM2322 -196C2322 -135 2298 -100 2246 -100C2193 -100 2171 -136 2171 -198V-400H2443V-492H2171V-625H2043V-185C2043 -79 2100 13 2244 13C2383 13 2443 -80 2443 -184V-324H2322ZM3425 0V-341C3425 -433 3356 -505 3257 -505C3195 -505 3151 -481 3124 -427C3086 -484 3054 -505 2987 -505C2922 -505 2876 -485 2843 -420V-492H2721V0H2851V-299C2851 -363 2878 -395 2930 -395C2987 -395 3008 -375 3008 -296V0H3138V-294C3138 -354 3173 -399 3221 -399C3267 -399 3298 -357 3298 -298V0ZM3590 -294C3595 -362 3638 -402 3690 -402C3741 -402 3789 -367 3791 -294ZM3925 -212C3925 -407 3845 -505 3694 -505C3543 -505 3456 -407 3456 -255C3456 -77 3538 13 3702 13C3807 13 3888 -44 3918 -145H3784C3775 -111 3738 -90 3696 -90C3632 -90 3590 -138 3586 -212Z"/></svg> <span class="eyes" aria-hidden="true">👀</span></span></h1>
+          <p>I’m a product designer who enjoys getting to the bottom of things. I like understanding the people behind a problem, connecting the dots, and figuring out how ideas can become useful, meaningful experiences.</p>
+          <p>Over the years, I’ve worked across digital products and websites, collaborating with teams to bring ideas to life while balancing user needs with business goals. Lately, I’ve been exploring what happens when we zoom out from the interface and start looking at the systems, services, and experiences around it.</p>
+          <p>There’s quite a bit more to my story, the work I’ve done, and the things I’m learning along the way.</p>
+          <a class="about-go" href="#more-about">More about me <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="pz-wrap">
+          <button type="button" class="pz" id="pz" aria-label="Portrait of Ose. Press to scramble it and watch it piece itself together again"><img src="img/me-large.webp" width="960" height="1200" alt=""><canvas aria-hidden="true"></canvas></button>
+          <p class="pz-hint">psst… press the photo to scramble it</p>
         </div>
       </div>
     </section>
@@ -1383,6 +1431,31 @@ const ITEMS=[
   {id:'st',kind:'doodle dsk',x:93,y:4,w:3.4,mx:0,my:0,mw:0,r:0,
     html:'<svg viewBox="0 0 40 40"><path d="M20 3 L23 16 L37 20 L23 24 L20 37 L17 24 L3 20 L17 16 Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>'}
 ];
+/* More about me page. Rows with todo:true are shown as dashed blanks: fill them in, then drop the flag. */
+const ABOUT={
+  title:'<svg class="lt" role="img" aria-label="More about me" viewBox="23 -750 6132 1000" style="width:6.132em"><path d="M667 0V-664H467L347 -177L227 -664H23V0H152V-453L275 0H413L537 -455V0ZM955 -96C876 -96 836 -146 836 -246C836 -346 876 -395 955 -395C1034 -395 1074 -346 1074 -246C1074 -146 1034 -96 955 -96ZM955 13C1108 13 1205 -90 1205 -246C1205 -403 1109 -505 955 -505C799 -505 702 -402 702 -246C702 -93 796 13 955 13ZM1374 0V-256C1374 -335 1413 -375 1493 -375C1505 -375 1517 -374 1529 -372V-505H1512C1459 -505 1409 -499 1366 -433V-492H1244V0ZM1650 -294C1655 -362 1698 -402 1750 -402C1801 -402 1849 -367 1851 -294ZM1985 -212C1985 -407 1905 -505 1754 -505C1603 -505 1516 -407 1516 -255C1516 -77 1598 13 1762 13C1867 13 1948 -44 1978 -145H1844C1835 -111 1798 -90 1756 -90C1692 -90 1650 -138 1646 -212ZM2553 -187C2552 -129 2502 -80 2435 -80C2394 -80 2372 -98 2372 -135C2372 -177 2396 -198 2470 -212C2518 -221 2541 -228 2554 -241ZM2684 0V-311C2684 -435 2630 -505 2474 -505C2316 -505 2260 -434 2258 -332H2379C2385 -376 2409 -405 2468 -405C2519 -405 2551 -386 2551 -354C2551 -320 2533 -307 2468 -298C2337 -280 2242 -264 2242 -122C2242 -42 2294 13 2406 13C2472 13 2524 -10 2555 -44C2556 -29 2559 -12 2563 0ZM2966 -93C2904 -93 2856 -151 2856 -234C2856 -341 2893 -394 2965 -394C3041 -394 3077 -343 3077 -242C3077 -154 3031 -93 2966 -93ZM2858 0 2859 -60C2890 -10 2936 13 2996 13C3120 13 3209 -85 3209 -251C3209 -400 3134 -505 3007 -505C2946 -505 2898 -480 2861 -428V-672H2733V0ZM3491 -96C3412 -96 3372 -146 3372 -246C3372 -346 3412 -395 3491 -395C3570 -395 3610 -346 3610 -246C3610 -146 3570 -96 3491 -96ZM3491 13C3644 13 3741 -90 3741 -246C3741 -403 3645 -505 3491 -505C3335 -505 3238 -402 3238 -246C3238 -93 3332 13 3491 13ZM4223 0V-492H4094V-208C4094 -143 4059 -96 3993 -96C3938 -96 3910 -126 3910 -188V-492H3780V-168C3780 -60 3849 13 3947 13C4015 13 4066 -13 4100 -69V0ZM4551 -196C4551 -135 4527 -100 4475 -100C4422 -100 4400 -136 4400 -198V-400H4672V-492H4400V-625H4272V-185C4272 -79 4329 13 4473 13C4612 13 4672 -80 4672 -184V-324H4551ZM5654 0V-341C5654 -433 5585 -505 5486 -505C5424 -505 5380 -481 5353 -427C5315 -484 5283 -505 5216 -505C5151 -505 5105 -485 5072 -420V-492H4950V0H5080V-299C5080 -363 5107 -395 5159 -395C5216 -395 5237 -375 5237 -296V0H5367V-294C5367 -354 5402 -399 5450 -399C5496 -399 5527 -357 5527 -298V0ZM5819 -294C5824 -362 5867 -402 5919 -402C5970 -402 6018 -367 6020 -294ZM6154 -212C6154 -407 6074 -505 5923 -505C5772 -505 5685 -407 5685 -255C5685 -77 5767 13 5931 13C6036 13 6117 -44 6147 -145H6013C6004 -111 5967 -90 5925 -90C5861 -90 5819 -138 5815 -212Z"/></svg>',
+  lead:'I’m Ozioma Sarah Eze, but you can call me Ose. I design digital products, and I’m curious about everything that happens around them.',
+  facts:[['From','Nigeria'],['Living in','Latvia'],['Studying','Master’s in Service Design'],['Designing for','Five years']],
+  jobs:[
+    {when:'To be added',t:'Job title, company, dates',d:'One or two lines on what you worked on and what changed because of it.',todo:true},
+    {when:'To be added',t:'Job title, company, dates',d:'One or two lines on what you worked on and what changed because of it.',todo:true},
+    {when:'To be added',t:'Job title, company, dates',d:'One or two lines on what you worked on and what changed because of it.',todo:true}],
+  projects:[
+    {when:'2026',t:'Odiseja',u:'#odiseja',d:'A walk through a nature park that tells its folklore story, for Latvia’s State Forest.'},
+    {when:'2023',t:'Joint',u:'#joint',d:'A delivery app concept that lets shoppers split the bill for one van.'},
+    {when:'Dado Foods',t:'Smart Menu AI',u:'#smartmenu',d:'A digital menu for diners, with a dashboard for the restaurants behind it.'},
+    {when:'Website',t:'Plot 1792',d:'Serviced apartments in Abuja.'}],
+  study:[{when:'Now',t:'Master’s in Service Design',d:'Studying across Latvia, Finland and Estonia.'}],
+  mentoring:[
+    {when:'September 2025',t:'She Code Africa',d:'UI/UX design mentor, Cycle 1'},
+    {when:'March 2025',t:'TechGirls Drive Advocacy',d:'Volunteer mentor'},
+    {when:'2024',t:'Design Chics',d:'Star Girl mentor'}],
+  skills:[
+    {t:'Understanding people',d:'Interviews, surveys, workshop facilitation, personas, journey mapping and usability testing.',see:[['Odiseja','#odiseja'],['Joint','#joint']]},
+    {t:'Designing the thing',d:'Product design, UX, dashboards for SaaS products, websites and service design.',see:[['Smart Menu AI','#smartmenu'],['Odiseja','#odiseja']]},
+    {t:'Building it',d:'Framer and WordPress websites.'}],
+  links:[['LinkedIn','https://www.linkedin.com/in/ezinnepixel/'],['Medium','https://medium.com/@ezinnepixel']]
+};
 const WORK=['Case study one','Case study two','Case study three','Case study four'];
 const FILTERS=['Service design','Product design','Website design','Research'];
 
@@ -1412,6 +1485,7 @@ const sfx=(()=>{
     get on(){return on},
     set(v){on=v;try{localStorage.setItem('ose-sound',v?'1':'0')}catch(e){};if(!v){this.stopPlane();this.rustleStop()}},
     hover(i){const f=NOTES[(i<0?0:i)%NOTES.length];tone(f,.16,.07,'sine',1.01);tone(f*2,.08,.025,'triangle')},
+    snap(i){tone(300+i*14,.05,.035,'triangle',.8)},
     tick(){tone(1900,.03,.025,'square',.8)},
     riffle(){if(!ok())return;const t0=c.currentTime,s=noise(),f=c.createBiquadFilter(),g=c.createGain();f.type='lowpass';f.frequency.value=900;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.07,t0+.04);g.gain.exponentialRampToValueAtTime(.0001,t0+.24);s.connect(f).connect(g).connect(m);s.start(t0);s.stop(t0+.26);
       const n=8+Math.floor(Math.random()*4);for(let i=0;i<n;i++){const t=t0+.05+i*(.02+Math.random()*.014)*(1+i*.06),b=noise(),bf=c.createBiquadFilter(),bg=c.createGain();bf.type='bandpass';bf.frequency.value=2200+Math.random()*2800;bf.Q.value=1.1;const v=(.05+Math.random()*.05)*(1-i/(n+4));bg.gain.setValueAtTime(0,t);bg.gain.linearRampToValueAtTime(v,t+.003);bg.gain.exponentialRampToValueAtTime(.0001,t+.04);b.connect(bf).connect(bg).connect(m);b.start(t,Math.random());b.stop(t+.06)}},
@@ -1439,10 +1513,7 @@ sndBtn.addEventListener('click',()=>{sfx.set(!sfx.on);paintSnd();if(sfx.on)setTi
 paintSnd();
 
 /* contact */
-$('#copyMail').addEventListener('click',async e=>{
-  const b=e.currentTarget;let ok=true;try{await navigator.clipboard.writeText('ezesarah82@gmail.com')}catch(err){ok=false}
-  b.textContent=ok?'Copied':'Copy didn’t work, please select it above';setTimeout(()=>b.textContent='Copy email address',1800);
-});
+$('#copyMail').addEventListener('click',e=>copyMail(e));
 
 /* Riga clock */
 const clk=document.getElementById('clock');
@@ -1458,6 +1529,7 @@ function setActive(id,push){
   $$('.nav').forEach(a=>a.dataset.id===id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   const cr=$('#crumb');cr.classList.add('swap');setTimeout(()=>{cr.textContent=PAGES.find(p=>p.id===id).label;cr.classList.remove('swap')},140);
   if(push!==false){try{history.replaceState(null,'','#'+id)}catch(e){}}
+  dispatchEvent(new CustomEvent('section',{detail:id}));
 }
 const VIEWS=PAGES.map(p=>document.getElementById('v-'+p.id));
 const idx=id=>PAGES.findIndex(p=>p.id===id);
@@ -1579,7 +1651,7 @@ function go(id,smooth=true){
   pager.to(i,smooth&&!wasReading);
   setActive(id);
 }
-function route(){const id=location.hash.slice(1).replace(/^volunteer$/,'community');if(CASES.some(c=>c.id===id&&c.ready))return openCase(id);if(reading&&!id)return;go(PAGES.some(p=>p.id===id)?id:'home',false)}
+function route(){const id=location.hash.slice(1).replace(/^volunteer$/,'community');if(id==='more-about')return openMore();if(CASES.some(c=>c.id===id&&c.ready))return openCase(id);if(reading&&!id)return;go(PAGES.some(p=>p.id===id)?id:'home',false)}
 $('#menu').addEventListener('click',e=>{const a=e.target.closest('.nav');if(!a)return;e.preventDefault();go(a.dataset.id)});
 $('.next').addEventListener('click',e=>{e.preventDefault();go('work')});
 /* reading progress in a case study */
@@ -1591,10 +1663,66 @@ addEventListener('hashchange',route);
 let sideBefore=null,tldr=false;
 try{tldr=localStorage.getItem('ose-tldr')==='1'}catch(e){}
 const words=el=>(el?.textContent||'').trim().split(/\s+/).filter(Boolean).length;
-function openCase(id){
-  const c=CASES.find(x=>x.id===id&&x.ready);if(!c)return go('work');
+/* long pages (case studies, More about me) share these */
+function startReading(id){
   if(!reading)sideBefore=root.classList.contains('collapsed');
   reading=id;root.classList.add('reading','collapsed');root.classList.remove('drawer');hideTip();
+}
+function showReading(parent,parentLabel,label,id){
+  $$('.nav').forEach(a=>a.dataset.id===parent?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  current=null;$('#crumb').innerHTML=`<a href="#${parent}" data-go="${parent}">${parentLabel}</a> / ${label}`;
+  try{history.replaceState(null,'','#'+id)}catch(e){}
+  scrollTo(0,0);caseSpy();
+}
+function wireToc(){
+  $('#csToc').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();sfx.tick();
+    const t=document.getElementById(a.dataset.s);scrollTo({top:t.getBoundingClientRect().top+scrollY-(innerWidth<=1000?110:64),behavior:'smooth'})});
+}
+async function copyMail(e){
+  const b=e.currentTarget,was=b.textContent;let ok=true;try{await navigator.clipboard.writeText('ezesarah82@gmail.com')}catch(err){ok=false}
+  b.textContent=ok?'Copied':'Copy didn’t work, please select it above';setTimeout(()=>b.textContent=was,1800);
+}
+function openMore(){
+  startReading('more-about');
+  const A=ABOUT;
+  const rows=l=>`<ul class="ma-list">${l.map(x=>`<li${x.todo?' class="todo"':''}><span class="k">${x.when}</span><div><b>${x.u?`<a href="${x.u}">${x.t}</a>`:x.t}</b><span>${x.d}</span></div></li>`).join('')}</ul>`;
+  const secs=[
+    ['story','My story','I like getting to the bottom of things.',`
+      <p>I’m from Nigeria and I currently live in Latvia. I’ve spent the past five years turning complex ideas into simple designs that generate value for businesses, mostly digital products and websites.</p>
+      <p>I’m always learning about human behaviour, and why people think and act the way they do. Before I open a design file, I want to know who is on the other side of the problem and what they are really trying to get done.</p>
+      <p>Lately I’ve been zooming out. A digital menu is also a kitchen, a waiter and a hungry guest. A delivery app is also a courier, a vendor and a bill that someone has to pay. My master’s in Service Design is where I get to look at all of it at once.</p>
+      <figure class="ma-pic"><img src="img/class.webp" width="800" height="600" loading="lazy" alt="Ose leading a workshop with a small group around a table"><figcaption>Facilitating a design-research workshop</figcaption></figure>
+      <div class="ma-q"><small>Question I am currently sitting with</small>As teams collaborate more and more with AI, what happens to the bonds they build with each other?</div>`],
+    ['experience','Work experience','Where I’ve worked, and what I’ve made.',`${rows(A.jobs)}
+      <h3>Projects</h3>${rows(A.projects)}
+      <h3>Education</h3>${rows(A.study)}
+      <figure class="ma-pic"><img src="img/cohort.webp" width="900" height="381" loading="lazy" alt="Ose with the Service Design cohort"><figcaption>My Service Design cohort</figcaption></figure>
+      <h3>Mentoring</h3>${rows(A.mentoring)}`],
+    ['skills','Skills','What I bring to a team.',`<dl class="ma-sk">${A.skills.map(k=>`<div><dt>${k.t}</dt><dd>${k.d}</dd>${k.see?`<dd class="in">See it in ${k.see.map(([t,u])=>`<a href="${u}">${t}</a>`).join(' and ')}</dd>`:''}</div>`).join('')}</dl>`],
+    ['contact','Contact','Say hello.',`<p>Have a project, a role or a question? I’m open to work, and I’d love to hear from you.</p>
+      <a class="ma-mail" href="mailto:ezesarah82@gmail.com">ezesarah82@gmail.com</a>
+      <div class="ma-links"><button type="button" id="maCopy">Copy email address</button>${A.links.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t} ↗</a>`).join('')}</div>`]
+  ];
+  $('#v-case').innerHTML=`<div class="cs" id="cs" data-case="more">
+    <div class="cs-top"><button class="cs-back" id="csBack"><span>←</span> About me</button></div>
+    <header class="ma-hero"><div><h1>${A.title}</h1><p>${A.lead}</p></div><figure><img src="img/me-studio.webp" width="960" height="1200" alt="Studio portrait of Ose in a cream suit"><figcaption>Photo by Doyin Deji</figcaption></figure></header>
+    <dl class="cs-meta">${A.facts.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+    <div class="cs-grid">
+      <article class="cs-main" id="csMain">${secs.map(([id,,t,b])=>`<section class="cs-sec" id="cs-${id}"><h2>${t}</h2><div class="cs-body">${b}</div></section>`).join('')}</article>
+      <aside class="cs-rail" aria-label="Jump menu"><div class="cs-sticky">
+        <nav class="cs-toc" id="csToc"><small>On this page</small>${secs.map(([id,n])=>`<a href="#more-about" data-s="cs-${id}">${n}</a>`).join('')}</nav>
+        <div class="cs-prog"><i id="csProg"></i></div>
+      </div></aside>
+    </div>
+  </div>`;
+  wireToc();
+  $('#csBack').addEventListener('click',()=>go('about',false));
+  $('#maCopy').addEventListener('click',copyMail);
+  showReading('about','About me','More','more-about');
+}
+function openCase(id){
+  const c=CASES.find(x=>x.id===id&&x.ready);if(!c)return go('work');
+  startReading(id);
   const ready=CASES.filter(x=>x.ready),idx=ready.indexOf(c);
   const nextReady=ready.length>1?ready[(idx+1)%ready.length]:null;
   const nextSoon=CASES.find(x=>!x.ready);
@@ -1626,18 +1754,14 @@ function openCase(id){
     cs.classList.toggle('tldr',tldr);paint();sfx.page();
     if(anchor&&scrollY>200)anchor.scrollIntoView({block:'start'});
   }));
-  $('#csToc').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();sfx.tick();
-    const t=document.getElementById(a.dataset.s);scrollTo({top:t.getBoundingClientRect().top+scrollY-(innerWidth<=1000?110:64),behavior:'smooth'})});
+  wireToc();
   $('#csBack').addEventListener('click',()=>go('work',false));
   $('#csAll')?.addEventListener('click',()=>go('work',false));
   const emoObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.closest('.cs-card').classList.add('seen-c');emoObs.unobserve(e.target)}}),{threshold:.4});
   $$('.cs-emo').forEach(x=>emoObs.observe(x));
   const seenObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');seenObs.unobserve(e.target)}}),{threshold:.3});
   $$('#cs [data-seen]').forEach(x=>seenObs.observe(x));
-  $$('.nav').forEach(a=>a.dataset.id==='work'?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  current=null;$('#crumb').innerHTML='<a href="#work" data-go="work">Work</a> / '+c.short;
-  try{history.replaceState(null,'','#'+id)}catch(e){}
-  scrollTo(0,0);caseSpy();
+  showReading('work','Work',c.short,id);
 }
 function closeCase(){
   if(!reading)return;reading=null;root.classList.remove('reading');
@@ -1647,6 +1771,7 @@ function closeCase(){
 function caseSpy(){
   const secs=$$('.cs-sec');if(!secs.length)return;
   let on=secs[0].id;for(const s of secs)if(s.getBoundingClientRect().top<innerHeight*.35)on=s.id;
+  if(scrollY>0&&scrollY+innerHeight>=root.scrollHeight-2)on=secs[secs.length-1].id;   /* a short last section never reaches the top */
   $$('.cs-toc a').forEach(a=>{const hit=a.dataset.s===on;if(hit&&!a.classList.contains('on')&&innerWidth<=1000){const t=a.parentElement;t.scrollTo({left:a.offsetLeft-t.clientWidth/2+a.clientWidth/2,behavior:'smooth'})}a.classList.toggle('on',hit)});
   const m=$('#csMain').getBoundingClientRect(),p=Math.min(1,Math.max(0,(innerHeight*.35-m.top)/m.height));
   $('#csProg').style.setProperty('--p',p.toFixed(3));
@@ -1906,6 +2031,98 @@ $('#volGrid').innerHTML=ENVELOPES.map(e=>{
       <span class="env-stamp"><svg viewBox="0 0 60 70" style="height:auto" aria-hidden="true"><defs><mask id="pf-${e.id}"><rect width="60" height="70" fill="#fff"/>${perf}</mask></defs><rect width="60" height="70" fill="#FFFDF7" mask="url(#pf-${e.id})"/><rect x="6" y="6" width="48" height="58" rx="1.5" fill="${e.d}"/><g transform="translate(2 8)">${e.stamp}</g><text x="30" y="60" text-anchor="middle" fill="#fff" style="font:600 7px Geist,sans-serif;letter-spacing:1.5px">OSE</text></svg></span>${mark}
       <h3>${LETTERING[e.t]||e.t}</h3><p>${n?`${n} certificates`:'Coming soon'}</p></span>
   </${n?'button':'div'}>`}).join('');
+
+/* ═════════ jigsaw portrait: loose pieces slide together each time the About section opens ═════════ */
+(()=>{
+  const btn=$('#pz'),img=btn.querySelector('img'),cv=btn.querySelector('canvas'),g=cv.getContext('2d');
+  const calm=matchMedia('(prefers-reduced-motion:reduce)');
+  const C=4,R=5,HOLD=380,MOVE=720,SPREAD=800;
+  if(!g)return;
+  let W=0,H=0,S=0,D=1,pcs=[],raf=0,timer=0,ready=false;
+  /* one side of a piece, from 0,0 to 1,0. k: 1 tab, -1 socket, 0 straight */
+  const SIDE=[[.3,0,.42,-.03,.4,.06],[.36,.13,.36,.24,.5,.24],[.64,.24,.64,.13,.6,.06],[.58,-.03,.7,0,1,0]];
+  const flip=()=>Math.random()<.5?1:-1;
+  const across=[...Array(R)].map(()=>[...Array(C-1)].map(flip)),down=[...Array(R-1)].map(()=>[...Array(C)].map(flip));
+  function outline(x,y){
+    const p=new Path2D();p.moveTo(0,0);
+    const side=(ox,oy,ux,uy,k)=>{                       /* walks clockwise, so outwards is to the left */
+      if(!k)return p.lineTo(ox+ux*S,oy+uy*S);
+      for(const b of SIDE){const q=[];for(let i=0;i<6;i+=2)q.push(ox+(ux*b[i]+uy*b[i+1]*k)*S,oy+(uy*b[i]-ux*b[i+1]*k)*S);p.bezierCurveTo(...q)}
+    };
+    side(0,0,1,0,y?-down[y-1][x]:0);
+    side(S,0,0,1,x<C-1?across[y][x]:0);
+    side(S,S,-1,0,y<R-1?down[y][x]:0);
+    side(0,S,0,-1,x?-across[y][x-1]:0);
+    p.closePath();return p;
+  }
+  function build(){
+    W=btn.clientWidth;H=btn.clientHeight;if(!W||!img.naturalWidth)return false;
+    S=W/C;D=Math.min(2,devicePixelRatio||1);
+    cv.width=Math.round(W*1.6*D);cv.height=Math.round(H*1.48*D);
+    const pad=S*.34,n=Math.ceil((S+pad*2)*D);
+    pcs=[];
+    for(let y=0;y<R;y++)for(let x=0;x<C;x++){
+      const c=document.createElement('canvas');c.width=c.height=n;const k=c.getContext('2d'),o=outline(x,y);
+      k.scale(D,D);k.translate(pad,pad);
+      k.save();k.clip(o);k.translate(-x*S,-y*S);k.beginPath();k.roundRect?k.roundRect(0,0,W,H,16):k.rect(0,0,W,H);k.clip();
+      k.drawImage(img,0,0,W,H);k.restore();
+      k.save();k.globalCompositeOperation='source-atop';k.lineWidth=1.6;k.strokeStyle='rgba(255,255,255,.4)';k.stroke(o);k.lineWidth=.8;k.strokeStyle='rgba(20,20,10,.45)';k.stroke(o);k.restore();
+      pcs.push({c,x,y,pad,...scatter(x,y)});
+    }
+    deal();return true;
+  }
+  /* loose spot: pushed out from the middle of the photo, with some wobble */
+  function scatter(x,y){
+    const cx=(x+.5)/C-.5,cy=(y+.5)/R-.5,j=()=>Math.random()-.5;
+    return{dx:(cx*.28+j()*.14)*W,dy:(cy*.2+j()*.1)*H,a:j()*.95};
+  }
+  function deal(){
+    const order=pcs.map((_,i)=>i).sort(()=>Math.random()-.5);
+    order.forEach((i,n)=>{Object.assign(pcs[i],scatter(pcs[i].x,pcs[i].y));pcs[i].n=n;pcs[i].at=HOLD+n/(pcs.length-1)*SPREAD;pcs[i].hit=false});
+  }
+  const ease=k=>{const c=1.25;return 1+(c+1)*(k-1)**3+c*(k-1)**2};   /* small overshoot, like pressing a piece in */
+  function draw(t){
+    g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);
+    const done=[],loose=[];
+    for(const p of pcs){const k=Math.max(0,Math.min(1,(t-p.at)/MOVE));(k===1?done:loose).push([p,k])}
+    loose.sort((a,b)=>a[1]-b[1]);
+    for(const [p,k] of [...done,...loose]){
+      const m=1-ease(k),px=W*.3+(p.x+.5)*S+p.dx*m,py=H*.24+(p.y+.5)*S+p.dy*m,q=p.c.width/D;
+      g.setTransform(D,0,0,D,px*D,py*D);g.rotate(p.a*m);
+      g.drawImage(p.c,-q/2,-q/2,q,q);
+    }
+  }
+  function loosen(){                                     /* leave the pieces lying around, ready for the next visit */
+    cancelAnimationFrame(raf);clearTimeout(timer);
+    if(calm.matches||!ready||!(btn.clientWidth===W&&pcs.length?(deal(),true):build()))return false;
+    btn.classList.add('loose');draw(0);return true;
+  }
+  function play(wait=0){
+    if(!btn.classList.contains('loose')&&!loosen())return;
+    if(btn.clientWidth!==W&&!loosen())return;
+    cancelAnimationFrame(raf);clearTimeout(timer);
+    timer=setTimeout(()=>{
+      const t0=performance.now(),end=HOLD+SPREAD+MOVE;
+      const f=now=>{const t=now-t0;draw(t);
+        for(const p of pcs)if(!p.hit&&t>p.at+MOVE*.55){p.hit=true;if(p.n%2===0)sfx.snap(p.n)}
+        if(t<end)raf=requestAnimationFrame(f);else{draw(end);btn.classList.remove('loose')}};
+      raf=requestAnimationFrame(f);
+    },wait);
+  }
+  let here=false;
+  addEventListener('section',e=>{
+    const now=e.detail==='about';
+    if(now)play(420);
+    else if(here){cancelAnimationFrame(raf);clearTimeout(timer);timer=setTimeout(loosen,650)}   /* once the section has slid away */
+    here=now;
+  });
+  btn.addEventListener('click',()=>{if(btn.classList.contains('loose'))return;sfx.pick();if(loosen())play()});
+  new ResizeObserver(()=>{if(!ready||!btn.clientWidth||btn.clientWidth===W)return;
+    const loose=btn.classList.contains('loose');cancelAnimationFrame(raf);clearTimeout(timer);
+    if(!build())return;
+    if(loose&&!here)draw(0);else{draw(1e6);btn.classList.remove('loose')}}).observe(btn);
+  img.decode().then(()=>{ready=true;if(!loosen())return;if(current==='about'){here=true;play(200)}}).catch(()=>{});
+})();
 
 /* Viewer: the front sheet flies out of its envelope, and is posted back in on close */
 const vx=(()=>{
