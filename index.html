@@ -629,6 +629,7 @@ html:not(.reading) .main{height:calc(100vh - 16px);height:calc(100dvh - 16px);mi
 .sb-tx h2 .lt{display:block;height:1em;margin-bottom:-.02em;max-width:none}
 .sb-tx p{margin:0;max-width:21em;font-size:clamp(18px,1.7vw,21px);line-height:1.45;color:var(--ink2);text-wrap:balance}
 .sb-tx .sb-tip{margin-top:18px;font-size:15px;color:var(--ink3)}
+.on-tap{display:none}@media (hover:none){.on-hover{display:none}.on-tap{display:inline}}
 .sb-ph{display:flex;justify-content:center;align-items:flex-start}
 /* three photos: the words sit on top, the photos fan out below */
 .sb-ch.n3{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}
@@ -646,6 +647,7 @@ html:not(.reading) .main{height:calc(100vh - 16px);height:calc(100dvh - 16px);mi
 .pol-c .lt{flex:none}.sb-star{flex:none;width:.62em;height:.62em;fill:currentColor}
 .pol-b{position:absolute;inset:0;display:flex;align-items:center;padding:9%;background:var(--tb);transform:rotateY(180deg);visibility:hidden;transition:visibility 0s .4s;font-size:clamp(13px,1.28vw,15.5px);line-height:1.52}
 .pol[aria-expanded=true]{--r:0deg!important;z-index:5;transform:scale(1.05)}
+.pol[aria-expanded=true]::after{content:"";position:absolute;inset:-20px;z-index:-1}   /* a wider edge, so straightening up never drops the hover */
 .pol[aria-expanded=true] .pol-in{transform:rotateY(180deg)}
 .pol[aria-expanded=true] .pol-b{visibility:visible;transition:visibility 0s}
 .pol:hover{z-index:4;transform:rotate(calc(var(--r)*.25)) translateY(-8px) scale(1.02)}
@@ -2151,7 +2153,7 @@ function openMore(){
         <path d="M-7.5-7.5Q0-12.5 7.5-7.5L6-1.5H-6ZM-6 12H6L7.2 16Q0 18.5-7.2 16Z" fill="#2B3A46"/><rect x="-6.4" y="0" width="12.8" height="10.5" rx="2.4" fill="#FFD964"/>
         <path d="M-7.6-19.2h3.6M4-19.2h3.6" stroke="#FFF8DC" stroke-width="2.6" stroke-linecap="round"/><path d="M-7.6 19.6h3M4.6 19.6h3" stroke="#D8432B" stroke-width="2.2" stroke-linecap="round"/></g></svg>
     ${A.story.map((c,i)=>`<div class="sb-ch ${c.say?'n3 say':'n'+c.photos.length}" data-seen>
-      <div class="sb-tx"><h2>${c.h}</h2>${c.p?`<p>${c.p}</p>`:''}${i?'':'<p class="sb-tip">Click a photo to read the story behind it.</p>'}</div>
+      <div class="sb-tx"><h2>${c.h}</h2>${c.p?`<p>${c.p}</p>`:''}${i?'':'<p class="sb-tip"><span class="on-hover">Hover over</span><span class="on-tap">Tap</span> a photo to read the story behind it.</p>'}</div>
       ${c.photos.length?`<div class="sb-ph">${c.photos.map(f=>`<button type="button" class="pol t-${f.tape}${f.wide?' wide':''}" aria-expanded="false">
         <span class="pol-in"><span class="pol-f"><img src="img/story/${f.f}.webp" width="${f.wide?1200:800}" height="${f.wide?800:1000}" loading="lazy" alt="${f.alt}"><span class="pol-c">${f.cap}</span></span><span class="pol-b"><span>${f.back}</span></span></span></button>`).join('')}</div>`:''}
     </div>`).join('')}
@@ -2186,11 +2188,19 @@ function openMore(){
     b.setAttribute('aria-expanded',open);
   }));
   papers($('#pp'),A.skills);
-  $$('.pol').forEach(b=>b.addEventListener('click',()=>{
-    const open=b.getAttribute('aria-expanded')!=='true';sfx.page();
+  /* photos flip while the mouse is over them; a tap or the keyboard turns them too. The short waits stop them
+     flickering when the mouse only passes by, or when the page scrolls under it. */
+  const flip=(b,open)=>{
+    if((b.getAttribute('aria-expanded')==='true')===open)return;sfx.page();
     $$('.pol[aria-expanded=true]').forEach(o=>o.setAttribute('aria-expanded','false'));
     b.setAttribute('aria-expanded',open);
-  }));
+  };
+  $$('.pol').forEach(b=>{
+    let t=0,mouse=false;const soon=(open,ms)=>{clearTimeout(t);t=setTimeout(()=>flip(b,open),ms)};
+    b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){mouse=true;soon(true,110)}});
+    b.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){mouse=false;soon(false,140)}});
+    b.addEventListener('click',e=>{clearTimeout(t);flip(b,mouse&&e.detail?true:b.getAttribute('aria-expanded')!=='true')});
+  });
   road($('#cs-story'));
   const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');seen.unobserve(e.target)}}),{threshold:.15});
   $$('#cs [data-seen]').forEach(x=>seen.observe(x));
