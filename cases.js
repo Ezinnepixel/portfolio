@@ -75,19 +75,19 @@ const odiseja={
       </div>
       <svg class="cs-hero-trees" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120V96l40-46 40 46 30-70 34 70 40-40 30 40 36-80 38 80 28-30 30 30 44-64 40 64 34-38 30 38 40-76 40 76 30-44 34 44 38-58 36 58 32-34 30 34 42-84 44 84 30-40 32 40 40-62 38 62 34-30 30 30 42-72 40 72 32-46 36 46 40-60 36 60 30-38 34 38 40-70 38 70 30-30 30 30V120z" fill="#C5EF1A"/></svg>
     </div>`,
-  meta:[['Client','LVM (Latvia’s State Forests) Nature Park, Tērvete'],['Team','Ozioma, Ayşenur, Isabela, Khalid and Pratika'],['Duration','October to December 2026']],
+  meta:[['Client','Latvia’s State Forest (LVM) Nature Park, Tērvete'],['Team','Ozioma, Ayşenur, Isabela, Khalid and Pratika']],
   sections:[
   {id:'overview',nav:'Overview',kicker:'Overview',title:'The park had a story and a forest. What it lacked was a way to carry one through the other.',
    tldr:'International visitors walked past Tērvete’s fairytale statues without understanding any of them. We designed Odiseja, a sticker book, sticker posts, a web app and a trail map that turn the Sprīdītis folk tale into the route itself.',
    body:`<p>Twenty minutes after we walked into Tērvete Nature Park, two of us were lost. We had passed giant wooden statues and storyboards that every Latvian child understands, and none of us could say who any of them were.</p>
    <p>Odiseja is our answer: a sticker book, sticker posts, a web app and a two-sided trail map that turn Anna Brigadere’s <i>Sprīdītis</i> into the route itself. Visitors stop reading a story they can’t understand and start walking one they can follow.</p>
-   <div class="cs-figs key"><div><b>4</b><span>touchpoints, one journey</span></div><div><b>12</b><span>testers in 5 sessions</span></div><div><b>21 → 1</b><span>How Might We questions</span></div><div><b>3</b><span>months, Oct to Dec</span></div></div>
+   <div class="cs-figs key"><div><b>4</b><span>touchpoints, one journey</span></div><div><b>12</b><span>testers in 5 sessions</span></div><div><b>21 → 1</b><span>How Might We questions</span></div><div><b>3</b><span>months, start to finish</span></div></div>
    <div class="cs-chips"><span>Desk research</span><span>Field visit</span><span>Co-creation workshop</span><span>Staff interview</span><span>Stakeholder mapping</span><span>Personas</span><span>Journey &amp; emotion mapping</span><span>Evidence heat map</span><span>HMW clustering</span><span>Ideation</span><span>Phygital prototyping</span><span>User testing</span></div>`},
 
   {id:'brief',nav:'The brief',kicker:'Chapter 1',title:'A record year, and a harder question.',
-   tldr:'LVM wants Tērvete to be the Baltics’ leading nature park. 2025 was a record year, but locals felt “been there, done that” and foreign visitors couldn’t read the folklore.',
-   body:`<p>LVM came to us with one ambition: become the leading nature park in the Baltics. On paper, Tērvete was already doing well. It covers 1,200 ha, 200 ha of it paid access, across six themed zones, and 2025 brought a record 166,715 visitors.</p>
-   <figure class="cs-card key"><figcaption><b>2025 was a record year after two years of decline</b><span>Visitors per year · 2025 up 33.1% on 2024 · source: LVM client briefing</span></figcaption>
+   tldr:'LVM wants Tērvete to be the Baltics’ leading nature park. The park had just had a record year, but locals felt “been there, done that” and foreign visitors couldn’t read the folklore.',
+   body:`<p>LVM came to us with one ambition: become the leading nature park in the Baltics. On paper, Tērvete was already doing well. It covers 1,200 ha, 200 ha of it paid access, across six themed zones, and its latest year brought a record 166,715 visitors.</p>
+   <figure class="cs-card key"><figcaption><b>A record year after two years of decline</b><span>Visitors per year · latest year up 33.1% · source: LVM client briefing</span></figcaption>
      <div class="cs-bars">${VISITORS.map(([y,v])=>`<div class="${y===2025?'hi':''}"><em>${v.toLocaleString('en-GB')}</em><i style="--h:${(v/170000*100).toFixed(1)}%"></i><span>${y}</span></div>`).join('')}</div></figure>
    <p>The record hid a problem. LVM described two audiences with two different reasons to stay away:</p>
    <div class="cs-duo"><div class="lilac"><small>Locals</small><b>“Been there, done that.”</b><span>They need a reason to return.</span></div><div class="orange"><small>Foreign visitors</small><b>Without the folklore, a sculpture means little.</b><span>The story doesn’t cross the language border.</span></div></div>
@@ -104,8 +104,8 @@ const odiseja={
      <div><b>Marketing</b><span>The fairytale train and the new visitor centre were promoted on site in Latvian only.</span></div>
    </div>
    <h3>Asking locals what keeps people away</h3>
-   <p>On 27 October we ran a two-hour co-creation workshop with six locals who work with visitors or other cultures. Across seven activities they produced 36 ideas, ranked the best and worst moments of a visit, and split a budget of €2,310 between three costumed characters.</p>
-   ${slot('Co-creation workshop, 27 October')}
+   <p>We ran a two-hour co-creation workshop with six locals who work with visitors or other cultures. Across seven activities they produced 36 ideas, ranked the best and worst moments of a visit, and split a budget of €2,310 between three costumed characters.</p>
+   ${slot('Co-creation workshop')}
    <figure class="cs-card key"><figcaption><b>Only €55 separated first from last</b><span>How six locals split €2,310 between three characters</span></figcaption>
      <div class="cs-split"><div style="--w:34.4;--c:#C5EF1A"><b>€795</b><span>Hype Master · marketing</span></div><div style="--w:33.5;--c:#CDB6F7"><b>€775</b><span>Lost Explorer · navigation</span></div><div style="--w:32.1;--c:#FF6A3D"><b>€740</b><span>Forgotten Storyteller · stories</span></div></div>
      <p class="cs-cap">Nobody was willing to give up any of the three.</p></figure>
@@ -117,7 +117,7 @@ const odiseja={
    <p>We set ourselves one rule: participants were locals, not tourists. Anything they said about foreign visitors went on the wall as a hypothesis, under an Observed vs Inferred key.</p>
    <h3>The bunny in the gnome village</h3>
    <div class="cs-split2"><img src="${I}gnome-photo.webp" alt="Carved wooden gnome statue beside a forest path"><div>
-   <p>On 18 November we interviewed the guide who runs the park’s children’s workshop, playing a bunny in a gnome village.</p>
+   <p>We interviewed the guide who runs the park’s children’s workshop, playing a bunny in a gnome village.</p>
    <ul class="cs-list sm">
      <li>Many parents treat the workshop as childcare.</li>
      <li>Teenagers and adults without children have little to do.</li>
@@ -147,8 +147,8 @@ const odiseja={
 
   {id:'concept',nav:'Concept',kicker:'Chapter 4',title:'From a story you read to a story you walk.',
    tldr:'Ideation merged a planning app with a sticker passport and a two-sided map. The Sprīdītis Sticker Book follows the tale across twelve real places in the park, with sticker posts, a web app and a trail map around it.',
-   body:`<p>On 23 November we put the question on a whiteboard and let it branch. On one side, a digital app: routes, time, costs, facilities, events. On the other, physical ideas: a colouring book, a passport with stickers and short theme stories, and a two-sided map. One line tied it together: <b>put all the information about the park in one place, and make it easy to understand for international visitors.</b></p>
-   ${slot('Ideation session, 23 November')}
+   body:`<p>We put the question on a whiteboard and let it branch. On one side, a digital app: routes, time, costs, facilities, events. On the other, physical ideas: a colouring book, a passport with stickers and short theme stories, and a two-sided map. One line tied it together: <b>put all the information about the park in one place, and make it easy to understand for international visitors.</b></p>
+   ${slot('Ideation session')}
    <p>The passport became the <b>Sprīdītis Sticker Book</b>: twelve chapters following Sprīdītis’s journey, from Mother Wind’s Hill to the Witch’s Grove and Swans’ Bridge, each matched to a real place in the park. Each chapter ends with a <i>Your Turn</i> prompt, like clapping three times and saying the magic words at Swans’ Bridge.</p>
    <div class="cs-touch">
      <div><i>📖</i><b>Sticker Book</b><span>The story in the hand: chapters, characters and stickers, and a keepsake to take home.</span></div>
@@ -160,8 +160,8 @@ const odiseja={
 
   {id:'testing',nav:'Testing',kicker:'Chapter 5',title:'Twelve testers in one room.',
    tldr:'We built a compressed Tērvete indoors and tested with 12 people in 5 sessions. Children engaged instantly. Three problems repeated: three numbering systems, price as another add-on, and nothing for adults without children.',
-   body:`<p>On 1 December we built a compressed Tērvete indoors: station labels on the floor, printed sticker books, a working web app and a photobooth prop. We chose testers to stretch the concept, including a former Latvian National Tourism Agency evaluator who had assessed Tērvete for European tourism awards.</p>
-   ${slot('Indoor user testing, 1 December')}
+   body:`<p>We built a compressed Tērvete indoors: station labels on the floor, printed sticker books, a working web app and a photobooth prop. We chose testers to stretch the concept, including a former Latvian National Tourism Agency evaluator who had assessed Tērvete for European tourism awards.</p>
+   ${slot('Indoor user testing')}
    <div class="cs-testers">
      ${[['Rosanna','Italian adult, no kids','Story and navigation blended in one app; far fewer staff than actor-led concepts','Juggling app and book; a full book is hard to justify for adults'],
         ['Katrina & family','Parent of two, geocaching fans','Kids raced ahead to find stickers and asked to come back; €5 felt fair for two','Chapter numbers didn’t match station numbers; app labels too small'],
@@ -213,12 +213,12 @@ const odiseja={
    <div class="cs-duo"><div class="lime"><small>Version A · mechanical</small><b>Hand-cranked, unpowered, 3D printed</b><span>One crank turn feeds one 46 mm sticker. A printed page-key lock lets each chapter’s notched tab open only its own post. No electricity, springs or app.</span></div><div class="lilac"><small>Version B · electronic</small><b>QR reader</b><span>Scan the chapter page to release the sticker.</span></div></div>`},
 
   {id:'pitch',nav:'The pitch',kicker:'Chapter 8',title:'Odiseja, pitched to LVM.',
-   tldr:'A 28-slide story from market size to the forest floor. If fewer than 1% of visitors buy a €2.99 book, the service covers its running costs. The roadmap runs to 2036.',
+   tldr:'A 28-slide story from market size to the forest floor. If fewer than 1% of visitors buy a €2.99 book, the service covers its running costs. The roadmap covers the next ten years.',
    body:`<p>We pitched Odiseja in a 28-slide deck built as a story in its own right, moving from the size of the opportunity to the forest floor and back to LVM’s ambition.</p>
-   <div class="cs-figs key"><div><b>$271B</b><span>travel experiences market, $342B by 2029</span></div><div><b>46%</b><span>of trail visitors come from abroad</span></div><div><b>&lt;1%</b><span>of visitors buying a €2.99 book covers running costs</span></div></div>
+   <div class="cs-figs key"><div><b>$271B</b><span>travel experiences market, and still growing</span></div><div><b>46%</b><span>of trail visitors come from abroad</span></div><div><b>&lt;1%</b><span>of visitors buying a €2.99 book covers running costs</span></div></div>
    <ol class="cs-steps">${['The market','The challenge','The design opportunity','The experience','The evidence','The business case','The road to leadership'].map(t=>`<li>${t}</li>`).join('')}</ol>
    <p>Three benchmarks for what LVM could become: Santa Claus Village for story, Liseberg for seasons, Tivoli for reach.</p>
-   <figure class="cs-card"><figcaption><b>Roadmap to 2036</b><span>Five stages, each earning the next</span></figcaption>
+   <figure class="cs-card"><figcaption><b>A ten-year roadmap</b><span>Five stages, each earning the next</span></figcaption>
      <div class="cs-road">${['Decide','Pilot','Seasons','Audiences','Platform'].map((t,i)=>`<div><small>${i+1}</small><b>${t}</b></div>`).join('')}</div>
      <p class="cs-cap">Next editions grow the same system: seasonal books, books for other ages and new characters, so locals have a new chapter to come back for.</p></figure>`},
 
@@ -426,9 +426,9 @@ const smartmenu={
     </div>`,
   meta:[['Client','Dado Foods'],['Product','Smart Menu AI'],['Focus','Restaurant dashboard'],['Platform','Web, desktop']],
   sections:[
-  {id:'nutshell',nav:'In a nutshell',kicker:'In a nutshell',title:'A QR menu for diners. A control room for restaurants.',
-   tldr:'Smart Menu AI lets diners scan a QR code at their table to order and pay from their phone. Behind it sits a dashboard where restaurants manage menus, tables, orders, delivery, stock and promotions. This case study is about that dashboard.',
-   body:`<p>Smart Menu AI is a QR ordering platform for restaurants, built for Dado Foods. Guests scan a code on their table, browse the menu, order and pay from their phone, without waiting for a waiter or a paper menu.</p>
+  {id:'nutshell',nav:'In a nutshell',kicker:'In a nutshell',title:'A digital menu for diners. A control room for restaurants.',
+   tldr:'Smart Menu AI lets diners scan a digital code at their table to order and pay from their phone. Behind it sits a dashboard where restaurants manage menus, tables, orders, delivery, stock and promotions. This case study is about that dashboard.',
+   body:`<p>Smart Menu AI is a digital ordering platform for restaurants, built for Dado Foods. Guests scan a code on their table, browse the menu, order and pay from their phone, without waiting for a waiter or a paper menu.</p>
    <p class="key">Every one of those orders lands in a dashboard. That is where restaurants manage their menus, tables and incoming orders, and, as the product grew, their delivery riders, their stock and their promotions. This case study is about that side: the tools restaurants use to run the service.</p>`},
 
   {id:'problem',nav:'The problem',kicker:'The problem',title:'Restaurants run on minutes. Their tools waste them.',
@@ -459,17 +459,17 @@ const smartmenu={
    <p>The dashboard was organised around those needs, with one section in the sidebar for each job: <b>Dashboard, Orders, Menu, Tables, Delivery, Inventory and Marketing</b>.</p>`},
 
   {id:'dashboard',nav:'The dashboard',kicker:'Designing the restaurant dashboard',title:'Built around how a restaurant actually works.',
-   tldr:'The dashboard opens on scans, orders and revenue. Orders move from received to served with one dropdown. Menus are edited in minutes, with AI-generated dish photos. Every table gets its own QR code, so orders arrive knowing where to go.',
+   tldr:'The dashboard opens on scans, orders and revenue. Orders move from received to served with one dropdown. Menus are edited in minutes, with AI-generated dish photos. Every table gets its own digital code, so orders arrive knowing where to go.',
    body:`<p>The home screen answers the first question of every shift: how is today going? It shows the day’s scans, orders and revenue, updated with every new scan and order, beside the latest orders and the menus that are live.</p>
    <h3>Orders</h3>
    <p>Orders arrive in real time. Opening one slides in its details (the table, each dish and any changes the guest asked for) and a single status that staff move from <b>received</b> to <b>preparing</b>, <b>ready</b> and <b>served</b>. The guest sees the same status on their phone.</p>
    <div class="sm-stage mi key" data-seen>${lap('orders','Order history with status pills for received, preparing, ready and served orders')}</div>
    <h3>Menu</h3>
    <p>Restaurants can run several menus at once, like a lounge menu or a Friday special, and add a dish with its price, prep time and photo. No food photographer? AI can generate the photo. Restaurants can even upload the menu they already have and get it back as a digital menu, ready to edit.</p>
-   <div class="sm-stage dk key" data-seen>${lap('menus','Menus list with item counts and a QR code for each menu')}</div>
+   <div class="sm-stage dk key" data-seen>${lap('menus','Menus list with item counts and a digital code for each menu')}</div>
    <h3>Tables</h3>
-   <p>Each table gets its own QR code and a printable card with the restaurant’s logo and the table number. Because the code knows the table, every order arrives already tagged with where it needs to go.</p>
-   <div class="sm-stage mi sm-qr key" data-seen><img src="${S}placard.webp" alt="Printable table card: The First-place Restaurant, Table 05, Scan for Menu, a QR code and Powered by smartmenu" loading="lazy"></div>`},
+   <p>Each table gets its own digital code and a printable card with the restaurant’s logo and the table number. Because the code knows the table, every order arrives already tagged with where it needs to go.</p>
+   <div class="sm-stage mi sm-qr key" data-seen><img src="${S}placard.webp" alt="Printable table card: The First-place Restaurant, Table 05, Scan for Menu, a digital code and Powered by smartmenu" loading="lazy"></div>`},
 
   {id:'expanding',nav:'Expanding',kicker:'Expanding the platform',title:'From taking orders to running the business.',
    tldr:'As the product grew, the dashboard gained in-house delivery with riders, inventory that updates itself from orders, and ads that appear inside the digital menu.',
