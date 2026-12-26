@@ -648,20 +648,50 @@ html:not(.reading) .main{height:calc(100vh - 16px);height:calc(100dvh - 16px);mi
   .st-a .st-ph,.st-c .st-ph{width:84%;margin-inline:auto}
   .st-c .st-wide{margin-top:0}
 }
-.ma-list{list-style:none;margin:0 0 8px;padding:0;border-top:1px solid var(--line)}
-.ma-list>li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 24px;padding:18px 0;border-bottom:1px solid var(--line)}
-.ma-list time,.ma-list .k{font-size:14px;line-height:1.7;color:var(--ink3)}
-.ma-list b{display:block;font-size:17px;font-weight:500;line-height:1.4}
-.ma-list b a{text-decoration:none;background:linear-gradient(var(--accent),var(--accent)) 0 100%/100% 2px no-repeat;transition:background-size .3s var(--ease),color .2s}
-.ma-list b a:hover{background-size:100% 100%;color:var(--accent-ink)}
-.ma-list span{display:block;margin-top:2px;font-size:15px;line-height:1.55;color:var(--ink2)}
-.ma-list .todo{margin:10px 0;padding:16px;border:1.5px dashed var(--line2);border-radius:12px}
-.ma-list .todo b{color:var(--ink2)}
-.ma-sk{margin:0;border-top:1px solid var(--line)}
-.ma-sk>div{padding:22px 0 24px;border-bottom:1px solid var(--line)}
-.ma-sk dt{font:700 20px/1.3 var(--head)}
-.ma-sk dd{margin:6px 0 0;font-size:16.5px;line-height:1.6;color:var(--ink2)}
-.ma-sk .in{font-size:14px;color:var(--ink3)}.ma-sk .in a{color:var(--ink2);text-underline-offset:3px;text-decoration-color:var(--line2)}.ma-sk .in a:hover{color:var(--ink);text-decoration-color:currentColor}
+.ma-jump{position:sticky;top:60px;z-index:30;display:flex;gap:4px;width:max-content;max-width:100%;margin:20px auto 0;padding:4px;overflow-x:auto;scrollbar-width:none;border:1px solid var(--line);border-radius:999px;background:color-mix(in srgb,var(--panel) 90%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.ma-jump a,.ma-jump a:hover{flex:none;padding:6px 14px;border:0;border-radius:999px;font-size:13.5px}
+.ma-jump a:hover{background:var(--hover)}
+.ma-jump a.on{background:var(--ink);color:var(--panel)}
+.ma-sec{padding:clamp(40px,5vw,72px) 0 clamp(24px,3vw,40px)}
+.ma-sec h3{margin:clamp(44px,5vw,64px) 0 14px}
+/* work experience: quiet rows that open */
+.xp{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.xp>li{border-bottom:1px solid var(--line)}
+.xp h4{margin:0;font:inherit}
+.xp-h,.xp-in{display:grid;grid-template-columns:minmax(0,27fr) minmax(0,46fr) minmax(0,27fr);column-gap:24px}
+.xp-h{position:relative;width:100%;padding:17px 44px 17px 0;border:0;background:none;color:var(--ink2);font:400 16px/1.4 var(--body);text-align:left;cursor:pointer;transition:color .2s}
+.xp-h:hover,.xp-h[aria-expanded=true]{color:var(--ink)}
+.xp-h svg{position:absolute;right:4px;top:50%;width:22px;height:22px;margin-top:-11px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .4s var(--ease)}
+.xp-h[aria-expanded=true] svg{transform:rotate(180deg)}
+.xp-p{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .45s var(--ease),visibility 0s .45s}
+.xp-p>div{min-height:0;overflow:hidden}
+.xp h4:has([aria-expanded=true])+.xp-p{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .45s var(--ease),visibility 0s}
+.xp-in{padding:8px 44px 32px 0}
+.xp-w{font-size:14px;line-height:1.7;color:var(--ink3)}
+.xp-d{grid-column:2;max-width:35em}
+.xp-d p{margin:0 0 12px;font-size:16px;line-height:1.6;color:var(--ink2)}
+.xp-d p:last-child{margin:0}
+.xp-d a{font-size:15px;color:var(--ink);text-underline-offset:3px;text-decoration-color:var(--line2)}.xp-d a:hover{text-decoration-color:currentColor}
+.xp-in img,.ph-img{width:100%;aspect-ratio:4/3;border-radius:12px;object-fit:cover}
+.ph-img{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:1.5px dashed var(--line2);font-size:13px;color:var(--ink3)}
+.ph-img svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linejoin:round}
+/* skills: crumpled papers, drawn on the canvas over the buttons */
+.pp{position:relative;margin-top:28px}
+.pp canvas{position:absolute;z-index:3;pointer-events:none}
+.pp-row{display:grid;grid-template-columns:repeat(8,minmax(0,1fr))}
+.pp-b{display:flex;justify-content:center;align-items:flex-start;height:176px;padding:0;border:0;background:none;cursor:pointer}
+.pp-b span{padding:3px 9px;border-radius:7px;background:var(--hover);color:var(--ink);font:400 13.5px/1.45 var(--body);white-space:nowrap;transition:opacity .25s,transform .35s var(--ease)}
+.pp-b:hover span{transform:translateY(-3px)}
+.pp-b[aria-expanded=true] span{opacity:0}
+.pp-b:focus-visible{outline:none}.pp-b:focus-visible span{outline:2px solid var(--ink);outline-offset:2px}
+.pp-x{position:absolute;z-index:4;padding:0;border:0;background:none;cursor:pointer}
+.pp-say{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.pp-also{margin-top:22px!important;font-size:15px!important;color:var(--ink3)}
+/* no WebGL: the papers lie flat */
+.pp.flat canvas,.pp.flat .pp-row{display:none}
+.pp.flat .pp-say{position:static;width:auto;height:auto;clip-path:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.pp.flat .pp-say>div{padding:18px;border-radius:4px}
+.pp.flat .pp-say b{font:700 21px/1.3 var(--head)}.pp.flat .pp-say p{margin:6px 0 0;font-size:15px;color:inherit}
 .ma-mail{display:inline-block;max-width:100%;font:700 clamp(23px,4vw,40px)/1.2 var(--head);text-decoration:none;overflow-wrap:anywhere;background:linear-gradient(var(--accent),var(--accent)) 0 100%/100% 3px no-repeat;transition:background-size .3s var(--ease),color .2s}
 .ma-mail:hover{background-size:100% 100%;color:var(--accent-ink)}
 .ma-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
@@ -670,7 +700,15 @@ html:not(.reading) .main{height:calc(100vh - 16px);height:calc(100dvh - 16px);mi
 @media (max-width:700px){
   .ma-hero{grid-template-columns:minmax(0,1fr);gap:28px;padding:14px 0 28px}
   .ma-hero figure{max-width:260px}
-  .ma-list>li{grid-template-columns:minmax(0,1fr)}
+  .xp-h{grid-template-columns:minmax(0,1fr);row-gap:2px;padding:14px 40px 14px 0}
+  .xp-h span:first-child{color:var(--ink);font-weight:500}
+  .xp-h span:nth-child(n+2){font-size:15px}
+  .xp-h span:nth-child(3){color:var(--ink3);font-size:14px}
+  .xp-in{grid-template-columns:minmax(0,1fr);row-gap:12px;padding:0 0 24px}
+  .xp-d{grid-column:auto}
+  .ma-jump a,.ma-jump a:hover{padding:6px 11px;font-size:13px}
+  .pp-row{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:14px}
+  .pp-b{height:122px}.pp-b span{padding:2px 5px;font-size:11.5px}
 }
 
 /* ───────── JOINT case ───────── */
@@ -1461,27 +1499,36 @@ const ABOUT={
   title:'<svg class="lt" role="img" aria-label="My Story" viewBox="23 -750 3705 1000" style="width:3.705em"><path d="M667 0V-664H467L347 -177L227 -664H23V0H152V-453L275 0H413L537 -455V0ZM1026 15C1026 80 983 121 936 121C868 121 834 85 834 27H713C713 154 786 233 930 233C1056 233 1156 152 1156 13V-492H1026V-192C1026 -139 985 -100 926 -100C871 -100 843 -131 843 -192V-492H713V-173C713 -65 790 5 893 5C954 5 1008 -21 1026 -65ZM1945 -468C1940 -595 1846 -686 1678 -686C1516 -686 1435 -601 1435 -482C1435 -398 1475 -350 1546 -318C1593 -297 1646 -285 1728 -267C1811 -249 1831 -222 1831 -183C1831 -124 1784 -89 1702 -89C1613 -89 1556 -131 1554 -199H1420C1423 -50 1537 23 1701 23C1856 23 1966 -42 1966 -188C1966 -282 1920 -323 1862 -349C1813 -371 1740 -389 1665 -407C1591 -425 1562 -449 1562 -491C1562 -541 1603 -569 1681 -569C1765 -569 1806 -536 1813 -468ZM2274 -196C2274 -135 2250 -100 2198 -100C2145 -100 2123 -136 2123 -198V-400H2395V-492H2123V-625H1995V-185C1995 -79 2052 13 2196 13C2335 13 2395 -80 2395 -184V-324H2274ZM2682 -96C2603 -96 2563 -146 2563 -246C2563 -346 2603 -395 2682 -395C2761 -395 2801 -346 2801 -246C2801 -146 2761 -96 2682 -96ZM2682 13C2835 13 2932 -90 2932 -246C2932 -403 2836 -505 2682 -505C2526 -505 2429 -402 2429 -246C2429 -93 2523 13 2682 13ZM3101 0V-256C3101 -335 3140 -375 3220 -375C3232 -375 3244 -374 3256 -372V-505H3239C3186 -505 3136 -499 3093 -433V-492H2971V0ZM3597 15C3597 80 3554 121 3507 121C3439 121 3405 85 3405 27H3284C3284 154 3357 233 3501 233C3627 233 3727 152 3727 13V-492H3597V-192C3597 -139 3556 -100 3497 -100C3442 -100 3414 -131 3414 -192V-492H3284V-173C3284 -65 3361 5 3464 5C3525 5 3579 -21 3597 -65Z"/></svg>',
   lead:'My design journey wasn’t exactly a straight line.',
   facts:[['From','Nigeria'],['Living in','Latvia'],['Studying','Service Design Strategies and Innovations'],['Designing for','Five years']],
+  /* Rows open to show `d`. Add img:'img/work/name.webp' and alt:'…' to replace a dashed image placeholder;
+     leave `img` out completely for a row with no picture. */
   jobs:[
-    {when:'To be added',t:'Job title, company, dates',d:'One or two lines on what you worked on and what changed because of it.',todo:true},
-    {when:'To be added',t:'Job title, company, dates',d:'One or two lines on what you worked on and what changed because of it.',todo:true},
-    {when:'To be added',t:'Job title, company, dates',d:'One or two lines on what you worked on and what changed because of it.',todo:true}],
-  projects:[
-    {when:'2026',t:'Odiseja',u:'#odiseja',d:'A walk through a nature park that tells its folklore story, for Latvia’s State Forest.'},
-    {when:'2023',t:'Joint',u:'#joint',d:'A delivery app concept that lets shoppers split the bill for one van.'},
-    {when:'Dado Foods',t:'Smart Menu AI',u:'#smartmenu',d:'A digital menu for diners, with a dashboard for the restaurants behind it.'},
-    {when:'Website',t:'Plot 1792',d:'Serviced apartments in Abuja.'}],
+    {at:'Plot 1792 Apartments',t:'Project Manager',when:'Jul 2025 – Jul 2026',where:'Abuja, Nigeria · Part-time',img:'',d:['Ran end-to-end service delivery for a short-stay apartment business, from digital booking and onboarding to the stay and check-out.','Designed the processes that link online booking to what happens on site. Repeat bookings went up by 23%.']},
+    {at:'SmartMenu AI, Dado Foods',t:'Product/UX Designer',when:'Jun 2024 – Aug 2025',where:'Nigeria · Early-stage startup',img:'',u:'#smartmenu',d:['Led the design of an AI-enabled menu app from nothing to high-fidelity prototypes, working directly with the founders and engineers.','Observed, interviewed and surveyed about 30 diners, and found that many gave up on in-app orders halfway to call a waiter. I redesigned the ordering flow and A/B tested it against the original. Completed in-app orders went up by 20%.','Designed the restaurant dashboard, with AI features that turn an uploaded menu into an editable digital one and generate dish photos.','Built a design system to keep the product consistent as it grew.']},
+    {at:'Webdott Design Agency',t:'Website & UI Designer',when:'Feb 2024 – Dec 2025',where:'Remote · Freelance contract',img:'',d:['Designed and shipped more than 80 websites for international clients in WordPress, Webflow and Framer, turning business goals into clear web experiences.']},
+    {at:'StackBuld',t:'UI/UX Designer',when:'Oct 2022 – Sep 2023',where:'Nigeria · Design agency',img:'',d:['Designed end-to-end user flows and high-fidelity screens for exchange and digital wallet products, for fintech and Web3 clients around the world.','Built a design system that made the team 11% faster and kept components consistent across products.','Worked with product managers and engineers to ship features that brought an 8% increase in gross profit.']},
+    {at:'Snikpic',t:'Junior Product Designer',when:'Aug 2022 – Oct 2022',where:'Brussels, Belgium · Remote',img:'',d:['Worked with the CEO, CTO and engineers on the product roadmap and the design of new features.','Designed an email bridge that connects an agency’s chat channels to its clients’ inboxes, and improved the flow agencies use to put their own brand on the product.']},
+    {at:'FiranṣẹFood, Varscon',t:'UI/UX Design Intern',when:'May 2021 – Apr 2022',where:'Lagos, Nigeria · Remote',img:'',d:['Took a food delivery app’s first version from interaction flows and wireframes to prototypes and final screens.','Gathered user feedback on that first version, then designed fixes for the problems people ran into.']}],
   study:[
-    {when:'Now',t:'Master’s in Service Design Strategies and Innovations',d:'Erasmus Mundus programme, across Latvia, Finland and Estonia.'},
-    {when:'First degree',t:'Pure and Industrial Chemistry'}],
-  mentoring:[
-    {when:'September 2025',t:'She Code Africa',d:'UI/UX design mentor, Cycle 1'},
-    {when:'March 2025',t:'TechGirls Drive Advocacy',d:'Volunteer mentor'},
-    {when:'2024',t:'Design Chics',d:'Star Girl mentor'}],
+    {at:'Erasmus Mundus Joint Master’s',t:'Service Design Strategies and Innovations',when:'Sep 2026 – Jun 2028',where:'Latvia, Finland, Estonia',d:['On a full scholarship, ranked 14th of nearly 1,000 applicants. I study at the Art Academy of Latvia, the University of Lapland and the Estonian Academy of Arts.']},
+    {at:'University of Nigeria, Nsukka',t:'BSc Pure and Industrial Chemistry',when:'2023',where:'Nsukka, Nigeria',d:['My thesis looked at using oyster shells to clean dye out of wastewater. Designing those experiments taught me to test an idea before trusting it, and I still work that way.']}],
+  community:[
+    {at:'Baptist Comprehensive Academy',t:'Computer Science & Digital Design Teacher',when:'Apr 2025 – Apr 2026',where:'Karu-Masaka, Nigeria · NYSC',d:['Designed a curriculum that pairs computer science basics with interface design, and ran monthly digital literacy workshops for more than 90 students.']},
+    {at:'National Youth Service Corps',t:'President, Community Development Service',when:'Sep 2025 – Apr 2026',where:'Nigeria',d:['Led a team running chess-based learning in more than five schools.']},
+    {at:'Celebration Church International',t:'Photographer & Photo Editor',when:'Mar 2024 – Jun 2026',where:'Photography and Storytelling Unit',d:['Photographed services, usually twice a week, and edited the pictures in Lightroom.']},
+    {at:'She Code Africa',t:'Product Design Mentor',when:'2024 – 2025',where:'Mentoring',d:['Ran weekly portfolio and design critique sessions for women entering UI/UX. I have also mentored with TechGirls Drive Advocacy and Design Chics.']},
+    {at:'Google Developer Group Enugu',t:'Speaker',when:'Dec 2023',where:'Enugu, Nigeria',d:['Gave a talk called “The Role of Psychology in Conversion Rate Optimization”.']}],
+  /* One crumpled paper each. c = paper colour, ink = text colour, img = photo (blank shows a placeholder). */
   skills:[
-    {t:'Understanding people',d:'Interviews, surveys, workshop facilitation, personas, journey mapping and usability testing.',see:[['Odiseja','#odiseja'],['Joint','#joint']]},
-    {t:'Designing the thing',d:'Product design, UX, dashboards for SaaS products, websites and service design.',see:[['Smart Menu AI','#smartmenu'],['Odiseja','#odiseja']]},
-    {t:'Building it',d:'Framer and WordPress websites.'}],
-  links:[['LinkedIn','https://www.linkedin.com/in/ezinnepixel/'],['Medium','https://medium.com/@ezinnepixel']]
+    {l:'research',t:'User research',c:'#F2C230',ink:'#151514',img:'',d:'I interview, survey and watch people where things actually happen, then sort what I hear until the pattern shows.',k:'Interviews, surveys, observation, affinity mapping'},
+    {l:'facilitation',t:'Facilitation',c:'#F47C3C',ink:'#151514',img:'',d:'I run sessions where everyone gets to shape the idea. One workshop with six locals in Tērvete gave us 36 ideas.',k:'Co-creation workshops, icebreakers, LEGO Serious Play'},
+    {l:'service design',t:'Service design',c:'#4DC580',ink:'#151514',img:'',d:'I map the whole experience, including the people and processes behind it that nobody sees on a screen.',k:'Journey maps, service blueprints, ecosystem maps, personas'},
+    {l:'product design',t:'Product design',c:'#6A3CF0',ink:'#FFFFFF',img:'',d:'I take apps and dashboards from a rough user flow to finished screens that are ready to build.',k:'User flows, wireframes, high-fidelity UI, Figma'},
+    {l:'prototyping',t:'Prototyping',c:'#1D62E8',ink:'#FFFFFF',img:'',d:'I make ideas clickable early, so people can react to something real. Sometimes in Figma, sometimes in code with AI.',k:'Figma, Figma Make, Claude Code, experience prototypes'},
+    {l:'testing',t:'Testing',c:'#F78DB8',ink:'#151514',img:'',d:'I put designs in front of people before trusting them. One A/B tested ordering flow raised completed orders by 20%.',k:'Usability tests, A/B tests, heuristic evaluation'},
+    {l:'design systems',t:'Design systems',c:'#76C0F4',ink:'#151514',img:'',d:'I build shared components and rules, so a product stays consistent and a team can move faster.',k:'Component libraries, style guides, handover'},
+    {l:'websites',t:'Websites',c:'#BBA3F7',ink:'#151514',img:'',d:'I design websites and build them too. More than 80 so far, for clients in different countries.',k:'Framer, Webflow, WordPress'}],
+  also:'I also use Miro, FigJam, Notion, Adobe Creative Suite and Lightroom. I speak English and Igbo.',
+  links:[['LinkedIn','https://www.linkedin.com/in/callmeose/'],['Medium','https://medium.com/@ezinnepixel']]
 };
 const WORK=['Case study one','Case study two','Case study three','Case study four'];
 const FILTERS=['Service design','Product design','Website design','Research'];
@@ -1516,6 +1563,7 @@ const sfx=(()=>{
     tick(){tone(1900,.03,.025,'square',.8)},
     riffle(){if(!ok())return;const t0=c.currentTime,s=noise(),f=c.createBiquadFilter(),g=c.createGain();f.type='lowpass';f.frequency.value=900;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.07,t0+.04);g.gain.exponentialRampToValueAtTime(.0001,t0+.24);s.connect(f).connect(g).connect(m);s.start(t0);s.stop(t0+.26);
       const n=8+Math.floor(Math.random()*4);for(let i=0;i<n;i++){const t=t0+.05+i*(.02+Math.random()*.014)*(1+i*.06),b=noise(),bf=c.createBiquadFilter(),bg=c.createGain();bf.type='bandpass';bf.frequency.value=2200+Math.random()*2800;bf.Q.value=1.1;const v=(.05+Math.random()*.05)*(1-i/(n+4));bg.gain.setValueAtTime(0,t);bg.gain.linearRampToValueAtTime(v,t+.003);bg.gain.exponentialRampToValueAtTime(.0001,t+.04);b.connect(bf).connect(bg).connect(m);b.start(t,Math.random());b.stop(t+.06)}},
+    crumple(len=.6){if(!ok())return;const t0=c.currentTime;for(let i=0;i<22;i++){const s=noise(),f=c.createBiquadFilter(),g=c.createGain(),t=t0+Math.random()*len;f.type='bandpass';f.frequency.value=1800+Math.random()*4200;f.Q.value=1.2;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.03+Math.random()*.07,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+.03+Math.random()*.05);s.connect(f).connect(g).connect(m);s.start(t);s.stop(t+.1)}},
     page(){if(!ok())return;const s=noise(),f=c.createBiquadFilter(),g=c.createGain(),t=c.currentTime;f.type='highpass';f.frequency.value=2500;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.09,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.18);s.connect(f).connect(g).connect(m);s.start(t);s.stop(t+.2)},
     pick(){tone(330,.09,.12,'triangle',1.6)},
     drop(){tone(260,.14,.16,'sine',.55);tone(130,.12,.08,'sine',.7)},
@@ -1709,10 +1757,230 @@ async function copyMail(e){
   const b=e.currentTarget,was=b.textContent;let ok=true;try{await navigator.clipboard.writeText('ezesarah82@gmail.com')}catch(err){ok=false}
   b.textContent=ok?'Copied':'Copy didn’t work, please select it above';setTimeout(()=>b.textContent=was,1800);
 }
+/* ═════════ crumpled papers (skills) ═════════
+   Each paper is a real sheet of points. Crumpling folds it, over and over, along random planes that close in
+   on the middle, so the creases stay sharp and the sheet never stretches. c = 0 is flat, 1 is a tight ball. */
+let papersOff=null;
+function papers(el,skills){
+  papersOff?.();
+  const cv=el.querySelector('canvas'),row=[...el.querySelectorAll('.pp-b')],hit=el.querySelector('.pp-x'),say=el.querySelector('.pp-say');
+  const calm=matchMedia('(prefers-reduced-motion:reduce)');
+  const words=k=>`<div style="background:${k.c};color:${k.ink}"><b>${k.t}</b><p>${k.d}</p><p>${k.k}</p></div>`;
+  const flat=()=>{el.classList.add('flat');say.removeAttribute('aria-live');say.innerHTML=skills.map(words).join('')};
+  const gl=cv.getContext('webgl2',{antialias:true,premultipliedAlpha:true});
+  if(!gl)return flat();
+
+  const CW=320,CH=424,NX=56,NY=74,NV=(NX+1)*(NY+1),ASP=CH/CW;
+  const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,smooth=(a,b,v)=>{v=clamp((v-a)/(b-a),0,1);return v*v*(3-2*v)};
+  const program=(v,f)=>{const p=gl.createProgram();for(const [t,src] of [[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){const s=gl.createShader(t);gl.shaderSource(s,'#version 300 es\nprecision highp float;\n'+src);gl.compileShader(s);gl.attachShader(p,s)}gl.linkProgram(p);
+    const u={},n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);for(let i=0;i<n;i++){const a=gl.getActiveUniform(p,i).name;u[a]=gl.getUniformLocation(p,a)}return {p,u}};
+  const sheet=program(`
+    layout(location=0) in vec3 pos;layout(location=1) in vec3 nor;layout(location=2) in vec2 uv;
+    uniform mat3 rot;uniform vec2 at,res;uniform float size;out vec3 vP,vN,vL;out vec2 vUv;
+    void main(){vec3 p=rot*pos;vP=p;vL=pos;vN=rot*nor;vUv=uv;vec2 q=at+vec2(p.x,-p.y)*size;gl_Position=vec4(q.x/res.x*2.-1.,1.-q.y/res.y*2.,-p.z*.5,1.);}`,`
+    in vec3 vP,vN,vL;in vec2 vUv;uniform sampler2D tex;uniform vec3 col;uniform float c,ball,face;out vec4 o;
+    void main(){
+      vec3 f=normalize(cross(dFdx(vP),dFdy(vP)));if(f.z<0.)f=-f;
+      vec3 s=normalize(vN);if(s.z<0.)s=-s;
+      vec3 n=normalize(mix(s,f,smoothstep(.05,.45,c)));
+      vec3 L=normalize(vec3(-.45,.62,.72));
+      float d=dot(n,L),flatD=L.z,k=mix(mix(.45,1.7,face),.78,smoothstep(0.,.5,c));
+      float lit=1.+(d-flatD)*k;
+      lit*=mix(1.,mix(.66,1.12,smoothstep(ball*.45,ball*1.05,length(vP))),smoothstep(.45,1.,c));
+      vec3 base=col;
+      if(gl_FrontFacing)base=mix(col,texture(tex,vUv).rgb,1.-smoothstep(.72,.95,c));
+      lit=clamp(lit,.42,1.32);
+      vec3 q=lit<1.?base*mix(vec3(lit),pow(base,vec3(.6))*.5+.5,.22):mix(base,vec3(1.),(lit-1.)*.62);
+      o=vec4(q,1.);
+    }`);
+  const shade=program(`
+    uniform vec4 box;uniform vec2 res;out vec2 q;
+    void main(){vec2 k=vec2(gl_VertexID&1,gl_VertexID>>1)*2.-1.;q=k*(box.zw+60.);vec2 p=box.xy+q;gl_Position=vec4(p.x/res.x*2.-1.,1.-p.y/res.y*2.,0.,1.);}`,`
+    in vec2 q;uniform vec4 box;uniform float r,blur,a;out vec4 o;
+    void main(){vec2 d=abs(q)-box.zw+r;float s=length(max(d,0.))+min(max(d.x,d.y),0.)-r;float k=1.-smoothstep(-blur,blur,s);o=vec4(0.,0.,0.,k*k*a);}`);
+
+  /* shared: the flat sheet's texture coordinates and triangles */
+  const uv=new Float32Array(NV*2),ix=new Uint16Array(NX*NY*6);
+  for(let y=0,i=0;y<=NY;y++)for(let x=0;x<=NX;x++,i++){uv[i*2]=x/NX;uv[i*2+1]=y/NY}
+  for(let y=0,k=0;y<NY;y++)for(let x=0;x<NX;x++){const a=y*(NX+1)+x,b=a+1,c=a+NX+1,d=c+1;ix.set((x+y)&1?[a,c,b,b,c,d]:[a,c,d,a,d,b],k);k+=6}
+  const uvB=gl.createBuffer(),ixB=gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER,uvB);gl.bufferData(gl.ARRAY_BUFFER,uv,gl.STATIC_DRAW);
+
+  const BALL=.235;
+  const items=skills.map((k,i)=>{
+    let s=(i+3)*7919;const rnd=()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296};
+    const folds=[];
+    for(let j=0;j<64;j++){const z=rnd()*2-1,a=rnd()*6.283,r=Math.sqrt(1-z*z);folds.push([r*Math.cos(a),r*Math.sin(a),z,.84+rnd()*.26])}
+    /* soft dents that stay in the paper after it is smoothed out */
+    const dents=[];for(let j=0;j<11;j++){const a=rnd()*6.283,f=4+rnd()*11;dents.push([Math.cos(a)*f,Math.sin(a)*f,rnd()*6.283,1/f])}
+    const vao=gl.createVertexArray(),pB=gl.createBuffer(),nB=gl.createBuffer();gl.bindVertexArray(vao);
+    for(const [n,b,z] of [[0,pB,3],[1,nB,3],[2,uvB,2]]){gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.enableVertexAttribArray(n);gl.vertexAttribPointer(n,z,gl.FLOAT,false,0,0)}
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ixB);
+    const hex=parseInt(k.c.slice(1),16);
+    return {k,i,folds,dents,vao,pB,nB,P:new Float32Array(NV*3),N:new Float32Array(NV*3),col:[hex>>16,hex>>8&255,hex&255].map(v=>v/255),
+      c:1,made:-1,open:0,rx:rnd()*2-1,ry:rnd()*2-1,rz:rnd()*6-3,lift:0,up:calm.matches?0:1,x:0,y:0,anim:null,hover:0,hv:0,tex:null};
+  });
+  gl.bindVertexArray(null);
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ixB);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,ix,gl.STATIC_DRAW);
+
+  function make(t){
+    if(t.made===t.c)return;t.made=t.c;
+    const {P,N,folds,dents,c}=t,close=Math.pow(1-c,1.7),wob=mix(.0011,.05,smooth(0,.7,c));
+    let ex=0;
+    for(let i=0,v=0;i<NV;i++,v+=3){
+      const u=uv[i*2],w=uv[i*2+1];let x=u-.5,y=(.5-w)*ASP,z=0;
+      for(const d of dents){const q=Math.sin(x*d[0]+y*d[1]+d[2]);z+=(1-Math.abs(q)*2)*d[3]*5}
+      z*=wob*2;
+      for(let r=0;r<2;r++)for(const f of folds){
+        const lim=BALL*f[3]+close*1.05,h=x*f[0]+y*f[1]+z*f[2]-lim;
+        if(h>0){x-=2*h*f[0];y-=2*h*f[1];z-=2*h*f[2]}
+      }
+      P[v]=x;P[v+1]=y;P[v+2]=z;ex=Math.max(ex,Math.abs(x));
+    }
+    N.fill(0);
+    for(let k=0;k<ix.length;k+=3){
+      const a=ix[k]*3,b=ix[k+1]*3,d=ix[k+2]*3,ux=P[b]-P[a],uy=P[b+1]-P[a+1],uz=P[b+2]-P[a+2],vx=P[d]-P[a],vy=P[d+1]-P[a+1],vz=P[d+2]-P[a+2];
+      const nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;
+      for(const q of [a,b,d]){N[q]+=nx;N[q+1]+=ny;N[q+2]+=nz}
+    }
+    gl.bindBuffer(gl.ARRAY_BUFFER,t.pB);gl.bufferData(gl.ARRAY_BUFFER,P,gl.DYNAMIC_DRAW);
+    gl.bindBuffer(gl.ARRAY_BUFFER,t.nB);gl.bufferData(gl.ARRAY_BUFFER,N,gl.DYNAMIC_DRAW);
+  }
+
+  /* what is written on the paper */
+  function write(t,photo){
+    const S=3,q=document.createElement('canvas');q.width=CW*S;q.height=CH*S;const g=q.getContext('2d'),{k}=t;g.scale(S,S);
+    g.fillStyle=k.c;g.fillRect(0,0,CW,CH);
+    const px=18,pw=CW-36,ph=186;
+    if(photo){const r=Math.max(pw/photo.naturalWidth,ph/photo.naturalHeight),w=pw/r,h=ph/r;g.drawImage(photo,(photo.naturalWidth-w)/2,(photo.naturalHeight-h)/2,w,h,px,px,pw,ph)}
+    else{
+      g.fillStyle='rgba(255,255,255,.3)';g.fillRect(px,px,pw,ph);
+      g.strokeStyle=g.fillStyle=k.ink;g.lineWidth=1.5;g.lineJoin='round';g.globalAlpha=.75;
+      g.save();g.translate(CW/2-14,px+ph/2-26);g.scale(1.17,1.17);g.beginPath();g.roundRect(2,3,20,17,2.5);g.moveTo(10,9);g.arc(8.4,9,1.6,0,7);g.moveTo(3,18);g.lineTo(9.5,12.5);g.lineTo(13,15.5);g.lineTo(16,13);g.lineTo(21,17.5);g.stroke();g.restore();
+      g.font='400 13px Geist,sans-serif';g.textAlign='center';g.fillText('Image to come',CW/2,px+ph/2+22);g.globalAlpha=1;g.textAlign='left';
+    }
+    let y=px+ph+34;
+    const para=(txt,font,lh)=>{g.font=font;let line='';for(const w of txt.split(' ')){if(g.measureText(line+w).width>pw){g.fillText(line,px,y);y+=lh;line=''}line+=w+' '}g.fillText(line,px,y);y+=lh};
+    g.fillStyle=k.ink;para(k.t,'700 27px Gabarito,sans-serif',28);
+    para(k.d,'400 15.5px Geist,sans-serif',21.5);y+=7;
+    para(k.k,'500 13px Geist,sans-serif',18);
+    t.tex??=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t.tex);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,q);gl.generateMipmap(gl.TEXTURE_2D);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+    for(const w of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,w,gl.CLAMP_TO_EDGE);
+    const an=gl.getExtension('EXT_texture_filter_anisotropic');if(an)gl.texParameterf(gl.TEXTURE_2D,an.TEXTURE_MAX_ANISOTROPY_EXT,4);
+  }
+
+  /* layout: the canvas reaches past the row so an open paper has room */
+  let W=0,H=0,up=0,card=CW,ballPx=0,dpr=1,cur=null;
+  function place(){
+    const w=el.clientWidth,h=el.clientHeight;if(!w)return;
+    const side=Math.min(24,el.getBoundingClientRect().left);
+    card=Math.min(CW,w-24);up=Math.max(0,card*ASP-h+60)+40;W=w+side*2;H=h+up+50;dpr=Math.min(2,devicePixelRatio||1);
+    cv.style.cssText=`left:${-side}px;top:${-up}px;width:${W}px;height:${H}px`;
+    cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+    const o=el.getBoundingClientRect();
+    row.forEach((b,i)=>{const r=b.getBoundingClientRect(),t=items[i];ballPx=Math.min(r.width*.98,r.height-38,140);
+      t.hx=r.left-o.left+r.width/2+side;t.hy=r.bottom-o.top+up-(r.height-30)/2;
+      t.ox=clamp(t.hx,side+card/2,W-side-card/2);t.oy=clamp(t.hy+ballPx/2-card*ASP/2,card*ASP/2+14,H-card*ASP/2-30)});
+    if(cur)putHit();
+    ask();
+  }
+  const putHit=()=>{const l=parseFloat(cv.style.left);hit.style.cssText=`left:${cur.ox-card/2+l}px;top:${cur.oy-card*ASP/2-up}px;width:${card}px;height:${card*ASP}px`};
+
+  function draw(){
+    gl.viewport(0,0,cv.width,cv.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+    const list=[...items].sort((a,b)=>(a.c<1||a===cur)-(b.c<1||b===cur)||(a===cur)-(b===cur));
+    for(const t of list){
+      make(t);
+      const o=t.open,x=mix(t.hx,t.ox,o),y=mix(t.hy,t.oy,o)-t.lift-t.hv*7-t.up*(t.hy+140);
+      const size=mix(ballPx/(BALL*2.06),card,smooth(0,1,1-t.c));
+      const rz=t.rz+t.hv*.22+t.up*3,ry=t.ry+t.hv*.3,rx=t.rx+t.up*2;
+      const [a,b,c,d,e,f]=[Math.cos(rx),Math.sin(rx),Math.cos(ry),Math.sin(ry),Math.cos(rz),Math.sin(rz)];
+      const M=[e*c,f*c,-d, e*d*b-f*a,f*d*b+e*a,c*b, e*d*a+f*b,f*d*a-e*b,c*a];   /* Rz · Ry · Rx, column by column */
+      /* the shadow follows the outline the paper has right now */
+      let hx=0,hy=0;for(let v=0;v<t.P.length;v+=21){const X=t.P[v],Y=t.P[v+1],Z=t.P[v+2];hx=Math.max(hx,Math.abs(M[0]*X+M[3]*Y+M[6]*Z));hy=Math.max(hy,Math.abs(M[1]*X+M[4]*Y+M[7]*Z))}
+      const round=smooth(.1,.6,t.c),half=hx*size*mix(.97,.88,round),halfY=hy*size*mix(.97,.88,round);
+      gl.enable(gl.BLEND);gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.disable(gl.DEPTH_TEST);
+      gl.useProgram(shade.p);gl.uniform2f(shade.u.res,W,H);
+      const far=8+t.lift*.3+t.hv*5;
+      gl.uniform4f(shade.u.box,x+far*.9,y+far+(1-o)*4+t.up*60,half,halfY);gl.uniform1f(shade.u.r,mix(4,Math.min(half,halfY),round));gl.uniform1f(shade.u.blur,14+far*.8);gl.uniform1f(shade.u.a,.24*(1-t.up)*mix(1,.35+.65*Math.abs(c*a),1-round));
+      gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+      gl.disable(gl.BLEND);gl.enable(gl.DEPTH_TEST);gl.clear(gl.DEPTH_BUFFER_BIT);
+      gl.useProgram(sheet.p);const u=sheet.u;
+      gl.uniformMatrix3fv(u.rot,false,M);
+      gl.uniform2f(u.at,x,y);gl.uniform2f(u.res,W,H);gl.uniform1f(u.size,size);gl.uniform3fv(u.col,t.col);gl.uniform1f(u.c,t.c);gl.uniform1f(u.ball,BALL);gl.uniform1f(u.face,Math.pow(Math.abs(c*a),6));
+      gl.bindTexture(gl.TEXTURE_2D,t.tex);gl.bindVertexArray(t.vao);gl.drawElements(gl.TRIANGLES,ix.length,gl.UNSIGNED_SHORT,0);gl.bindVertexArray(null);
+    }
+  }
+  let raf=0;const ask=()=>{raf||=requestAnimationFrame(frame)};
+  function frame(now){
+    raf=0;if(!cv.isConnected)return off();
+    let busy=false;
+    for(const t of items){
+      if(t.anim){const p=clamp((now-t.anim.t0)/t.anim.ms,0,1);t.anim.f(p);if(p<1)busy=true;else t.anim=null}
+      const d=t.hover-t.hv;if(Math.abs(d)>.004){t.hv+=d*.2;busy=true}else t.hv=t.hover;
+    }
+    draw();if(busy)ask();
+  }
+  const run=(t,ms,f)=>{if(calm.matches){t.anim=null;f(1)}else t.anim={t0:performance.now(),ms,f};ask()};
+  const turn=a=>a-Math.round(a/6.28318)*6.28318;   /* shortest way back to upright */
+
+  function open(t){
+    if(cur===t)return;if(cur)close();
+    cur=t;const b=row[t.i];b.setAttribute('aria-expanded','true');t.hover=0;
+    say.innerHTML=words(t.k);hit.hidden=false;putHit();sfx.crumple(.75);
+    const s={c:t.c,o:t.open,rx:turn(t.rx),ry:turn(t.ry),rz:turn(t.rz)},tilt=(t.i%2?1:-1)*.012;
+    run(t,1050,p=>{
+      const m=smooth(0,.7,p),e=1-Math.pow(1-p,3);
+      t.c=p===1?0:s.c*Math.pow(1-smooth(0,1,p),1.25);t.open=mix(s.o,1,m);t.lift=Math.sin(Math.min(1,p*1.25)*Math.PI)*26;t.up=0;
+      t.rx=mix(s.rx,0,e);t.ry=mix(s.ry,0,e);t.rz=mix(s.rz,tilt,smooth(0,.85,p));
+    });
+    /* keep the whole paper on screen */
+    const r=el.getBoundingClientRect(),top=r.top-up+t.oy-card*ASP/2,bot=top+card*ASP,over=top<112?top-112:bot>innerHeight-16?Math.min(bot-innerHeight+16,top-112):0;
+    if(over)scrollBy({top:over,behavior:calm.matches?'auto':'smooth'});
+  }
+  function close(){
+    const t=cur;if(!t)return;cur=null;row[t.i].setAttribute('aria-expanded','false');hit.hidden=true;say.textContent='';sfx.crumple(.45);
+    const s={c:t.c,o:t.open,rx:t.rx,ry:t.ry,rz:t.rz},w=t.i%2?1:-1;
+    run(t,820,p=>{
+      const e=smooth(0,1,p);
+      t.c=mix(s.c,1,1-Math.pow(1-smooth(.08,1,p),1.6));t.open=mix(s.o,0,smooth(.25,1,p));t.lift=Math.sin(p*Math.PI)*18;
+      t.ry=mix(s.ry,Math.PI*.96*w,smooth(0,.6,p));t.rx=mix(s.rx,.5,e);t.rz=mix(s.rz,1.3*w,e);
+    });
+  }
+  row.forEach((b,i)=>{
+    b.addEventListener('click',()=>cur===items[i]?close():open(items[i]));
+    b.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse'||cur===items[i])return;items[i].hover=1;sfx.hover(i);ask()});
+    b.addEventListener('pointerleave',()=>{items[i].hover=0;ask()});
+  });
+  hit.addEventListener('click',close);
+  const outside=e=>{if(cur&&!e.target.closest('.pp-b,.pp-x'))close()},esc=e=>{if(e.key==='Escape'&&cur){e.stopPropagation();close()}};
+  document.addEventListener('click',outside);document.addEventListener('keydown',esc,true);
+  const ro=new ResizeObserver(place);ro.observe(el);
+  /* they drop onto the page the first time you reach them */
+  const io=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;io.disconnect();
+    items.forEach((t,i)=>{if(t.up)run(t,720+i*85,p=>{const q=clamp((p*(720+i*85)-i*85)/720,0,1);t.up=q<.62?1-Math.pow(q/.62,2):.09*Math.sin((q-.62)/.38*Math.PI)*(1-q)*2})})},{threshold:.25});
+  io.observe(el);
+  function off(){cancelAnimationFrame(raf);ro.disconnect();io.disconnect();document.removeEventListener('click',outside);document.removeEventListener('keydown',esc,true);gl.getExtension('WEBGL_lose_context')?.loseContext();papersOff=null}
+  papersOff=off;
+  cv.addEventListener('webglcontextlost',()=>{if(cv.isConnected&&papersOff===off){hit.hidden=true;flat()}});
+
+  items.forEach(t=>write(t));
+  Promise.all(['700 27px Gabarito','400 15px Geist','500 13px Geist'].map(f=>document.fonts.load(f))).catch(()=>{}).then(()=>{if(papersOff!==off)return;items.forEach(t=>write(t));ask()});
+  items.forEach(t=>{if(!t.k.img)return;const m=new Image();m.onload=()=>{t.photo=m;if(papersOff===off){write(t,m);ask()}};m.src=t.k.img});
+  place();
+}
 function openMore(){
   startReading('more-about');
   const A=ABOUT;
-  const rows=l=>`<ul class="ma-list">${l.map(x=>`<li${x.todo?' class="todo"':''}><span class="k">${x.when}</span><div><b>${x.u?`<a href="${x.u}">${x.t}</a>`:x.t}</b>${x.d?`<span>${x.d}</span>`:''}</div></li>`).join('')}</ul>`;
+  const xp=(l,g)=>`<ul class="xp">${l.map((x,i)=>`<li>
+    <h4><button type="button" class="xp-h" aria-expanded="false" aria-controls="xp-${g}${i}"><span>${x.at}</span><span>${x.t}</span><span>${x.when}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></button></h4>
+    <div class="xp-p" id="xp-${g}${i}"><div><div class="xp-in">
+      <span class="xp-w">${x.where}</span>
+      <div class="xp-d">${x.d.map(t=>`<p>${t}</p>`).join('')}${x.u?`<a href="${x.u}">See the case study</a>`:''}</div>
+      ${x.img===undefined?'':x.img?`<img src="${x.img}" alt="${x.alt||''}" loading="lazy">`:'<div class="ph-img" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="m4 18 5.5-5 3.5 3 3-2.5 4.5 4"/></svg>Image to come</div>'}
+    </div></div></div></li>`).join('')}</ul>`;
   const pic=(f,w,h,alt,cap,c='')=>`<figure class="${c}"><img src="img/story/${f}.webp" width="${w}" height="${h}" loading="lazy" alt="${alt}"><figcaption>${cap}</figcaption></figure>`;
   /* four parts: chemistry, early design work, Erasmus Mundus, life outside work */
   const story=`<section class="cs-sec st" id="cs-story" aria-label="My story">
@@ -1742,11 +2010,15 @@ function openMore(){
     <p class="st-end">At the heart of it all, I want to keep doing work that makes sense for people, creates value, and leaves things a little better than I found them. And I’m excited to see where that takes me.</p>
   </section>`;
   const secs=[
-    ['experience','Work experience','Where I’ve worked, and what I’ve made.',`${rows(A.jobs)}
-      <h3>Projects</h3>${rows(A.projects)}
-      <h3>Education</h3>${rows(A.study)}
-      <h3>Mentoring</h3>${rows(A.mentoring)}`],
-    ['skills','Skills','What I bring to a team.',`<dl class="ma-sk">${A.skills.map(k=>`<div><dt>${k.t}</dt><dd>${k.d}</dd>${k.see?`<dd class="in">See it in ${k.see.map(([t,u])=>`<a href="${u}">${t}</a>`).join(' and ')}</dd>`:''}</div>`).join('')}</dl>`],
+    ['experience','Work experience','Work experience',`${xp(A.jobs,'j')}
+      <h3>Education</h3>${xp(A.study,'s')}
+      <h3>Community</h3>${xp(A.community,'c')}`],
+    ['skills','Skills','Skills',`<p>Pick up a paper to see what’s written on it.</p>
+      <div class="pp" id="pp"><canvas aria-hidden="true"></canvas>
+        <div class="pp-row">${A.skills.map((k,i)=>`<button type="button" class="pp-b" aria-expanded="false" aria-controls="ppSay" data-i="${i}"><span>${k.l}</span></button>`).join('')}</div>
+        <button type="button" class="pp-x" tabindex="-1" aria-hidden="true" hidden></button>
+        <div class="pp-say" id="ppSay" aria-live="polite"></div></div>
+      <p class="pp-also">${A.also}</p>`],
     ['contact','Contact','Say hello.',`<p>Have a project, a role or a question? I’m open to work, and I’d love to hear from you.</p>
       <a class="ma-mail" href="mailto:ezesarah82@gmail.com">ezesarah82@gmail.com</a>
       <div class="ma-links"><button type="button" id="maCopy">Copy email address</button>${A.links.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t} ↗</a>`).join('')}</div>`]
@@ -1755,18 +2027,18 @@ function openMore(){
     <div class="cs-top"><button class="cs-back" id="csBack"><span>←</span> About me</button></div>
     <header class="ma-hero"><div><h1>${A.title}</h1><p>${A.lead}</p></div><figure><img src="img/story/portrait.webp" width="1040" height="1300" alt="Studio portrait of Ose seated in a cream suit"><figcaption>Photo by Doyin Deji</figcaption></figure></header>
     <dl class="cs-meta">${A.facts.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
-    ${story}
-    <div class="cs-grid">
-      <article class="cs-main" id="csMain">${secs.map(([id,,t,b])=>`<section class="cs-sec" id="cs-${id}"><h2>${t}</h2><div class="cs-body">${b}</div></section>`).join('')}</article>
-      <aside class="cs-rail" aria-label="Jump menu"><div class="cs-sticky">
-        <nav class="cs-toc" id="csToc"><small>On this page</small>${[['story','My story'],...secs].map(([id,n])=>`<a href="#more-about" data-s="cs-${id}">${n}</a>`).join('')}</nav>
-        <div class="cs-prog"><i id="csProg"></i></div>
-      </div></aside>
-    </div>
+    <nav class="cs-toc ma-jump" id="csToc" aria-label="On this page">${[['story','My story'],...secs].map(([id,n])=>`<a href="#more-about" data-s="cs-${id}">${n}</a>`).join('')}<i id="csProg" hidden></i></nav>
+    <article id="csMain">${story}${secs.map(([id,,t,b])=>`<section class="cs-sec ma-sec" id="cs-${id}"><h2>${t}</h2><div class="cs-body">${b}</div></section>`).join('')}</article>
   </div>`;
   wireToc();
   $('#csBack').addEventListener('click',()=>go('about',false));
   $('#maCopy').addEventListener('click',copyMail);
+  $$('.xp-h').forEach(b=>b.addEventListener('click',()=>{
+    const open=b.getAttribute('aria-expanded')!=='true';sfx.page();
+    $$('.xp-h[aria-expanded=true]').forEach(o=>o.setAttribute('aria-expanded','false'));
+    b.setAttribute('aria-expanded',open);
+  }));
+  papers($('#pp'),A.skills);
   const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');seen.unobserve(e.target)}}),{threshold:.15});
   $$('#cs [data-seen]').forEach(x=>seen.observe(x));
   showReading('about','About me','My Story','more-about');
