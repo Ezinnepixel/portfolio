@@ -695,7 +695,6 @@ html:not(.reading) .main{height:calc(100vh - 16px);height:calc(100dvh - 16px);mi
 .xp-p>div{min-height:0;overflow:hidden}
 .xp h4:has([aria-expanded=true])+.xp-p{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .45s var(--ease),visibility 0s}
 .xp .xp-h.still{cursor:default;font:400 16px/1.4 var(--body)}.xp-h.still:hover{color:var(--ink2)}
-.xp-note{margin:0 0 20px!important;font-size:16px}
 .xp-in{padding:8px 44px 32px 0}
 .xp-w{font-size:14px;line-height:1.7;color:var(--ink3)}
 .xp-d{grid-column:2;max-width:35em}
@@ -2114,7 +2113,7 @@ function openMore(){
   </section>`;
   const secs=[
     ['experience','Work experience','Work experience',`${xp(A.jobs,'j')}
-      <h3>Education</h3><p class="xp-note">My master’s is one Erasmus Mundus programme, Service Design Strategies and Innovations, run by the first three schools together.</p>${xp(A.study,'s')}
+      <h3>Education</h3>${xp(A.study,'s')}
       <h3>Community</h3>${xp(A.community,'c')}`],
     ['skills','Skills','Skills',`<p>Click on a paper to reveal the arsenal.</p>
       <div class="pp" id="pp"><canvas aria-hidden="true"></canvas>
