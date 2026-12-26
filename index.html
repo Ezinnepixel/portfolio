@@ -142,7 +142,7 @@ nav.menu{display:flex;flex-direction:column;gap:2px}
 .top{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:10px;height:52px;padding:0 16px;border-bottom:1px solid var(--line);flex:none;background:color-mix(in srgb,var(--panel) 82%,transparent);-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);border-radius:14px 14px 0 0}
 #crumb{display:inline-block;transition:opacity .2s,transform .3s var(--ease)}
 #crumb.swap{opacity:0;transform:translateY(-6px)}
-.crumbs{font-size:13px;color:var(--ink3);display:flex;gap:8px;align-items:center}
+.crumbs{white-space:nowrap;font-size:13px;color:var(--ink3);display:flex;gap:8px;align-items:center}
 .crumbs b{color:var(--ink);font-weight:500}
 .crumbs a{color:inherit;text-decoration:none;border-radius:6px;padding:2px 4px;margin:-2px -4px;transition:color .2s,background .2s}
 .crumbs a:hover{color:var(--ink);background:var(--hover)}
@@ -613,16 +613,41 @@ html:not(.reading) .main{height:calc(100vh - 16px);height:calc(100dvh - 16px);mi
 
 /* ───────── more about me ───────── */
 .cs[data-case=more]{--li:var(--accent);--te:var(--accent)}
-.ma-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:clamp(32px,6vw,80px);align-items:center;padding:28px 4px 40px}
-.ma-hero h1{margin:0 0 24px;font-size:clamp(46px,7vw,88px);line-height:1}
-.ma-hero p{margin:0;max-width:30em;font-size:clamp(18px,1.7vw,21px);line-height:1.5;color:var(--ink2)}
+.ma-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:clamp(32px,6vw,80px);align-items:center;padding:28px 4px 40px}
+.ma-hero h1{margin:0 0 24px;font-size:clamp(60px,9vw,124px);line-height:1}
+.ma-hero p{margin:0;max-width:18em;font-size:clamp(20px,2.1vw,27px);line-height:1.4;color:var(--ink2)}
 .ma-hero figure,.ma-pic{margin:0}
 .ma-hero img,.ma-pic img{display:block;width:100%;height:auto;border-radius:16px}
 .ma-hero figcaption,.ma-pic figcaption{margin-top:10px;font-size:12.5px;color:var(--ink3)}
 .ma-pic{margin:30px 0 8px}
 .cs[data-case=more] .cs-meta{border-top:1px solid var(--line);padding-inline:0}
-.ma-q{width:min(100%,330px);margin:34px 0 10px;padding:26px 26px 32px;background:#FFA552;color:#3b2310;font:700 21px/1.22 var(--head);transform:rotate(-1.6deg);clip-path:polygon(0 0,100% 0,100% 86%,90% 100%,0 100%)}
-.ma-q small{display:block;margin-bottom:10px;font:500 12px/1.3 var(--body)}
+.st{padding:clamp(56px,8vw,104px) 0 clamp(24px,4vw,48px)}
+.st-row{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:center;margin-bottom:clamp(72px,10vw,136px)}
+.st-tx p{margin:0 0 18px;max-width:34em;font-size:clamp(17px,1.35vw,18.5px);line-height:1.65;color:var(--ink2)}
+.st-tx p:last-child{margin:0}
+.st figure{margin:0;transition:transform .8s var(--spring)}
+.st img{display:block;width:100%;height:auto;border-radius:14px}
+.st figcaption{margin-top:10px;font-size:13px;color:var(--ink3)}
+/* photos lie a little crooked and straighten when hovered; they swing into place as they scroll in */
+.st .l{transform:rotate(-2deg)}.st .r{transform:rotate(1.8deg)}
+.st [data-seen]:not(.seen) .l{transform:translateY(46px) rotate(-7deg)}.st [data-seen]:not(.seen) .r{transform:translateY(46px) rotate(7deg)}
+.st .seen figure:is(.l,.r):hover{transform:rotate(0) scale(1.02);z-index:3}
+.st-a .st-ph{grid-column:2/6}.st-a .st-tx{grid-column:7/13}
+.st-b .st-tx{grid-column:1/7}.st-b .st-ph{grid-column:8/13}
+.st-c .st-ph{grid-column:1/6}.st-c .st-tx{grid-column:7/13}.st-c .st-wide{grid-column:1/-1;margin-top:clamp(40px,5vw,64px)}
+.st-d .st-tx{grid-column:1/6}.st-d .st-ph{grid-column:7/13}
+.st-pair{position:relative}.st-pair figure{position:relative}
+.st-b .r{width:78%}.st-b .l{width:74%;margin:-15% 0 0 26%;z-index:2}
+.st-d .r{width:72%}.st-d .l{width:50%;margin:-20% 0 0 50%;z-index:2}
+.st-pair .l img{box-shadow:0 0 0 6px var(--panel)}
+.st-b .r figcaption,.st-d .r figcaption{max-width:32%}
+.st-end{max-width:23em;margin:0 auto;text-align:center;text-wrap:balance;font:700 clamp(24px,3vw,38px)/1.28 var(--head);color:var(--ink)}
+@media (max-width:700px){
+  .st-row{display:flex;flex-direction:column;align-items:stretch;gap:32px}
+  .st-row .st-ph{order:-1}
+  .st-a .st-ph,.st-c .st-ph{width:84%;margin-inline:auto}
+  .st-c .st-wide{margin-top:0}
+}
 .ma-list{list-style:none;margin:0 0 8px;padding:0;border-top:1px solid var(--line)}
 .ma-list>li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 24px;padding:18px 0;border-bottom:1px solid var(--line)}
 .ma-list time,.ma-list .k{font-size:14px;line-height:1.7;color:var(--ink3)}
@@ -1433,9 +1458,9 @@ const ITEMS=[
 ];
 /* More about me page. Rows with todo:true are shown as dashed blanks: fill them in, then drop the flag. */
 const ABOUT={
-  title:'<svg class="lt" role="img" aria-label="More about me" viewBox="23 -750 6132 1000" style="width:6.132em"><path d="M667 0V-664H467L347 -177L227 -664H23V0H152V-453L275 0H413L537 -455V0ZM955 -96C876 -96 836 -146 836 -246C836 -346 876 -395 955 -395C1034 -395 1074 -346 1074 -246C1074 -146 1034 -96 955 -96ZM955 13C1108 13 1205 -90 1205 -246C1205 -403 1109 -505 955 -505C799 -505 702 -402 702 -246C702 -93 796 13 955 13ZM1374 0V-256C1374 -335 1413 -375 1493 -375C1505 -375 1517 -374 1529 -372V-505H1512C1459 -505 1409 -499 1366 -433V-492H1244V0ZM1650 -294C1655 -362 1698 -402 1750 -402C1801 -402 1849 -367 1851 -294ZM1985 -212C1985 -407 1905 -505 1754 -505C1603 -505 1516 -407 1516 -255C1516 -77 1598 13 1762 13C1867 13 1948 -44 1978 -145H1844C1835 -111 1798 -90 1756 -90C1692 -90 1650 -138 1646 -212ZM2553 -187C2552 -129 2502 -80 2435 -80C2394 -80 2372 -98 2372 -135C2372 -177 2396 -198 2470 -212C2518 -221 2541 -228 2554 -241ZM2684 0V-311C2684 -435 2630 -505 2474 -505C2316 -505 2260 -434 2258 -332H2379C2385 -376 2409 -405 2468 -405C2519 -405 2551 -386 2551 -354C2551 -320 2533 -307 2468 -298C2337 -280 2242 -264 2242 -122C2242 -42 2294 13 2406 13C2472 13 2524 -10 2555 -44C2556 -29 2559 -12 2563 0ZM2966 -93C2904 -93 2856 -151 2856 -234C2856 -341 2893 -394 2965 -394C3041 -394 3077 -343 3077 -242C3077 -154 3031 -93 2966 -93ZM2858 0 2859 -60C2890 -10 2936 13 2996 13C3120 13 3209 -85 3209 -251C3209 -400 3134 -505 3007 -505C2946 -505 2898 -480 2861 -428V-672H2733V0ZM3491 -96C3412 -96 3372 -146 3372 -246C3372 -346 3412 -395 3491 -395C3570 -395 3610 -346 3610 -246C3610 -146 3570 -96 3491 -96ZM3491 13C3644 13 3741 -90 3741 -246C3741 -403 3645 -505 3491 -505C3335 -505 3238 -402 3238 -246C3238 -93 3332 13 3491 13ZM4223 0V-492H4094V-208C4094 -143 4059 -96 3993 -96C3938 -96 3910 -126 3910 -188V-492H3780V-168C3780 -60 3849 13 3947 13C4015 13 4066 -13 4100 -69V0ZM4551 -196C4551 -135 4527 -100 4475 -100C4422 -100 4400 -136 4400 -198V-400H4672V-492H4400V-625H4272V-185C4272 -79 4329 13 4473 13C4612 13 4672 -80 4672 -184V-324H4551ZM5654 0V-341C5654 -433 5585 -505 5486 -505C5424 -505 5380 -481 5353 -427C5315 -484 5283 -505 5216 -505C5151 -505 5105 -485 5072 -420V-492H4950V0H5080V-299C5080 -363 5107 -395 5159 -395C5216 -395 5237 -375 5237 -296V0H5367V-294C5367 -354 5402 -399 5450 -399C5496 -399 5527 -357 5527 -298V0ZM5819 -294C5824 -362 5867 -402 5919 -402C5970 -402 6018 -367 6020 -294ZM6154 -212C6154 -407 6074 -505 5923 -505C5772 -505 5685 -407 5685 -255C5685 -77 5767 13 5931 13C6036 13 6117 -44 6147 -145H6013C6004 -111 5967 -90 5925 -90C5861 -90 5819 -138 5815 -212Z"/></svg>',
-  lead:'I’m Ozioma Sarah Eze, but you can call me Ose. I design digital products, and I’m curious about everything that happens around them.',
-  facts:[['From','Nigeria'],['Living in','Latvia'],['Studying','Master’s in Service Design'],['Designing for','Five years']],
+  title:'<svg class="lt" role="img" aria-label="My Story" viewBox="23 -750 3705 1000" style="width:3.705em"><path d="M667 0V-664H467L347 -177L227 -664H23V0H152V-453L275 0H413L537 -455V0ZM1026 15C1026 80 983 121 936 121C868 121 834 85 834 27H713C713 154 786 233 930 233C1056 233 1156 152 1156 13V-492H1026V-192C1026 -139 985 -100 926 -100C871 -100 843 -131 843 -192V-492H713V-173C713 -65 790 5 893 5C954 5 1008 -21 1026 -65ZM1945 -468C1940 -595 1846 -686 1678 -686C1516 -686 1435 -601 1435 -482C1435 -398 1475 -350 1546 -318C1593 -297 1646 -285 1728 -267C1811 -249 1831 -222 1831 -183C1831 -124 1784 -89 1702 -89C1613 -89 1556 -131 1554 -199H1420C1423 -50 1537 23 1701 23C1856 23 1966 -42 1966 -188C1966 -282 1920 -323 1862 -349C1813 -371 1740 -389 1665 -407C1591 -425 1562 -449 1562 -491C1562 -541 1603 -569 1681 -569C1765 -569 1806 -536 1813 -468ZM2274 -196C2274 -135 2250 -100 2198 -100C2145 -100 2123 -136 2123 -198V-400H2395V-492H2123V-625H1995V-185C1995 -79 2052 13 2196 13C2335 13 2395 -80 2395 -184V-324H2274ZM2682 -96C2603 -96 2563 -146 2563 -246C2563 -346 2603 -395 2682 -395C2761 -395 2801 -346 2801 -246C2801 -146 2761 -96 2682 -96ZM2682 13C2835 13 2932 -90 2932 -246C2932 -403 2836 -505 2682 -505C2526 -505 2429 -402 2429 -246C2429 -93 2523 13 2682 13ZM3101 0V-256C3101 -335 3140 -375 3220 -375C3232 -375 3244 -374 3256 -372V-505H3239C3186 -505 3136 -499 3093 -433V-492H2971V0ZM3597 15C3597 80 3554 121 3507 121C3439 121 3405 85 3405 27H3284C3284 154 3357 233 3501 233C3627 233 3727 152 3727 13V-492H3597V-192C3597 -139 3556 -100 3497 -100C3442 -100 3414 -131 3414 -192V-492H3284V-173C3284 -65 3361 5 3464 5C3525 5 3579 -21 3597 -65Z"/></svg>',
+  lead:'My design journey wasn’t exactly a straight line.',
+  facts:[['From','Nigeria'],['Living in','Latvia'],['Studying','Service Design Strategies and Innovations'],['Designing for','Five years']],
   jobs:[
     {when:'To be added',t:'Job title, company, dates',d:'One or two lines on what you worked on and what changed because of it.',todo:true},
     {when:'To be added',t:'Job title, company, dates',d:'One or two lines on what you worked on and what changed because of it.',todo:true},
@@ -1445,7 +1470,9 @@ const ABOUT={
     {when:'2023',t:'Joint',u:'#joint',d:'A delivery app concept that lets shoppers split the bill for one van.'},
     {when:'Dado Foods',t:'Smart Menu AI',u:'#smartmenu',d:'A digital menu for diners, with a dashboard for the restaurants behind it.'},
     {when:'Website',t:'Plot 1792',d:'Serviced apartments in Abuja.'}],
-  study:[{when:'Now',t:'Master’s in Service Design',d:'Studying across Latvia, Finland and Estonia.'}],
+  study:[
+    {when:'Now',t:'Master’s in Service Design Strategies and Innovations',d:'Erasmus Mundus programme, across Latvia, Finland and Estonia.'},
+    {when:'First degree',t:'Pure and Industrial Chemistry'}],
   mentoring:[
     {when:'September 2025',t:'She Code Africa',d:'UI/UX design mentor, Cycle 1'},
     {when:'March 2025',t:'TechGirls Drive Advocacy',d:'Volunteer mentor'},
@@ -1685,18 +1712,39 @@ async function copyMail(e){
 function openMore(){
   startReading('more-about');
   const A=ABOUT;
-  const rows=l=>`<ul class="ma-list">${l.map(x=>`<li${x.todo?' class="todo"':''}><span class="k">${x.when}</span><div><b>${x.u?`<a href="${x.u}">${x.t}</a>`:x.t}</b><span>${x.d}</span></div></li>`).join('')}</ul>`;
+  const rows=l=>`<ul class="ma-list">${l.map(x=>`<li${x.todo?' class="todo"':''}><span class="k">${x.when}</span><div><b>${x.u?`<a href="${x.u}">${x.t}</a>`:x.t}</b>${x.d?`<span>${x.d}</span>`:''}</div></li>`).join('')}</ul>`;
+  const pic=(f,w,h,alt,cap,c='')=>`<figure class="${c}"><img src="img/story/${f}.webp" width="${w}" height="${h}" loading="lazy" alt="${alt}"><figcaption>${cap}</figcaption></figure>`;
+  /* four parts: chemistry, early design work, Erasmus Mundus, life outside work */
+  const story=`<section class="cs-sec st" id="cs-story" aria-label="My story">
+    <div class="st-row st-a" data-seen>
+      <div class="st-ph">${pic('chemistry',702,1009,'Ose standing beside the Department of Pure and Industrial Chemistry sign','Chemistry days','l')}</div>
+      <div class="st-tx"><p>I studied Pure and Industrial Chemistry for my first degree, which is probably not where you’d expect someone in product design to begin. But looking back, I think there’s a connection. I’ve always been interested in understanding how things work, asking questions, and figuring out why things are the way they are.</p></div>
+    </div>
+    <div class="st-row st-b" data-seen>
+      <div class="st-tx">
+        <p>I eventually found my way into the design industry, and somewhere along the way, I realised that I really enjoyed the process of turning ideas into something people could actually use. Over the past five years, I’ve worked across product design, UX research, and website development, collaborating with different teams to solve problems and bring digital experiences to life.</p>
+        <p>Working in the industry has also taught me that designing a good interface is only one part of the puzzle. There are people, behaviours, business decisions, and sometimes entire systems influencing whether a product actually works. And the more I worked, the more curious I became about everything happening beyond the screen.</p>
+      </div>
+      <div class="st-ph st-pair">${pic('sketches',800,875,'Pencil wireframes of a student housing app, with a ruler and pencil on the paper','First sketches','r')}${pic('screens',900,711,'The housing app screens laid out on a laptop','The same housing app, on screen','l')}</div>
+    </div>
+    <div class="st-row st-c" data-seen>
+      <div class="st-ph">${pic('erasmus',800,848,'Ose in a 2026 Erasmus+ scholarship T-shirt in front of a congratulations banner','Erasmus+ scholarship, 2026','l')}</div>
+      <div class="st-tx"><p>That curiosity led me to pursue a master’s degree in Service Design Strategies and Innovations through the Erasmus Mundus programme, with my studies taking me across Latvia, Finland, and Estonia. It has been an opportunity to challenge some of the ways I previously approached problems, explore new perspectives, and think more deeply about how experiences are shaped.</p></div>
+      <div class="st-wide">${pic('cohort',1600,733,'Ose laughing in the front row of the Service Design cohort','My Service Design cohort')}</div>
+    </div>
+    <div class="st-row st-d" data-seen>
+      <div class="st-tx">
+        <p>I’m still figuring things out, and I quite like that. My interests stretch across design, human behaviour, technology, and the occasional rabbit hole that has very little to do with what I was supposed to be doing. I enjoy learning, experimenting, and finding connections between seemingly unrelated things.</p>
+        <p>I am also passionate about creating opportunities for women and young girls through community initiatives focused on growth, access, and empowerment.</p>
+      </div>
+      <div class="st-ph st-pair">${pic('smile',900,878,'Ose smiling with eyes closed behind a net, in a sun visor and headphones','Off the clock','r')}${pic('rider',800,889,'Ose laughing on a yellow spring horse in a playground','Taking play seriously','l')}</div>
+    </div>
+    <p class="st-end">At the heart of it all, I want to keep doing work that makes sense for people, creates value, and leaves things a little better than I found them. And I’m excited to see where that takes me.</p>
+  </section>`;
   const secs=[
-    ['story','My story','I like getting to the bottom of things.',`
-      <p>I’m from Nigeria and I currently live in Latvia. I’ve spent the past five years turning complex ideas into simple designs that generate value for businesses, mostly digital products and websites.</p>
-      <p>I’m always learning about human behaviour, and why people think and act the way they do. Before I open a design file, I want to know who is on the other side of the problem and what they are really trying to get done.</p>
-      <p>Lately I’ve been zooming out. A digital menu is also a kitchen, a waiter and a hungry guest. A delivery app is also a courier, a vendor and a bill that someone has to pay. My master’s in Service Design is where I get to look at all of it at once.</p>
-      <figure class="ma-pic"><img src="img/class.webp" width="800" height="600" loading="lazy" alt="Ose leading a workshop with a small group around a table"><figcaption>Facilitating a design-research workshop</figcaption></figure>
-      <div class="ma-q"><small>Question I am currently sitting with</small>As teams collaborate more and more with AI, what happens to the bonds they build with each other?</div>`],
     ['experience','Work experience','Where I’ve worked, and what I’ve made.',`${rows(A.jobs)}
       <h3>Projects</h3>${rows(A.projects)}
       <h3>Education</h3>${rows(A.study)}
-      <figure class="ma-pic"><img src="img/cohort.webp" width="900" height="381" loading="lazy" alt="Ose with the Service Design cohort"><figcaption>My Service Design cohort</figcaption></figure>
       <h3>Mentoring</h3>${rows(A.mentoring)}`],
     ['skills','Skills','What I bring to a team.',`<dl class="ma-sk">${A.skills.map(k=>`<div><dt>${k.t}</dt><dd>${k.d}</dd>${k.see?`<dd class="in">See it in ${k.see.map(([t,u])=>`<a href="${u}">${t}</a>`).join(' and ')}</dd>`:''}</div>`).join('')}</dl>`],
     ['contact','Contact','Say hello.',`<p>Have a project, a role or a question? I’m open to work, and I’d love to hear from you.</p>
@@ -1705,12 +1753,13 @@ function openMore(){
   ];
   $('#v-case').innerHTML=`<div class="cs" id="cs" data-case="more">
     <div class="cs-top"><button class="cs-back" id="csBack"><span>←</span> About me</button></div>
-    <header class="ma-hero"><div><h1>${A.title}</h1><p>${A.lead}</p></div><figure><img src="img/me-studio.webp" width="960" height="1200" alt="Studio portrait of Ose in a cream suit"><figcaption>Photo by Doyin Deji</figcaption></figure></header>
+    <header class="ma-hero"><div><h1>${A.title}</h1><p>${A.lead}</p></div><figure><img src="img/story/portrait.webp" width="1040" height="1300" alt="Studio portrait of Ose seated in a cream suit"><figcaption>Photo by Doyin Deji</figcaption></figure></header>
     <dl class="cs-meta">${A.facts.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+    ${story}
     <div class="cs-grid">
       <article class="cs-main" id="csMain">${secs.map(([id,,t,b])=>`<section class="cs-sec" id="cs-${id}"><h2>${t}</h2><div class="cs-body">${b}</div></section>`).join('')}</article>
       <aside class="cs-rail" aria-label="Jump menu"><div class="cs-sticky">
-        <nav class="cs-toc" id="csToc"><small>On this page</small>${secs.map(([id,n])=>`<a href="#more-about" data-s="cs-${id}">${n}</a>`).join('')}</nav>
+        <nav class="cs-toc" id="csToc"><small>On this page</small>${[['story','My story'],...secs].map(([id,n])=>`<a href="#more-about" data-s="cs-${id}">${n}</a>`).join('')}</nav>
         <div class="cs-prog"><i id="csProg"></i></div>
       </div></aside>
     </div>
@@ -1718,7 +1767,9 @@ function openMore(){
   wireToc();
   $('#csBack').addEventListener('click',()=>go('about',false));
   $('#maCopy').addEventListener('click',copyMail);
-  showReading('about','About me','More','more-about');
+  const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');seen.unobserve(e.target)}}),{threshold:.15});
+  $$('#cs [data-seen]').forEach(x=>seen.observe(x));
+  showReading('about','About me','My Story','more-about');
 }
 function openCase(id){
   const c=CASES.find(x=>x.id===id&&x.ready);if(!c)return go('work');
