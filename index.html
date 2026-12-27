@@ -712,7 +712,7 @@ html:not(.reading) .main{height:calc(100vh - 16px);height:calc(100dvh - 16px);mi
 .ph-img{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:1.5px dashed var(--line2);font-size:13px;color:var(--ink3)}
 .ph-img svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linejoin:round}
 /* ───────── the design lab: skills and contact ─────────
-   Eight reagents on a bench, one flask in the middle. Skills go in the flask, the reaction turns them into an email. */
+   Twelve reagents on a bench, one flask in the middle. Skills go in the flask, the reaction turns them into an email. */
 .cs[data-case=more]{padding-bottom:0}
 #cs-skills{padding-bottom:0}
 .ma-work{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px 64px;align-items:end}
@@ -722,10 +722,10 @@ html:not(.reading) .main{height:calc(100vh - 16px);height:calc(100dvh - 16px);mi
   position:relative;margin-top:clamp(28px,4vw,52px);overflow-x:clip;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 [data-theme=dark] .lab{--gl:#DAD9D3;--glass:rgba(255,255,255,.07);--steel:#66655F;--steel2:#4A4944;--bench:#1E1E20;--edge:#303033;--tag:#F4F2EA}
 .lab::before{content:"";position:absolute;inset:0 0 var(--front) 0;background-image:radial-gradient(var(--dot) 1.2px,transparent 1.3px);background-size:18px 18px;-webkit-mask:linear-gradient(transparent,#000 45%);mask:linear-gradient(transparent,#000 45%);opacity:.75}
-.lab{--name:62px;--ctl:92px;--front:calc(var(--name) + var(--ctl))}
+.lab{--name:70px;--ctl:92px;--front:calc(var(--name) + var(--ctl))}
 .lab-front{position:absolute;left:0;right:0;bottom:0;height:var(--front);background:var(--bench);border-top:10px solid var(--edge)}
-.lab-in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr) minmax(0,1fr);align-items:end;max-width:1132px;margin:0 auto;padding:0 12px}
-.lab-side{display:grid;grid-template-columns:1fr 1fr}
+.lab-in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.94fr) minmax(0,1fr);align-items:end;max-width:1240px;margin:0 auto;padding:0 12px}
+.lab-side{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 .lab canvas{position:absolute;z-index:3;left:0;top:0;pointer-events:none}
 /* one reagent: glassware you can pick up, its name, and a pipette button */
 .vs{position:relative;display:flex;flex-direction:column;align-items:center}
@@ -737,9 +737,9 @@ html:not(.reading) .main{height:calc(100vh - 16px);height:calc(100dvh - 16px);mi
 .vs.drag{z-index:20}.vs.drag .vs-b{cursor:grabbing;transition:none}
 .vs.pour .vs-b{transition:transform .3s var(--ease)}
 .vs.picked .vs-b{transform:translateY(-10px)}
-.vs-n{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:7px;width:100%;height:var(--name);padding:8px 4px 0;font-size:14px;font-weight:500;line-height:1.2;color:var(--ink)}
-.vs:nth-child(-n+2) .vs-n{border-top:7px solid var(--edge);height:calc(var(--name) + 6px);padding-top:0}
-.lab-side:first-child .vs:first-child .vs-n{border-radius:4px 0 0 4px}.lab-side .vs:nth-child(2) .vs-n{border-radius:0 4px 4px 0}
+.vs-n{position:relative;z-index:1;display:flex;flex-direction:column-reverse;align-items:center;justify-content:flex-end;gap:5px;width:100%;height:var(--name);padding:8px 4px 0;font-size:clamp(13px,1vw,14px);text-align:center;font-weight:500;line-height:1.2;color:var(--ink)}
+.vs:nth-child(-n+3) .vs-n{border-top:7px solid var(--edge);height:calc(var(--name) + 6px);padding-top:7px}
+@media (min-width:901px){.lab-side .vs:first-child .vs-n{border-radius:4px 0 0 4px}.lab-side .vs:nth-child(3) .vs-n{border-radius:0 4px 4px 0}}
 .vs-add{flex:none;position:relative;width:28px;height:28px;border:1px solid var(--line2);border-radius:50%;background:var(--panel);transition:background .2s,transform .35s var(--spring),border-color .2s}
 .vs-add::after{content:"";position:absolute;inset:-9px}
 .vs-add svg{position:absolute;inset:0;margin:auto;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -770,6 +770,7 @@ html:not(.reading) .main{height:calc(100vh - 16px);height:calc(100dvh - 16px);mi
 .lab-ctl{position:relative;z-index:6;grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:20px;height:var(--ctl);padding-bottom:14px}
 .eq{display:flex;flex-wrap:wrap;align-items:center;gap:5px;min-height:32px;font-size:14px;color:var(--ink2)}
 .eq i{font-style:normal;color:var(--ink3)}
+.eq.many :is(i,span){display:none}.eq.many{gap:4px}.eq.many b{padding:3px 7px;font-size:13px}
 .eq b{padding:4px 8px;border-radius:6px;background:var(--c);color:#151514;font:700 14px/1.3 var(--head);animation:pop .4s var(--spring)}
 .run{position:relative;padding:14px 26px;border-radius:999px;background:var(--mix);color:#151514;font-weight:600;font-size:16px;line-height:1.2;white-space:nowrap;box-shadow:0 0 0 0 var(--mix),0 0 34px -2px var(--mix);transition:transform .35s var(--spring),background .5s,opacity .3s}
 .run:not([aria-disabled=true]){animation:glow 2.2s ease-in-out infinite}
@@ -806,7 +807,7 @@ div.rc-i svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1
 .syn::backdrop{background:color-mix(in srgb,var(--mix) 30%,rgba(20,20,15,.45));animation:fadein .4s}
 @keyframes synin{from{opacity:0;transform:translateY(70px) scale(.7)}}@keyframes fadein{from{opacity:0}}
 .syn form{padding:clamp(20px,4vw,30px)}
-.syn .eq{margin-bottom:18px;padding-right:36px}
+.syn .eq{margin-bottom:18px;padding-right:48px}
 .syn h2{margin:0 0 18px;font-size:clamp(30px,6vw,42px);line-height:1}
 .syn label{display:block;margin:14px 0 6px;font-size:14px;font-weight:500}
 .syn :is(input,textarea){display:block;width:100%;padding:12px 14px;border:1px solid var(--line2);border-radius:12px;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--body);resize:vertical}
@@ -826,15 +827,15 @@ div.rc-i svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1
   .vs-b{width:min(96%,104px)}
 }
 @media (max-width:700px){
-  .lab{--name:56px;--ctl:108px}
-  .vs-n{flex-direction:column-reverse;gap:4px;font-size:12px;text-align:center;padding-top:4px;height:var(--name)}
-  .vs:nth-child(-n+2) .vs-n{height:calc(var(--name) + 16px);justify-content:flex-end;padding-top:7px}
-  .vs:nth-child(n+3) .vs-n{height:calc(var(--name) + 14px);justify-content:flex-end;padding-top:9px}
-  .lab{--front:calc(var(--name) + var(--ctl) + 14px)}
+  /* phones: four to a shelf, three shelves */
+  .lab{--ctl:126px}
+  .lab-in{grid-template-columns:repeat(4,minmax(0,1fr))}.lab-side{display:contents}
+  .vs-n,.vs:nth-child(-n+3) .vs-n{gap:4px;font-size:12px;height:calc(var(--name) + 6px);border-top:7px solid var(--edge)}
+  .lab-mid+.lab-side .vs:nth-child(n+3) .vs-n{border-top:0;height:var(--name);padding-top:9px}
   .vs-b{width:min(94%,82px)}
   .vs-b text{font-size:17px}
   .lab-ctl{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;gap:6px 10px;align-content:center}
-  .lab-ctl .eq{grid-column:1/-1;justify-content:center}.lab-ctl .run{grid-column:1/-1;justify-self:center}
+  .lab-ctl .eq{grid-column:1/-1;justify-content:center;padding-top:8px}.lab-ctl .eq.many{max-width:236px;justify-self:center}.lab-ctl .run{grid-column:1/-1;justify-self:center}
   .rinse{position:absolute;right:0;bottom:27px;padding:8px}
 }
 @media (max-width:360px){.lab-ctl .run{padding:12px 16px;font-size:15px}.rinse{font-size:13px;padding:8px 4px}}
@@ -1712,14 +1713,18 @@ const ABOUT={
   /* One reagent each. s = symbol on the label, c = colour of the liquid, img = photo for its card (blank shows a placeholder), k = what it contains.
      Order matters: it picks the glassware (see GLASS). */
   skills:[
-    {s:'Ur',t:'User research',c:'#F2C230',img:'',d:'I interview, survey and watch people where things actually happen, then sort what I hear until the pattern shows.',k:'Interviews, surveys, observation, affinity mapping'},
-    {s:'Fa',t:'Facilitation',c:'#F47C3C',img:'',d:'I run sessions where everyone gets to shape the idea. One workshop with six locals in Tērvete gave us 36 ideas.',k:'Co-creation workshops, icebreakers, LEGO Serious Play'},
-    {s:'Sd',t:'Service design',c:'#3FBF74',img:'',d:'I map the whole experience, including the people and processes behind it that nobody sees on a screen.',k:'Journey maps, service blueprints, ecosystem maps, personas'},
-    {s:'Pd',t:'Product design',c:'#8257F5',img:'',d:'I take apps and dashboards from a rough user flow to finished screens that are ready to build.',k:'User flows, wireframes, high-fidelity UI, Figma'},
-    {s:'Pr',t:'Prototyping',c:'#3B8BF5',img:'',d:'I make ideas clickable early, so people can react to something real. Sometimes in Figma, sometimes in code with AI.',k:'Figma, Figma Make, Claude Code, experience prototypes'},
-    {s:'Te',t:'Testing',c:'#F573AC',img:'',d:'I put designs in front of people before trusting them. One A/B tested ordering flow raised completed orders by 20%.',k:'Usability tests, A/B tests, heuristic evaluation'},
-    {s:'Ds',t:'Design systems',c:'#5CC6F2',img:'',d:'I build shared components and rules, so a product stays consistent and a team can move faster.',k:'Component libraries, style guides, handover'},
-    {s:'We',t:'Websites',c:'#EC5B56',img:'',d:'I design websites and build them too. More than 80 so far, for clients in different countries.',k:'Framer, Webflow, WordPress'}],
+    {s:'Ur',t:'User research',c:'#F2C230',img:'',d:'I talk to people and watch them where things actually happen. For one menu app, that meant about 30 diners.',k:'Interviews, stakeholder interviews, surveys, field research, ethnographic studies'},
+    {s:'Sm',t:'Sense-making',c:'#A9D03A',img:'',d:'I sort through everything I heard until the pattern shows, then turn it into one clear problem to solve.',k:'Affinity mapping, thematic analysis, empathy mapping, user personas, problem framing'},
+    {s:'Fa',t:'Facilitation',c:'#F47C3C',img:'',d:'I run sessions where everyone gets to shape the idea. One workshop with six locals in Tērvete gave us 36 ideas.',k:'Co-creation workshops, team discussions, brainstorms, virtual sessions'},
+    {s:'Sd',t:'Service design',c:'#3FBF74',img:'',d:'I map the whole experience, including the people and processes behind it that nobody sees on a screen.',k:'Service blueprints, user journey maps, ecosystem maps, stakeholder mapping'},
+    {s:'St',t:'Strategy',c:'#EC5B56',img:'',d:'I help decide what to build, what comes first and how it can pay for itself.',k:'Product strategy, roadmapping, prioritisation, business cases, competitor analysis'},
+    {s:'Sy',t:'Storytelling',c:'#D764D3',img:'',d:'I turn the work into a story people can follow, whether I’m pitching to a client or speaking to a room.',k:'Client pitches, team presentations, talks'},
+    {s:'Pd',t:'Product design',c:'#8257F5',img:'',d:'I take apps and dashboards from a rough user flow to finished screens that are ready to build.',k:'User flows, wireframes, UI design, information architecture, accessibility'},
+    {s:'Ds',t:'Design systems',c:'#5CC6F2',img:'',d:'I build shared components and rules, so a product stays consistent and a team can move faster.',k:'Component libraries, style guides, variables'},
+    {s:'Pr',t:'Prototyping',c:'#3B8BF5',img:'',d:'I make ideas real early, so people can react to something they can click, hold or walk through.',k:'Digital prototypes, experience prototypes, storyboards, AR with Zapworks'},
+    {s:'Ai',t:'AI-assisted design',c:'#2FC4B2',img:'',d:'I use AI to get from an idea to something that works sooner. My team’s web app for Tērvete was built this way.',k:'Claude Code, Figma Make'},
+    {s:'Te',t:'Testing',c:'#F573AC',img:'',d:'I put designs in front of people before trusting them. One A/B tested ordering flow raised completed orders by 20%.',k:'Usability tests, A/B tests, heuristic evaluation, conversion optimization'},
+    {s:'Wd',t:'Web design',c:'#F9A78F',img:'',d:'I design websites and build them too. More than 80 so far, for clients in different countries.',k:'Framer, Webflow, WordPress'}],
   also:'I use Figma (advanced), Adobe Creative Suite, FigJam, Miro, Notion, Obsidian, Zapworks, Framer, Webflow and AI-assisted prototyping (Claude Code, Figma Make). I also have professional proficiency in English and Igbo.',
   links:[['LinkedIn','https://www.linkedin.com/in/callmeose/'],['Medium','https://medium.com/@ezinnepixel']]
 };
@@ -2073,18 +2078,22 @@ const GLASS=[
   /* test tubes, rack */  {b:'M20 30v95a10 10 0 0 0 20 0V30zM50 30v95a10 10 0 0 0 20 0V30zM80 30v95a10 10 0 0 0 20 0V30z',y:62,l:[60,103],x:'<path class="gn" d="M17 30h26M47 30h26M77 30h26"/><path class="gs" d="M26 40v16M56 40v16M86 40v16"/><path d="M8 86h104v34H8zM8 140h104v6H8z" fill="#D8B98A" stroke="var(--gl)" stroke-width="1.7" stroke-linejoin="round"/><path class="gn" d="M12 120v20M108 120v20"/>'},
   /* indicator dropper */ {b:'M32 68q0-13 13-13h30q13 0 13 13v66q0 12-12 12H44q-12 0-12-12z',y:76,l:[60,110],x:'<path d="M52 36V20q0-12 8-12t8 12v16z" fill="#F07F5E" stroke="var(--gl)" stroke-width="1.7"/><path class="gl" d="M46 36h28v19H46z"/><path class="gt" d="M50 40v11M55 40v11M60 40v11M65 40v11M70 40v11"/><path class="gs" d="M40 70v18"/>'},
   /* graduated cylinder */{b:'M41 14v124h38V14z',y:48,l:[60,112],x:'<path class="gn" d="M35 10l6 4M79 14h3"/><path class="gl" d="M27 138h66v8H27z"/><path class="gt" d="M66 28h9M69 38h6M66 48h9M69 58h6M66 68h9M69 78h6M66 88h9"/><path class="gs" d="M47 22v22"/>'},
-  /* Florence flask */    {b:'M50 14v35a44 44 0 1 0 20 0V14z',y:78,l:[60,100],x:'<path class="gn" d="M45 14h30"/><path class="gs" d="M27 88q3-15 15-22"/><path d="M34 138h52l5 8H29z" fill="#D8B98A" stroke="var(--gl)" stroke-width="1.7" stroke-linejoin="round"/>'}
+  /* Florence flask */    {b:'M50 14v35a44 44 0 1 0 20 0V14z',y:78,l:[60,100],x:'<path class="gn" d="M45 14h30"/><path class="gs" d="M27 88q3-15 15-22"/><path d="M34 138h52l5 8H29z" fill="#D8B98A" stroke="var(--gl)" stroke-width="1.7" stroke-linejoin="round"/>'},
+  /* separating funnel */ {b:'M53 22v9C33 37 23 51 23 68c0 23 18 35 31 49v15h12v-15c13-14 31-26 31-49 0-17-10-31-30-37v-9z',y:58,l:[60,79],x:'<path class="gl" d="M50 22h20M54 22l-2-9q0-4 4-4h8q4 0 4 4l-2 9"/><path class="gn" d="M29 92h62M31 92l-9 54M89 92l9 54M14 146h92"/><path d="M46 118h28v7H46z" fill="#F07F5E" stroke="var(--gl)" stroke-width="1.7" stroke-linejoin="round"/><path class="gs" d="M32 68q1-15 11-23"/>'},
+  /* corked vial */       {b:'M36 38v96q0 12 12 12h24q12 0 12-12V38z',y:64,l:[60,108],x:'<path d="M43 38l-3-20h40l-3 20z" fill="#D8B98A" stroke="var(--gl)" stroke-width="1.7" stroke-linejoin="round"/><path class="gn" d="M32 38h56"/><path class="gs" d="M44 48v24"/>'},
+  /* measuring cone */    {b:'M22 24l31 100h14L98 24z',y:46,l:[60,68],x:'<path class="gn" d="M14 21q6 0 8 3h79"/><path class="gl" d="M56 124h8v14h-8zM32 138h56v8H32z"/><path class="gt" d="M53 92h11M55 100h7M56 108h6"/><path class="gs" d="M33 34l5 16"/>'},
+  /* wash bottle */       {b:'M29 66q0-16 16-18h30q16 2 16 18v68q0 12-12 12H41q-12 0-12-12z',y:72,l:[60,108],x:'<path class="gn" d="M60 32V18q0-8-8-8H36q-7 0-10 7l-4 9" style="stroke-width:3.4"/><path d="M45 32h30v16H45z" fill="#F07F5E" stroke="var(--gl)" stroke-width="1.7" stroke-linejoin="round"/><path class="gt" d="M51 36v8M57 36v8M63 36v8M69 36v8"/><path class="gs" d="M38 66v24"/>'}
 ];
 const vessel=(k,i)=>{const g=GLASS[i%GLASS.length],[lx,ly]=g.l;
   return `<div class="vs" style="--c:${k.c}" data-i="${i}"><button type="button" class="vs-b" aria-haspopup="dialog" aria-label="${k.t}: read the label"><svg viewBox="0 0 120 150" aria-hidden="true"><defs><clipPath id="vc${i}"><path d="${g.b}"/></clipPath></defs>
     <path class="gl" d="${g.b}"/><g clip-path="url(#vc${i})"><g class="tl"><g class="lq"><path d="M-240 ${g.y}q15-5 30 0${'t30 0'.repeat(20)}V360H-240z" fill="${k.c}"/></g></g></g><path class="gn" d="${g.b}"/>${g.x}
     <rect x="${lx-19}" y="${ly-15}" width="38" height="28" rx="3.5" fill="#fff" stroke="#1D1C19" stroke-width="1.2"/><text class="no" x="${lx-15.5}" y="${ly-7.5}">${i+1}</text><text x="${lx}" y="${ly+8}">${k.s}</text></svg></button>
-    <div class="vs-n"><span>${k.t}</span><button type="button" class="vs-add" aria-pressed="false" aria-label="Add ${k.t.toLowerCase()} to the flask"><svg class="pl" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg><svg class="ok" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8.5 3.2 3L13 5"/></svg></button></div></div>`};
+    <div class="vs-n"><span>${k.t}</span><button type="button" class="vs-add" aria-pressed="false" aria-label="Add ${k.t} to the flask"><svg class="pl" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg><svg class="ok" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8.5 3.2 3L13 5"/></svg></button></div></div>`};
 const X='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg>';
 const labHTML=skills=>`<div class="lab" id="lab">
   <div class="lab-front"></div>
   <div class="lab-in">
-    <div class="lab-side">${skills.slice(0,4).map((k,i)=>vessel(k,i)).join('')}</div>
+    <div class="lab-side">${skills.slice(0,6).map((k,i)=>vessel(k,i)).join('')}</div>
     <div class="lab-mid"><div class="rig">
       <svg viewBox="0 0 400 440" aria-hidden="true">
         <path d="M318 40v388" stroke="var(--steel2)" stroke-width="8" stroke-linecap="round"/><path d="M96 428h244a7 7 0 0 1 7 7v5H89v-5a7 7 0 0 1 7-7z" fill="var(--steel2)"/>
@@ -2097,7 +2106,7 @@ const labHTML=skills=>`<div class="lab" id="lab">
       <svg class="fg" viewBox="0 0 400 440" aria-hidden="true"><path class="gn" stroke-width="2.2" style="stroke-width:2.4" d="M180 34v72a92 92 0 1 0 40 0V34"/><path class="gn" style="stroke-width:2.4" d="M174 34h52"/><path class="gs" style="stroke-width:6" d="M128 190q6-38 38-54M190 46v44"/><rect x="172" y="68" width="56" height="16" rx="5" fill="var(--steel)" stroke="var(--gl)" stroke-width="1.7"/><path class="gt" style="stroke-width:2;opacity:.8" d="M128 282h144"/><circle class="aim" cx="200" cy="196" r="108"/></svg>
       <button type="button" class="bb" aria-pressed="false" aria-label="Light the burner"><span aria-hidden="true">Light the burner</span></button>
     </div></div>
-    <div class="lab-side">${skills.slice(4).map((k,i)=>vessel(k,i+4)).join('')}</div>
+    <div class="lab-side">${skills.slice(6).map((k,i)=>vessel(k,i+6)).join('')}</div>
     <div class="lab-ctl"><div class="eq" aria-hidden="true"></div><button type="button" class="run" aria-disabled="true">Run reaction</button><button type="button" class="rinse" hidden>Rinse flask</button></div>
   </div>
   <canvas aria-hidden="true"></canvas>
@@ -2129,8 +2138,8 @@ function lab(el,skills){
   const mix=[];              /* what is in the flask: {i, w: how far it has dissolved, a: where its colour swirls} */
   let level=.17,heat=0,flame=0,lit=0,tint=[...WATER],swirl=0,surge=0,flash=0,running=false,seen=false,raf=0,last=0,T=0;
   let drops=[],bubbles=[],puffs=[],rings=[],sparks=[];
-  const has=i=>mix.some(m=>m.i===i),goal=()=>.17+Math.min(8,mix.length)*.064;
-  const names=()=>mix.map(m=>skills[m.i].t);
+  const has=i=>mix.some(m=>m.i===i),goal=()=>.17+.53*(mix.length/skills.length)**.8;
+  const names=()=>mix.map(m=>skills[m.i].t),low=t=>t.replace(/^[A-Z](?![A-Z])/,c=>c.toLowerCase());
   function place(){
     const page=el.closest('.cs').parentElement.getBoundingClientRect(),home=el.parentElement.getBoundingClientRect();
     el.style.marginLeft=page.left-home.left+'px';el.style.width=page.width+'px';
@@ -2211,10 +2220,10 @@ function lab(el,skills){
   function wake(){if(!raf){if(performance.now()-last>80)last=performance.now()-16;raf=requestAnimationFrame(frame)}}
 
   /* ---- what the bench says ---- */
-  const eq=n=>n.length?n.map(m=>`<b style="--c:${skills[m.i].c}" title="${skills[m.i].t}">${skills[m.i].s}</b>`).join('<i>+</i>')+'<i>→</i> your project':'';
+  const eq=n=>n.length?n.map(m=>`<b style="--c:${skills[m.i].c}" title="${skills[m.i].t}">${skills[m.i].s}</b>`).join('<i>+</i>')+'<i>→</i> <span>your project</span>':'';
   function tell(){
-    q('.eq').innerHTML=eq(mix)||'The flask is empty. Add a skill.';
-    vs.forEach((v,i)=>{const on=has(i)||coming.has(i),b=v.querySelector('.vs-add'),n=skills[i].t.toLowerCase();v.classList.toggle('in',on);b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?`Take ${n} out of the flask`:`Add ${n} to the flask`);v.querySelector('.lq').style.transform=on?'translateY(9px)':''});
+    q('.eq').innerHTML=eq(mix)||'The flask is empty. Add a skill.';q('.eq').classList.toggle('many',mix.length>5);
+    vs.forEach((v,i)=>{const on=has(i)||coming.has(i),b=v.querySelector('.vs-add'),n=low(skills[i].t);v.classList.toggle('in',on);b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?`Take ${n} out of the flask`:`Add ${n} to the flask`);v.querySelector('.lq').style.transform=on?'translateY(9px)':''});
     run.setAttribute('aria-disabled',!mix.length);rinse.hidden=!mix.length;
     const c=mix.length?rgb(target()):[191,227,238];el.style.setProperty('--mix',css(c));dlg.style.setProperty('--mix',css(c));
     live.textContent=mix.length?`In the flask: ${list.format(names())}.`:'The flask is empty.';wake();
@@ -2303,7 +2312,7 @@ function lab(el,skills){
     dlg.querySelector('[data-go=mail]').href=`mailto:${MAIL}?subject=${s}&body=${m}`;dlg.querySelector('[data-go=gmail]').href=`https://mail.google.com/mail/?view=cm&fs=1&to=${MAIL}&su=${s}&body=${m}`}
   function report(){
     dlg.querySelector('.eq').innerHTML=eq(mix);sub.value='New Project Synthesis: '+names().join(' + ');
-    msg.value=`Hi Ose,\n\nI have a project that needs ${list.format(names().map(n=>n.toLowerCase()))}.\n\nWhat it’s about:\n\nWhen I’d like to start:\n\n`;
+    msg.value=`Hi Ose,\n\nI have a project that needs ${list.format(names().map(low))}.\n\nWhat it’s about:\n\nWhen I’d like to start:\n\n`;
     links();dlg.showModal();
     if(matchMedia('(hover:hover)').matches){msg.focus({preventScroll:true});msg.setSelectionRange(msg.value.length,msg.value.length)}   /* on phones this would pop the keyboard over the message */
   }
