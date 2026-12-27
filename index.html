@@ -260,6 +260,9 @@ html:not(.reading) .main{height:calc(100vh - 16px);height:calc(100dvh - 16px);mi
 
 /* ───────── inner pages (framework placeholders) ───────── */
 .page-wrap{max-width:1040px;margin:0 auto;padding:48px 28px 64px}
+/* short sections sit in the middle of the screen, with the same space above and below */
+:is(#v-articles,#v-community) .page-wrap{display:flex;flex-direction:column;justify-content:center;min-height:100%;padding-block:56px}
+:is(#v-articles,#v-community) .page-wrap>*{width:100%}
 .ph{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:28px}
 .ph h1{font-size:clamp(32px,4vw,44px);line-height:1.05;letter-spacing:-.01em;margin:0}
 .ph p{margin:10px 0 0;color:var(--ink2);max-width:520px}
@@ -716,12 +719,14 @@ html:not(.reading) .main{height:calc(100vh - 16px);height:calc(100dvh - 16px);mi
 .cs[data-case=more]{padding-bottom:0}
 #cs-skills{padding-bottom:0}
 /* on the home page the bench stands on the bottom edge of its section */
-.skc{display:flex;max-width:1272px;min-height:100%;padding-bottom:0;padding-top:clamp(28px,4.5vh,48px)}
+.skc{--lw:clamp(1000px,130vh,1240px);display:flex;max-width:calc(var(--lw) + 32px);min-height:100%;padding-bottom:0;padding-top:clamp(28px,4.5vh,48px)}
 .skc-in{flex:1;display:flex;flex-direction:column;min-width:0}
 .skc h1{margin:0 0 clamp(12px,2vh,20px);font-size:min(clamp(32px,4vw,44px),10vw);line-height:1.05}
 .skc .ma-work p{font-size:16.5px;line-height:1.65;color:var(--ink2)}
-.skc .lab-tip{margin-top:clamp(20px,3vh,40px)!important}
+.skc .lab-tip{margin-top:clamp(44px,6.4vh,76px)!important}
+.skc .lab-in{max-width:var(--lw)}
 .skc .lab{flex:none;margin-top:auto}
+.skc .lab-tip+.lab{padding-top:clamp(36px,4.2vh,56px)}
 .ma-work{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px 64px;align-items:end}
 .ma-work p{max-width:36em;margin:0}
 #cs-skills .ma-work{align-items:start}
