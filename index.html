@@ -711,45 +711,134 @@ html:not(.reading) .main{height:calc(100vh - 16px);height:calc(100dvh - 16px);mi
 .xp-in img,.ph-img{width:100%;aspect-ratio:4/3;border-radius:12px;object-fit:cover}
 .ph-img{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:1.5px dashed var(--line2);font-size:13px;color:var(--ink3)}
 .ph-img svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linejoin:round}
-/* skills and contact: a pile of crumpled notebook papers on the bottom edge of the page, drawn on the canvas */
+/* ───────── the design lab: skills and contact ─────────
+   Eight reagents on a bench, one flask in the middle. Skills go in the flask, the reaction turns them into an email. */
 .cs[data-case=more]{padding-bottom:0}
 #cs-skills{padding-bottom:0}
 .ma-work{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px 64px;align-items:end}
 .ma-work p{max-width:36em;margin:0}.ma-work p+p{margin-top:12px;font-size:15px;color:var(--ink3)}
 .ma-work .ma-links{margin-top:18px}
-.pp-tip{margin:clamp(36px,5vw,64px) 0 0!important;text-align:center;font-size:15px!important;color:var(--ink3)!important}
-.pp{position:relative;height:420px;overflow-x:clip;user-select:none;-webkit-user-select:none;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
-.pp canvas{position:absolute;z-index:3;pointer-events:none}
-.pp-b{position:absolute;z-index:5;left:0;top:0;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:none;cursor:grab;touch-action:pan-y;visibility:hidden}
-.pp.on .pp-b{visibility:visible}
-.pp.grab,.pp.grab *{cursor:grabbing!important}
-.pp-b span{padding:3px 9px;border-radius:7px;background:rgba(255,255,255,.94);color:#1d1c19;font:500 13px/1.4 var(--body);white-space:nowrap;box-shadow:0 1px 4px rgba(20,20,10,.2);transition:opacity .2s}
-.pp-b[aria-expanded=true]{pointer-events:none}.pp-b[aria-expanded=true] span,.pp-b.in span{opacity:0}
-.pp.reading .pp-b{z-index:2}
-.pp-b:focus-visible{outline:none}.pp-b:focus-visible span{outline:2px solid var(--ink);outline-offset:2px}
-.pp-x{position:absolute;z-index:6;padding:0;border:0;background:none;cursor:pointer}
-.pp-say,.pp-live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-/* the envelope the papers can be tossed into; it opens an email that names them */
-.pp-back,.pp-env{position:absolute;bottom:0;right:24px;width:var(--ew);height:calc(var(--ew)*.66)}
-.pp-back{z-index:1}.pp-back svg{position:absolute;left:0;bottom:0;width:100%;height:auto;overflow:visible}
-.pp-env{z-index:4;color:#1d1c19;text-decoration:none;container-type:inline-size;transform-origin:50% 100%;transition:transform .45s var(--spring)}
-.pp.reading .pp-env{z-index:2}
-.pp-env>svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 -1px 3px rgba(20,20,10,.16))}
-.pp-env b,.pp-env small{position:absolute;left:8cqw;right:6cqw}
-.pp-env b{bottom:17cqw;font:700 max(14px,11.5cqw)/1.05 var(--head);letter-spacing:-.01em}
-.pp-env small{bottom:7cqw;font-size:max(10.5px,6.2cqw);line-height:1.25;opacity:.75;white-space:nowrap}
-.pp-env:hover{transform:rotate(-1.5deg) scale(1.02)}
-.pp-env.gulp{animation:gulp .45s var(--ease)}
-.pp.near .pp-env{transform:scale(1.06)}
-@keyframes gulp{35%{transform:scale(1.07,.9)}70%{transform:scale(.97,1.05)}}
-.pp-out{position:absolute;z-index:6;right:24px;bottom:calc(var(--ew)*.66 + var(--ew)*.34);padding:5px 12px;border:1px solid var(--line2);border-radius:999px;background:var(--panel);font-size:12.5px;color:var(--ink2)}
-.pp-out:hover{color:var(--ink)}
-.pp.reading .pp-out{visibility:hidden}
-/* no WebGL: the papers lie flat */
-.pp-tip:has(+.flat){display:none}.pp.flat{height:auto;padding:20px 0 48px}.pp.flat canvas,.pp.flat :is(.pp-b,.pp-back,.pp-env,.pp-out){display:none}
-.pp.flat .pp-say{position:static;width:auto;height:auto;clip-path:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
-.pp.flat .pp-say>div{padding:18px;border-radius:4px}
-.pp.flat .pp-say b{font:700 21px/1.3 var(--head)}.pp.flat .pp-say p{margin:6px 0 0;font-size:15px;color:inherit}
+.lab{--gl:#1D1C19;--glass:rgba(255,255,255,.5);--steel:#B9B7AE;--steel2:#8F8D85;--bench:#ECE9E0;--edge:#D9D5C9;--tag:#fff;--mix:#BFE3EE;
+  position:relative;margin-top:clamp(28px,4vw,52px);overflow-x:clip;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+[data-theme=dark] .lab{--gl:#DAD9D3;--glass:rgba(255,255,255,.07);--steel:#66655F;--steel2:#4A4944;--bench:#1E1E20;--edge:#303033;--tag:#F4F2EA}
+.lab::before{content:"";position:absolute;inset:0 0 var(--front) 0;background-image:radial-gradient(var(--dot) 1.2px,transparent 1.3px);background-size:18px 18px;-webkit-mask:linear-gradient(transparent,#000 45%);mask:linear-gradient(transparent,#000 45%);opacity:.75}
+.lab{--name:62px;--ctl:92px;--front:calc(var(--name) + var(--ctl))}
+.lab-front{position:absolute;left:0;right:0;bottom:0;height:var(--front);background:var(--bench);border-top:10px solid var(--edge)}
+.lab-in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr) minmax(0,1fr);align-items:end;max-width:1132px;margin:0 auto;padding:0 12px}
+.lab-side{display:grid;grid-template-columns:1fr 1fr}
+.lab canvas{position:absolute;z-index:3;left:0;top:0;pointer-events:none}
+/* one reagent: glassware you can pick up, its name, and a pipette button */
+.vs{position:relative;display:flex;flex-direction:column;align-items:center}
+.vs-b{position:relative;z-index:2;display:block;width:min(100%,150px);padding:0 4px;cursor:grab;touch-action:pan-y;transition:transform .5s var(--spring);transform-origin:50% 100%}
+.vs-b svg{display:block;width:100%;height:auto;overflow:visible}
+.vs-b:hover{transform:translateY(-7px) rotate(-1.5deg)}
+.vs:nth-child(even) .vs-b:hover{transform:translateY(-7px) rotate(1.5deg)}
+.vs-b:focus-visible{outline-offset:4px;border-radius:12px}
+.vs.drag{z-index:20}.vs.drag .vs-b{cursor:grabbing;transition:none}
+.vs.pour .vs-b{transition:transform .3s var(--ease)}
+.vs.picked .vs-b{transform:translateY(-10px)}
+.vs-n{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:7px;width:100%;height:var(--name);padding:8px 4px 0;font-size:14px;font-weight:500;line-height:1.2;color:var(--ink)}
+.vs:nth-child(-n+2) .vs-n{border-top:7px solid var(--edge);height:calc(var(--name) + 6px);padding-top:0}
+.lab-side:first-child .vs:first-child .vs-n{border-radius:4px 0 0 4px}.lab-side .vs:nth-child(2) .vs-n{border-radius:0 4px 4px 0}
+.vs-add{flex:none;position:relative;width:28px;height:28px;border:1px solid var(--line2);border-radius:50%;background:var(--panel);transition:background .2s,transform .35s var(--spring),border-color .2s}
+.vs-add::after{content:"";position:absolute;inset:-9px}
+.vs-add svg{position:absolute;inset:0;margin:auto;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.vs-add:hover{transform:scale(1.12);background:var(--c);color:#151514;border-color:transparent}
+.vs-add .ok{opacity:0}.vs.in .vs-add{background:var(--c);color:#151514;border-color:transparent}.vs.in .vs-add .ok{opacity:1}.vs.in .vs-add .pl{opacity:0}
+.gl{fill:var(--glass);stroke:var(--gl);stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.gn{fill:none;stroke:var(--gl);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.gt{fill:none;stroke:var(--gl);stroke-width:1.2;opacity:.45;stroke-linecap:round}
+.gs{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;opacity:.6}
+.tl{transform-box:view-box;transform-origin:50% 62%;transform:rotate(calc(var(--tilt,0deg)*-1));transition:transform .35s var(--ease)}
+.lq{transition:transform .9s var(--ease)}
+.lq path{animation:wv 5s linear infinite;animation-play-state:paused}.vs-b:is(:hover,:focus-visible) .lq path,.vs.drag .lq path,.vs.pour .lq path{animation-play-state:running;animation-duration:1.6s}
+@keyframes wv{to{transform:translateX(-60px)}}
+.vs-b text{font:700 15px/1 var(--head);text-anchor:middle;fill:#1D1C19}.vs-b text.no{font:500 6.5px/1 var(--body);text-anchor:start;opacity:.6}
+/* the flask, the stand and the burner */
+.lab-mid{position:relative;padding-bottom:var(--name)}
+.rig{position:relative;width:min(100%,400px);margin:0 auto}
+.rig svg{display:block;width:100%;height:auto;overflow:visible}
+.rig .fg{position:absolute;z-index:4;inset:0;pointer-events:none}
+.rig.shake{animation:shk .09s linear infinite}
+@keyframes shk{25%{transform:translate(-1.5px,1px)}75%{transform:translate(1.5px,-1px)}}
+.rig .aim{fill:none;stroke:var(--accent);stroke-width:3;stroke-dasharray:7 8;stroke-linecap:round;opacity:0;transition:opacity .2s}
+.lab.over .rig .aim{opacity:1}
+.bb{position:absolute;z-index:5;left:41%;top:75%;width:18%;height:23%;border-radius:10px}
+.bb span{position:absolute;right:calc(100% + 6px);bottom:12%;padding:5px 11px;border:1px solid var(--line2);border-radius:999px;background:var(--panel);color:var(--ink);font-size:12.5px;line-height:1.3;white-space:nowrap;transition:background .2s}
+.bb:hover span{background:var(--hover)}
+/* the control strip on the front of the bench */
+.lab-ctl{position:relative;z-index:6;grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:20px;height:var(--ctl);padding-bottom:14px}
+.eq{display:flex;flex-wrap:wrap;align-items:center;gap:5px;min-height:32px;font-size:14px;color:var(--ink2)}
+.eq i{font-style:normal;color:var(--ink3)}
+.eq b{padding:4px 8px;border-radius:6px;background:var(--c);color:#151514;font:700 14px/1.3 var(--head);animation:pop .4s var(--spring)}
+.run{position:relative;padding:14px 26px;border-radius:999px;background:var(--mix);color:#151514;font-weight:600;font-size:16px;line-height:1.2;white-space:nowrap;box-shadow:0 0 0 0 var(--mix),0 0 34px -2px var(--mix);transition:transform .35s var(--spring),background .5s,opacity .3s}
+.run:not([aria-disabled=true]){animation:glow 2.2s ease-in-out infinite}
+.run:not([aria-disabled=true]):hover{transform:translateY(-2px) scale(1.04)}
+.run[aria-disabled=true]{background:transparent;color:var(--ink3);box-shadow:inset 0 0 0 1px var(--line2);cursor:default}
+@keyframes glow{50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--mix) 26%,transparent),0 0 46px 4px var(--mix)}}
+.rinse{justify-self:end;padding:8px 14px;border-radius:999px;font-size:14px;color:var(--ink2)}
+.rinse:hover{background:var(--hover);color:var(--ink)}
+.lab-tip{margin:clamp(28px,4vw,48px) 0 0!important;text-align:center;font-size:15px!important;color:var(--ink3)!important}
+.pip{position:absolute;z-index:7;left:0;top:0;width:22px;pointer-events:none}.pip svg{display:block;width:100%;overflow:visible}
+.lab-live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* the reagent card: the label on the glass, unfolded */
+.rc{position:absolute;z-index:30;width:min(330px,calc(100vw - 32px));border-radius:16px;background:#FFFEFB;color:#1D1C19;box-shadow:0 1px 0 rgba(20,20,10,.08),0 26px 60px -18px rgba(20,20,10,.45);overflow:hidden;transform-origin:var(--ox,50%) var(--oy,100%);animation:rcin .5s var(--spring)}
+.rc[hidden]{display:none}
+@keyframes rcin{from{opacity:0;transform:scale(.25) rotate(-6deg)}}
+.rc-h{display:flex;align-items:stretch;gap:14px;padding:14px;background:var(--c)}
+.rc-s{display:flex;flex-direction:column;justify-content:space-between;width:74px;height:74px;padding:7px 9px;border-radius:8px;background:#FFFEFB}
+.rc-s small{font-size:11px;line-height:1}.rc-s b{font:700 34px/1 var(--head)}
+.rc-h h3{align-self:end;margin:0;font:700 25px/1.05 var(--head);letter-spacing:-.01em}
+.rc-x{position:absolute;right:8px;top:8px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center}.rc-x:hover{background:rgba(0,0,0,.1)}
+.rc-x svg{width:16px;height:16px;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.rc-i{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+div.rc-i{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:color-mix(in srgb,var(--c) 16%,#FFFEFB);font-size:13px;color:#5E5C55}
+div.rc-i svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linejoin:round}
+.rc-t{padding:14px 16px 16px}
+.rc .rc-t p{margin:0;font-size:15px;line-height:1.5;color:#1D1C19}
+.rc .rc-t .rc-k{margin-top:10px;font-size:13.5px;color:#5E5C55}
+.rc-k b{color:#1D1C19;font-weight:500}
+.rc-go{display:block;width:100%;margin-top:14px;padding:11px;border-radius:999px;background:#1D1C19;color:#fff;font-weight:500;transition:transform .3s var(--spring)}
+.rc-go:hover{transform:scale(1.02)}
+/* what the reaction makes: a message, ready to send */
+.syn{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);margin:auto;padding:0;border:0;border-radius:22px;background:var(--panel);color:var(--ink);box-shadow:0 40px 90px -20px rgba(0,0,0,.5);overflow:auto}
+.syn[open]{animation:synin .7s var(--spring)}
+.syn::backdrop{background:color-mix(in srgb,var(--mix) 30%,rgba(20,20,15,.45));animation:fadein .4s}
+@keyframes synin{from{opacity:0;transform:translateY(70px) scale(.7)}}@keyframes fadein{from{opacity:0}}
+.syn form{padding:clamp(20px,4vw,30px)}
+.syn .eq{margin-bottom:18px;padding-right:36px}
+.syn h2{margin:0 0 18px;font-size:clamp(30px,6vw,42px);line-height:1}
+.syn label{display:block;margin:14px 0 6px;font-size:14px;font-weight:500}
+.syn :is(input,textarea){display:block;width:100%;padding:12px 14px;border:1px solid var(--line2);border-radius:12px;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--body);resize:vertical}
+.syn textarea{min-height:190px}
+.syn-b{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.syn-b>*{padding:12px 20px;border:1px solid var(--line2);border-radius:999px;font-size:15px;line-height:1.3;text-decoration:none;transition:background .2s}
+.syn-b>*:hover{background:var(--hover)}
+.syn-b .syn-go{background:var(--ink);color:var(--panel);border-color:transparent;font-weight:500}.syn-b .syn-go:hover{background:var(--ink);opacity:.88}
+.syn form>p{margin:14px 0 0;font-size:13.5px;color:var(--ink3)}
+.syn-x{position:absolute;right:14px;top:14px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center}.syn-x:hover{background:var(--hover)}
+.syn-x svg{width:18px;height:18px;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+@media (max-width:900px){
+  .ma-work{grid-template-columns:minmax(0,1fr)}
+  .lab-in{grid-template-columns:1fr 1fr;padding:0 6px}
+  .lab-mid{grid-column:1/-1;grid-row:1;padding:0;border-bottom:7px solid var(--edge);margin-bottom:26px}
+  .rig{width:min(64%,300px)}
+  .vs-b{width:min(96%,104px)}
+}
+@media (max-width:700px){
+  .lab{--name:56px;--ctl:108px}
+  .vs-n{flex-direction:column-reverse;gap:4px;font-size:12px;text-align:center;padding-top:4px;height:var(--name)}
+  .vs:nth-child(-n+2) .vs-n{height:calc(var(--name) + 16px);justify-content:flex-end;padding-top:7px}
+  .vs:nth-child(n+3) .vs-n{height:calc(var(--name) + 14px);justify-content:flex-end;padding-top:9px}
+  .lab{--front:calc(var(--name) + var(--ctl) + 14px)}
+  .vs-b{width:min(94%,82px)}
+  .vs-b text{font-size:17px}
+  .lab-ctl{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;gap:6px 10px;align-content:center}
+  .lab-ctl .eq{grid-column:1/-1;justify-content:center}.lab-ctl .run{grid-column:1/-1;justify-self:center}
+  .rinse{position:absolute;right:0;bottom:27px;padding:8px}
+}
+@media (max-width:360px){.lab-ctl .run{padding:12px 16px;font-size:15px}.rinse{font-size:13px;padding:8px 4px}}
+@media (prefers-reduced-motion:reduce){.rc,.syn[open],.run,.lq path{animation:none!important}}
 .ma-mail{display:inline-block;max-width:100%;font:700 clamp(23px,4vw,40px)/1.2 var(--head);text-decoration:none;overflow-wrap:anywhere;background:linear-gradient(var(--accent),var(--accent)) 0 100%/100% 3px no-repeat;transition:background-size .3s var(--ease),color .2s}
 .ma-mail:hover{background-size:100% 100%;color:var(--accent-ink)}
 .ma-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
@@ -763,7 +852,6 @@ html:not(.reading) .main{height:calc(100vh - 16px);height:calc(100dvh - 16px);mi
   .xp-in{grid-template-columns:minmax(0,1fr);row-gap:12px;padding:0 0 24px}
   .xp-d{grid-column:auto}
   .ma-jump a,.ma-jump a:hover{padding:6px 11px;font-size:13px}
-  .pp{height:350px}.pp-b span{padding:2px 6px;font-size:11px}.pp-back,.pp-env,.pp-out{right:12px}
 }
 
 /* ───────── JOINT case ───────── */
@@ -1378,8 +1466,6 @@ article.folder:hover .cover .phone{transform:rotate(2deg) translateY(-8px)}
   .crumbs{min-width:0;overflow:hidden}.crumbs>a,.crumbs>span{display:none}
   .crumbs #crumb{overflow:hidden;text-overflow:ellipsis}
 }
-@media (max-width:900px){.ma-work{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:380px){.pp-b span{padding:1px 4px;font-size:10px}}
 @media (min-width:701px){.cs[data-case=smartmenu] .cs-hero p{max-width:min(300px,30vw)}}
 @media (min-width:701px) and (max-width:1100px){.cs[data-case=odiseja] .cs-hero p{max-width:340px}}
 @media (min-width:701px) and (max-width:1000px){.cs[data-case=smartmenu] .sm-hero-lap{position:absolute;margin:0;width:43vw;right:34px;top:96px}.cs[data-case=smartmenu] .cs-hero h1 span.sm-title{font-size:clamp(34px,4.9vw,48px)}.cs[data-case=smartmenu] .cs-hero h1 em{font-size:clamp(23px,3.2vw,30px);white-space:nowrap}}
@@ -1516,7 +1602,6 @@ article.folder:hover .cover .phone{transform:rotate(2deg) translateY(-8px)}
 </dialog>
 <div class="wpill" id="wpill">✍🏼 Ose is still writing</div>
 <script src="cases.js"></script>
-<script src="paper-sounds.js"></script>
 
 <script>
 {
@@ -1624,16 +1709,17 @@ const ABOUT={
     {at:'Tech4Dev',t:'Volunteer Mentor, TechGirls Drive',when:'Mar 2025',where:'Nigeria',d:['Mentored girls who are curious about technology, and helped coordinate the TechGirls Drive Advocacy.']},
     {at:'Design Chics',t:'Design Mentor',when:'2024',where:'Mentoring',d:['Mentored the next generation of female designers in Africa.']},
     {at:'Google Developer Group Enugu',t:'Speaker',when:'Dec 2023',where:'Enugu, Nigeria',d:['Gave a talk called “The Role of Psychology in Conversion Rate Optimization”.']}],
-  /* One crumpled notebook paper each. c = paper colour (keep it light, like the envelopes), ink = text colour, img = photo (blank shows a placeholder). */
+  /* One reagent each. s = symbol on the label, c = colour of the liquid, img = photo for its card (blank shows a placeholder), k = what it contains.
+     Order matters: it picks the glassware (see GLASS). */
   skills:[
-    {l:'research',t:'User research',c:'#FFE9A3',ink:'#1D1C19',img:'',d:'I interview, survey and watch people where things actually happen, then sort what I hear until the pattern shows.',k:'Interviews, surveys, observation, affinity mapping'},
-    {l:'facilitation',t:'Facilitation',c:'#FFD1A6',ink:'#1D1C19',img:'',d:'I run sessions where everyone gets to shape the idea. One workshop with six locals in Tērvete gave us 36 ideas.',k:'Co-creation workshops, icebreakers, LEGO Serious Play'},
-    {l:'service design',t:'Service design',c:'#C9F2D3',ink:'#1D1C19',img:'',d:'I map the whole experience, including the people and processes behind it that nobody sees on a screen.',k:'Journey maps, service blueprints, ecosystem maps, personas'},
-    {l:'product design',t:'Product design',c:'#DCD0FF',ink:'#1D1C19',img:'',d:'I take apps and dashboards from a rough user flow to finished screens that are ready to build.',k:'User flows, wireframes, high-fidelity UI, Figma'},
-    {l:'prototyping',t:'Prototyping',c:'#C8D6FF',ink:'#1D1C19',img:'',d:'I make ideas clickable early, so people can react to something real. Sometimes in Figma, sometimes in code with AI.',k:'Figma, Figma Make, Claude Code, experience prototypes'},
-    {l:'testing',t:'Testing',c:'#FFD3E3',ink:'#1D1C19',img:'',d:'I put designs in front of people before trusting them. One A/B tested ordering flow raised completed orders by 20%.',k:'Usability tests, A/B tests, heuristic evaluation'},
-    {l:'design systems',t:'Design systems',c:'#C9ECFA',ink:'#1D1C19',img:'',d:'I build shared components and rules, so a product stays consistent and a team can move faster.',k:'Component libraries, style guides, handover'},
-    {l:'websites',t:'Websites',c:'#FBF9F2',ink:'#1D1C19',img:'',d:'I design websites and build them too. More than 80 so far, for clients in different countries.',k:'Framer, Webflow, WordPress'}],
+    {s:'Ur',t:'User research',c:'#F2C230',img:'',d:'I interview, survey and watch people where things actually happen, then sort what I hear until the pattern shows.',k:'Interviews, surveys, observation, affinity mapping'},
+    {s:'Fa',t:'Facilitation',c:'#F47C3C',img:'',d:'I run sessions where everyone gets to shape the idea. One workshop with six locals in Tērvete gave us 36 ideas.',k:'Co-creation workshops, icebreakers, LEGO Serious Play'},
+    {s:'Sd',t:'Service design',c:'#3FBF74',img:'',d:'I map the whole experience, including the people and processes behind it that nobody sees on a screen.',k:'Journey maps, service blueprints, ecosystem maps, personas'},
+    {s:'Pd',t:'Product design',c:'#8257F5',img:'',d:'I take apps and dashboards from a rough user flow to finished screens that are ready to build.',k:'User flows, wireframes, high-fidelity UI, Figma'},
+    {s:'Pr',t:'Prototyping',c:'#3B8BF5',img:'',d:'I make ideas clickable early, so people can react to something real. Sometimes in Figma, sometimes in code with AI.',k:'Figma, Figma Make, Claude Code, experience prototypes'},
+    {s:'Te',t:'Testing',c:'#F573AC',img:'',d:'I put designs in front of people before trusting them. One A/B tested ordering flow raised completed orders by 20%.',k:'Usability tests, A/B tests, heuristic evaluation'},
+    {s:'Ds',t:'Design systems',c:'#5CC6F2',img:'',d:'I build shared components and rules, so a product stays consistent and a team can move faster.',k:'Component libraries, style guides, handover'},
+    {s:'We',t:'Websites',c:'#EC5B56',img:'',d:'I design websites and build them too. More than 80 so far, for clients in different countries.',k:'Framer, Webflow, WordPress'}],
   also:'I also use Miro, FigJam, Notion, Adobe Creative Suite and Lightroom. I speak English and Igbo.',
   links:[['LinkedIn','https://www.linkedin.com/in/callmeose/'],['Medium','https://medium.com/@ezinnepixel']]
 };
@@ -1648,7 +1734,7 @@ const svg=p=>`<svg class="i" viewBox="0 0 24 24">${p}</svg>`;
 
 /* ═════════ sound (Web Audio, no files) ═════════ */
 const sfx=(()=>{
-  let on=true,c=null,m=null,nb=null,cb=null,plane=null,rus=null;
+  let on=true,c=null,m=null,nb=null,plane=null,rus=null;
   try{on=localStorage.getItem('ose-sound')!=='0'}catch(e){}
   const ctx=()=>{if(!c){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;c=new C();m=c.createGain();m.gain.value=.55;m.connect(c.destination)}return c};
   const unlock=()=>{const a=ctx();if(a&&a.state==='suspended')a.resume().catch(()=>{})};
@@ -1670,16 +1756,14 @@ const sfx=(()=>{
     tick(){tone(1900,.03,.025,'square',.8)},
     riffle(){if(!ok())return;const t0=c.currentTime,s=noise(),f=c.createBiquadFilter(),g=c.createGain();f.type='lowpass';f.frequency.value=900;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.07,t0+.04);g.gain.exponentialRampToValueAtTime(.0001,t0+.24);s.connect(f).connect(g).connect(m);s.start(t0);s.stop(t0+.26);
       const n=8+Math.floor(Math.random()*4);for(let i=0;i<n;i++){const t=t0+.05+i*(.02+Math.random()*.014)*(1+i*.06),b=noise(),bf=c.createBiquadFilter(),bg=c.createGain();bf.type='bandpass';bf.frequency.value=2200+Math.random()*2800;bf.Q.value=1.1;const v=(.05+Math.random()*.05)*(1-i/(n+4));bg.gain.setValueAtTime(0,t);bg.gain.linearRampToValueAtTime(v,t+.003);bg.gain.exponentialRampToValueAtTime(.0001,t+.04);b.connect(bf).connect(bg).connect(m);b.start(t,Math.random());b.stop(t+.06)}},
-    /* real paper: each crumple overlaps a few of the recordings, picked and pitched slightly differently every time */
-    crumple(len=.6,vol=1){if(!ok())return;
-      cb||=Promise.all((window.PAPER_SOUNDS||[]).map(b=>c.decodeAudioData(Uint8Array.from(atob(b),x=>x.charCodeAt(0)).buffer).catch(()=>null))).then(a=>a.filter(Boolean));
-      cb.then(takes=>{if(!takes.length||!ok())return;
-        const t0=c.currentTime+.005,hp=c.createBiquadFilter(),lp=c.createBiquadFilter(),g=c.createGain();
-        hp.type='highpass';hp.frequency.value=220;lp.type='lowpass';lp.frequency.value=5200;lp.Q.value=.3;g.gain.value=.5*vol;hp.connect(lp).connect(g).connect(m);
-        const n=Math.max(1,Math.round(len/.17));let k=Math.random()*takes.length|0;
-        for(let i=0;i<n;i++){k=(k+1+(Math.random()*(takes.length-1)|0))%takes.length;
-          const s=c.createBufferSource(),a=c.createGain(),t=t0+i*len/n*(.8+Math.random()*.3);s.buffer=takes[k];s.playbackRate.value=.78+Math.random()*.27;
-          a.gain.value=n>1?.55+Math.random()*.45:1;s.connect(a).connect(hp);s.start(t)}})},
+    /* the lab: glass, drops, the pipette, the burner and the reaction */
+    clink(i=0,v=1){tone(1500+i*110,.22,.03*v,'sine',.995);tone(3300+i*170,.12,.014*v,'sine')},
+    plop(i=0){tone(420+i*60,.13,.13,'sine',2.1);tone(900+i*90,.07,.03,'triangle',1.4,.05)},
+    sip(){tone(260,.26,.04,'sine',1.9,.25)},
+    hiss(dur,vol,f0,f1,type='bandpass'){if(!ok())return;const t=c.currentTime,s=noise(),f=c.createBiquadFilter(),g=c.createGain();f.type=type;f.Q.value=.7;f.frequency.setValueAtTime(f0,t);f.frequency.exponentialRampToValueAtTime(f1,t+dur);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+dur*.12);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(f).connect(g).connect(m);s.start(t);s.stop(t+dur+.05)},
+    ignite(){this.hiss(.5,.22,300,1100)},
+    boil(){for(let i=0;i<22;i++)tone(180+Math.random()*340,.09,.05,'sine',1.7,.15+i*.06+Math.random()*.04)},
+    poof(){this.hiss(1.1,.34,1800,160,'lowpass');[523,659,784,1047].forEach((f,i)=>tone(f,.5,.05,'sine',1,.08+i*.07))},
     page(){if(!ok())return;const s=noise(),f=c.createBiquadFilter(),g=c.createGain(),t=c.currentTime;f.type='highpass';f.frequency.value=2500;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.09,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.18);s.connect(f).connect(g).connect(m);s.start(t);s.stop(t+.2)},
     pick(){tone(330,.09,.12,'triangle',1.6)},
     drop(){tone(260,.14,.16,'sine',.55);tone(130,.12,.08,'sine',.7)},
@@ -1729,7 +1813,7 @@ const idx=id=>PAGES.findIndex(p=>p.id===id);
    to rest at the speed you let go. The sections on either side are kept ready just off screen, so nothing loads mid-swipe. */
 const pager=(()=>{
   const box=$('#views'),calm=matchMedia('(prefers-reduced-motion:reduce)');
-  let at=0,pair=null,p=0,raf=0,busy=false,wait=0,goneAt=0,queued=0;
+  let at=0,pair=null,p=0,raf=0,busy=false,wait=0,goneAt=-1e4;
   const H=()=>box.clientHeight||innerHeight, end=v=>v.scrollHeight-v.clientHeight;
   const edge=d=>{const v=VIEWS[at];return d>0?v.scrollTop>=end(v)-1:v.scrollTop<=0};
   const put=(v,y)=>{if(Math.abs(v.scrollTop-y)>.5)v.scrollTop=y};
@@ -1763,7 +1847,7 @@ const pager=(()=>{
       p=to+x;draw();raf=requestAnimationFrame(f)};
     raf=requestAnimationFrame(f);
   }
-  function rest(){settle();const q=queued;queued=0;if(q&&PAGES[at+q])step(q)}
+  const rest=settle;
   const pulled=()=>pair?(at===pair[0]?p:1-p):0;
   /* go on to the other section of the pair, or back to where we were */
   function commit(v){const to=at===pair[0]?pair[1]:pair[0];at=to;goneAt=performance.now();sfx.page();setActive(PAGES[to].id);glide(to===pair[1]?1:0,v)}
@@ -1774,7 +1858,7 @@ const pager=(()=>{
     commit(v);
   }
   /* catch a section while it is still gliding */
-  function grab(){cancelAnimationFrame(raf);busy=false;queued=0}
+  function grab(){cancelAnimationFrame(raf);busy=false}
   /* d > 0 moves towards the next section. Returns true when the movement was used */
   function pull(d){
     if(!pair){
@@ -1787,31 +1871,37 @@ const pager=(()=>{
     return true;
   }
 
-  /* wheel and trackpad. A trackpad keeps sending movement after the fingers lift. That tail is told apart from a new
-     swipe by its fading speed, so one flick moves one section and the next flick is felt straight away. */
-  let last=0,lastT=0,used=false,arrived=false,extra=0;
+  /* wheel and trackpad. One gesture does one thing: it either scrolls a section or moves to the next one, never both.
+     So a scroll always stops at the end of a section, however hard it was, and only a new scroll that starts there
+     moves on. After a move the new section holds still for a moment. A trackpad keeps sending movement after the
+     fingers lift, so a new gesture is one that follows a pause, turns around, or clearly speeds up again. */
+  const HOLD=650;                       /* ms a section stays put after it arrives */
+  let lastT=0,lastDir=0,recent=[],may=false,moved=false,startAt=0,endAt=0;
+  const mean=a=>a.reduce((x,y)=>x+y,0)/a.length;
   box.addEventListener('wheel',e=>{
     if(e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)||!e.deltaY)return;
     const d=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?H():1),m=Math.abs(d),dir=Math.sign(d),now=performance.now();
-    const notch=e.deltaMode===1||(m>=50&&Math.abs(e.wheelDeltaY||0)%120===0),since=now-goneAt;
-    const fresh=now-lastT>140||(!notch&&since>240&&m>12&&m>last*1.6),fading=!notch&&m<last*.98;
-    lastT=now;last=m;
-    if(fresh||(used&&since>1000&&!fading)){used=arrived=false;extra=0}
-    if(busy){
-      e.preventDefault();
-      if(fresh&&since<900){if(since>(notch?420:160))queued=dir;used=true}
-      return;
-    }
-    if(used){e.preventDefault();return}
-    if(!pair&&!edge(d)){arrived=true;extra=0;return}
+    const notch=e.deltaMode===1||(m>=50&&Math.abs(e.wheelDeltaY||0)%120===0);
+    recent.push(m);if(recent.length>8)recent.shift();
+    const quicker=!notch&&now-startAt>380&&recent.length===8&&mean(recent.slice(4))>Math.max(14,mean(recent.slice(0,4))*1.5);
+    const fresh=now-lastT>(notch?260:170)||dir!==lastDir||quicker;
+    lastT=now;lastDir=dir;
+    const ending=edge(d)&&!pair;
+    if(fresh){startAt=now;moved=false;may=ending&&!busy&&now-goneAt>HOLD;endAt=ending?now:0;recent=[m]}
+    if(busy){e.preventDefault();return}
+    /* what is left of the scroll that moved us does not run on into the new section */
+    if(moved){if(!notch||now-goneAt<900){e.preventDefault();return}moved=false}
+    if(!pair&&!ending){endAt=0;may=false;return}
     if(!pair&&!VIEWS[at+dir])return;
     e.preventDefault();
-    /* the scroll that brought you to the end rests there first, unless you clearly keep going */
-    if(arrived){extra+=fading?m*.2:m;if(extra<220)return}
+    endAt||=now;
+    /* someone who keeps turning the wheel without a pause still gets on, after a good look at the end */
+    if(!may&&notch&&now-Math.max(endAt,goneAt+500)>900)may=true;
+    if(!may)return;
     const v=dir*Math.min(3,m*60/H());
-    if(notch||calm.matches){used=true;step(dir,v);return}
+    if(notch||calm.matches){may=false;moved=true;step(dir,v);return}
     clearTimeout(wait);
-    if(pull(d)&&pulled()*H()>=26){used=true;commit(v)}
+    if(pull(d)&&pulled()*H()>=30){may=false;moved=true;commit(v)}
     else wait=setTimeout(()=>{if(pair&&!busy)back()},110);
   },{passive:false});
 
@@ -1820,7 +1910,7 @@ const pager=(()=>{
   box.addEventListener('touchstart',e=>{
     const t=e.touches[0];if(e.touches.length>1){ty=null;return}
     ty=t.clientY;tx=t.clientX;axis=0;trail=[[performance.now(),ty]];clearTimeout(wait);
-    if(busy&&pair){grab();axis=1}began=!!pair;
+    began=false;if(busy&&pair){grab();axis=1;began=true}
   },{passive:true});
   box.addEventListener('touchmove',e=>{
     if(ty===null)return;
@@ -1829,13 +1919,15 @@ const pager=(()=>{
     if(!axis){const dx=Math.abs(e.touches[0].clientX-tx),dy=Math.abs(ty-y);if(Math.max(dx,dy)<4)return;axis=dx>dy?2:1;if(axis===1&&e.cancelable&&edge(ty-y)&&VIEWS[at+Math.sign(ty-y)])e.preventDefault();began=edge(ty-y);ty=y}
     if(axis===2)return;
     const d=ty-y;ty=y;trail.push([now,y]);while(trail.length>2&&now-trail[0][0]>90)trail.shift();
-    if(d&&(pair||edge(d))&&pull(d)&&e.cancelable)e.preventDefault();
+    /* a swipe that starts inside a section only scrolls it; one that starts at its end moves on, by one section */
+    if(!d||!began)return;
+    if((pair||edge(d))&&pull(d)){if(e.cancelable)e.preventDefault();if(!pair)began=false}
   },{passive:false});
   function lift(){
     if(ty===null)return;ty=null;if(!pair||busy)return;
     const [t0,y0]=trail[0],[t1,y1]=trail[trail.length-1],v=performance.now()-t1>70||t1-t0<8?0:(y0-y1)/(t1-t0);   /* px per ms */
     const out=at===pair[0]?v:-v,f=pulled(),px=f*H(),vp=v*1000/H();
-    (out>.2&&px>(began?14:70))||(f>.38&&out>-.1)?commit(vp):back(vp);
+    (out>.2&&px>14)||(f>.38&&out>-.1)?commit(vp):back(vp);
   }
   box.addEventListener('touchend',lift);box.addEventListener('touchcancel',lift);
 
@@ -1852,7 +1944,7 @@ const pager=(()=>{
   addEventListener('resize',()=>{if(busy||ty!==null)return;settle()});
 
   function to(i,smooth,atEnd){
-    clearTimeout(wait);cancelAnimationFrame(raf);queued=0;
+    clearTimeout(wait);cancelAnimationFrame(raf);
     if(pair)settle();
     if(i===at){VIEWS[i].classList.add('seen');settle();VIEWS[i].scrollTo({top:0,behavior:smooth&&!calm.matches?'smooth':'auto'});return}
     const up=i>at;
@@ -1970,344 +2062,263 @@ function road(el){
   function off(){ro.disconnect();removeEventListener('scroll',wake);cancelAnimationFrame(raf);roadOff=null}
   roadOff=off;
 }
-/* ═════════ crumpled papers (skills) ═════════
-   Each paper is a real sheet of points. Crumpling folds it, over and over, along random planes that close in
-   on the middle, so the creases stay sharp and the sheet never stretches. c = 0 is flat, 1 is a tight ball.
-   The balls fall, roll, stack and knock into each other. You can bump them with the mouse, throw them,
-   open one to read it, or drop some into the envelope to start an email about them. */
-let papersOff=null;
-function papers(el,skills){
-  papersOff?.();
-  const cv=el.querySelector('canvas'),row=[...el.querySelectorAll('.pp-b')],env=el.querySelector('.pp-env'),out=el.querySelector('.pp-out'),live=el.querySelector('.pp-live'),hit=el.querySelector('.pp-x'),say=el.querySelector('.pp-say');
-  const calm=matchMedia('(prefers-reduced-motion:reduce)');
-  const words=k=>`<div style="background:${k.c};color:${k.ink}"><b>${k.t}</b><p>${k.d}</p><p>${k.k}</p></div>`;
-  const flat=()=>{el.classList.add('flat');say.removeAttribute('aria-live');say.innerHTML=skills.map(words).join('')};
-  const gl=cv.getContext('webgl2',{antialias:true,premultipliedAlpha:true});
-  if(!gl)return flat();
+/* ═════════ the design lab (skills and contact) ═════════
+   GLASS holds one drawing per piece of glassware: b = the inside of the glass (the liquid is clipped to it),
+   y = how full it is, l = where the label sits, x = everything drawn on top of the glass. */
+const GLASS=[
+  /* Erlenmeyer flask */  {b:'M51 14v38L18 131q-6 15 9 15h66q15 0 9-15L69 52V14z',y:88,l:[60,118],x:'<path class="gn" d="M46 14h28"/><path class="gt" d="M35 104h7M31 114h5"/><path class="gs" d="M57 24v24"/>'},
+  /* reagent bottle */    {b:'M49 26v12q-21 4-21 23v73q0 12 12 12h40q12 0 12-12V61q0-19-21-23V26z',y:66,l:[60,102],x:'<path class="gl" d="M45 26h30M50 26l-2-9q-1-5 4-5h16q5 0 4 5l-2 9"/><path class="gs" d="M36 66v26"/>'},
+  /* beaker */            {b:'M24 38v96q0 12 12 12h48q12 0 12-12V38z',y:74,l:[62,116],x:'<path class="gn" d="M18 35q5 0 6 5M96 40V38"/><path class="gt" d="M28 84h9M28 94h6M28 104h9M28 114h6M28 124h9"/><path class="gs" d="M88 48v18"/>'},
+  /* volumetric flask */  {b:'M53 18v54C30 80 21 97 21 115q0 31 26 31h26q26 0 26-31c0-18-9-35-32-43V18z',y:90,l:[60,119],x:'<path class="gl" d="M50 18h20M55 18l-2-8q0-3 3-3h8q3 0 3 3l-2 8"/><path class="gn" d="M53 46h14"/><path class="gs" d="M31 112q2-14 12-20"/>'},
+  /* test tubes, rack */  {b:'M20 30v95a10 10 0 0 0 20 0V30zM50 30v95a10 10 0 0 0 20 0V30zM80 30v95a10 10 0 0 0 20 0V30z',y:62,l:[60,103],x:'<path class="gn" d="M17 30h26M47 30h26M77 30h26"/><path class="gs" d="M26 40v16M56 40v16M86 40v16"/><path d="M8 86h104v34H8zM8 140h104v6H8z" fill="#D8B98A" stroke="var(--gl)" stroke-width="1.7" stroke-linejoin="round"/><path class="gn" d="M12 120v20M108 120v20"/>'},
+  /* indicator dropper */ {b:'M32 68q0-13 13-13h30q13 0 13 13v66q0 12-12 12H44q-12 0-12-12z',y:76,l:[60,110],x:'<path d="M52 36V20q0-12 8-12t8 12v16z" fill="#F07F5E" stroke="var(--gl)" stroke-width="1.7"/><path class="gl" d="M46 36h28v19H46z"/><path class="gt" d="M50 40v11M55 40v11M60 40v11M65 40v11M70 40v11"/><path class="gs" d="M40 70v18"/>'},
+  /* graduated cylinder */{b:'M41 14v124h38V14z',y:48,l:[60,112],x:'<path class="gn" d="M35 10l6 4M79 14h3"/><path class="gl" d="M27 138h66v8H27z"/><path class="gt" d="M66 28h9M69 38h6M66 48h9M69 58h6M66 68h9M69 78h6M66 88h9"/><path class="gs" d="M47 22v22"/>'},
+  /* Florence flask */    {b:'M50 14v35a44 44 0 1 0 20 0V14z',y:78,l:[60,100],x:'<path class="gn" d="M45 14h30"/><path class="gs" d="M27 88q3-15 15-22"/><path d="M34 138h52l5 8H29z" fill="#D8B98A" stroke="var(--gl)" stroke-width="1.7" stroke-linejoin="round"/>'}
+];
+const vessel=(k,i)=>{const g=GLASS[i%GLASS.length],[lx,ly]=g.l;
+  return `<div class="vs" style="--c:${k.c}" data-i="${i}"><button type="button" class="vs-b" aria-haspopup="dialog" aria-label="${k.t}: read the label"><svg viewBox="0 0 120 150" aria-hidden="true"><defs><clipPath id="vc${i}"><path d="${g.b}"/></clipPath></defs>
+    <path class="gl" d="${g.b}"/><g clip-path="url(#vc${i})"><g class="tl"><g class="lq"><path d="M-240 ${g.y}q15-5 30 0${'t30 0'.repeat(20)}V360H-240z" fill="${k.c}"/></g></g></g><path class="gn" d="${g.b}"/>${g.x}
+    <rect x="${lx-19}" y="${ly-15}" width="38" height="28" rx="3.5" fill="#fff" stroke="#1D1C19" stroke-width="1.2"/><text class="no" x="${lx-15.5}" y="${ly-7.5}">${i+1}</text><text x="${lx}" y="${ly+8}">${k.s}</text></svg></button>
+    <div class="vs-n"><span>${k.t}</span><button type="button" class="vs-add" aria-pressed="false" aria-label="Add ${k.t.toLowerCase()} to the flask"><svg class="pl" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg><svg class="ok" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8.5 3.2 3L13 5"/></svg></button></div></div>`};
+const X='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg>';
+const labHTML=skills=>`<div class="lab" id="lab">
+  <div class="lab-front"></div>
+  <div class="lab-in">
+    <div class="lab-side">${skills.slice(0,4).map((k,i)=>vessel(k,i)).join('')}</div>
+    <div class="lab-mid"><div class="rig">
+      <svg viewBox="0 0 400 440" aria-hidden="true">
+        <path d="M318 40v388" stroke="var(--steel2)" stroke-width="8" stroke-linecap="round"/><path d="M96 428h244a7 7 0 0 1 7 7v5H89v-5a7 7 0 0 1 7-7z" fill="var(--steel2)"/>
+        <path d="M222 76h98" stroke="var(--steel2)" stroke-width="7" stroke-linecap="round"/><rect x="306" y="64" width="24" height="24" rx="5" fill="var(--steel)" stroke="var(--gl)" stroke-width="1.7"/>
+        <path d="M116 286h204" stroke="var(--steel2)" stroke-width="7" stroke-linecap="round"/><rect x="306" y="274" width="24" height="24" rx="5" fill="var(--steel)" stroke="var(--gl)" stroke-width="1.7"/>
+        <path d="M214 412c40 0 34 16 76 14s60 2 90 2" fill="none" stroke="#E08A5B" stroke-width="7" stroke-linecap="round"/>
+        <path d="M186 346h28v62h-28z" fill="var(--steel)" stroke="var(--gl)" stroke-width="1.7"/><path d="M182 340h36v9h-36zM181 384h38v12h-38z" fill="var(--steel2)" stroke="var(--gl)" stroke-width="1.7" stroke-linejoin="round"/><path d="M168 428q2-20 18-20h28q16 0 18 20z" fill="var(--steel)" stroke="var(--gl)" stroke-width="1.7" stroke-linejoin="round"/>
+        <path d="M180 34v72a92 92 0 1 0 40 0V34z" fill="var(--glass)"/>
+      </svg>
+      <svg class="fg" viewBox="0 0 400 440" aria-hidden="true"><path class="gn" stroke-width="2.2" style="stroke-width:2.4" d="M180 34v72a92 92 0 1 0 40 0V34"/><path class="gn" style="stroke-width:2.4" d="M174 34h52"/><path class="gs" style="stroke-width:6" d="M128 190q6-38 38-54M190 46v44"/><rect x="172" y="68" width="56" height="16" rx="5" fill="var(--steel)" stroke="var(--gl)" stroke-width="1.7"/><path class="gt" style="stroke-width:2;opacity:.8" d="M128 282h144"/><circle class="aim" cx="200" cy="196" r="108"/></svg>
+      <button type="button" class="bb" aria-pressed="false" aria-label="Light the burner"><span aria-hidden="true">Light the burner</span></button>
+    </div></div>
+    <div class="lab-side">${skills.slice(4).map((k,i)=>vessel(k,i+4)).join('')}</div>
+    <div class="lab-ctl"><div class="eq" aria-hidden="true"></div><button type="button" class="run" aria-disabled="true">Run reaction</button><button type="button" class="rinse" hidden>Rinse flask</button></div>
+  </div>
+  <canvas aria-hidden="true"></canvas>
+  <div class="rc" role="dialog" aria-labelledby="rcT" hidden></div>
+  <div class="lab-live" aria-live="polite"></div>
+</div>
+<dialog class="syn" aria-labelledby="synT"><form method="dialog"><button class="syn-x" aria-label="Close" value="x">${X}</button>
+  <div class="eq" aria-hidden="true"></div><h2 id="synT"><svg class="lt" role="img" aria-label="It worked!" viewBox="23 -750 3978 1000" style="width:3.978em"><path d="M162 0V-664H23V0ZM484 -196C484 -135 460 -100 408 -100C355 -100 333 -136 333 -198V-400H605V-492H333V-625H205V-185C205 -79 262 13 406 13C545 13 605 -80 605 -184V-324H484ZM1422 0 1563 -492H1429L1354 -176L1277 -492H1145L1077 -176L997 -492H860L1000 0H1133L1211 -286L1289 0ZM1797 -96C1718 -96 1678 -146 1678 -246C1678 -346 1718 -395 1797 -395C1876 -395 1916 -346 1916 -246C1916 -146 1876 -96 1797 -96ZM1797 13C1950 13 2047 -90 2047 -246C2047 -403 1951 -505 1797 -505C1641 -505 1544 -402 1544 -246C1544 -93 1638 13 1797 13ZM2216 0V-256C2216 -335 2255 -375 2335 -375C2347 -375 2359 -374 2371 -372V-505H2354C2301 -505 2251 -499 2208 -433V-492H2086V0ZM2847 0 2686 -311 2851 -492H2692L2530 -305V-672H2399V0H2530V-156L2593 -221L2701 0ZM2945 -294C2950 -362 2993 -402 3045 -402C3096 -402 3144 -367 3146 -294ZM3280 -212C3280 -407 3200 -505 3049 -505C2898 -505 2811 -407 2811 -255C2811 -77 2893 13 3057 13C3162 13 3243 -44 3273 -145H3139C3130 -111 3093 -90 3051 -90C2987 -90 2945 -138 2941 -212ZM3550 -93C3485 -93 3439 -154 3439 -242C3439 -343 3475 -394 3551 -394C3623 -394 3660 -341 3660 -234C3660 -151 3612 -93 3550 -93ZM3783 0V-672H3655V-428C3618 -480 3570 -505 3509 -505C3382 -505 3307 -400 3307 -251C3307 -85 3396 13 3520 13C3580 13 3626 -10 3657 -60L3658 0ZM3993 0V-131H3858V0ZM3961 -184C3987 -343 4000 -480 4000 -590C4000 -617 3998 -642 3996 -664H3858C3853 -644 3853 -620 3853 -593C3853 -481 3866 -343 3892 -184Z"/></svg></h2>
+  <label for="synS">Subject</label><input id="synS" autocomplete="off"><label for="synM">Message</label><textarea id="synM" rows="8"></textarea>
+  <div class="syn-b"><a class="syn-go" data-go="mail">Send to Ose</a><a data-go="gmail" target="_blank" rel="noopener">Open in Gmail</a><button type="button" data-go="copy">Copy message</button></div>
+  <p>“Send to Ose” opens your email app with everything filled in, so you can check it first.</p></form></dialog>`;
+let labOff=null;
+function lab(el,skills){
+  labOff?.();
+  const MAIL='ezesarah82@gmail.com',q=s=>el.querySelector(s),cv=q('canvas'),g=cv.getContext('2d'),rig=q('.rig'),run=q('.run'),rinse=q('.rinse'),burner=q('.bb'),card=q('.rc'),live=q('.lab-live'),dlg=el.nextElementSibling;
+  const vs=[...el.querySelectorAll('.vs')],calm=matchMedia('(prefers-reduced-motion:reduce)');
+  const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),rnd=(a,b)=>a+Math.random()*(b-a),list=new Intl.ListFormat('en',{type:'conjunction'});
+  /* colours mix in a perceptual space, and the result is kept lively so a full flask never turns to mud */
+  const lin=v=>(v/=255)<=.04045?v/12.92:((v+.055)/1.055)**2.4,gam=v=>Math.round(255*clamp(v<=.0031308?v*12.92:1.055*v**(1/2.4)-.055,0,1));
+  const lab3=h=>{const n=parseInt(h.slice(1),16),r=lin(n>>16),G=lin(n>>8&255),b=lin(n&255),l=Math.cbrt(.4122*r+.5363*G+.0815*b),m=Math.cbrt(.2119*r+.6807*G+.1074*b),s=Math.cbrt(.0883*r+.2817*G+.63*b);return [.2105*l+.7936*m-.0041*s,1.978*l-2.4286*m+.4506*s,.0259*l+.7828*m-.8087*s]};
+  const rgb=([L,a,b])=>{const l=(L+.3963*a+.2158*b)**3,m=(L-.1056*a-.0639*b)**3,s=(L-.0895*a-1.2915*b)**3;return [gam(4.0767*l-3.3077*m+.231*s),gam(-1.2685*l+2.6098*m-.3413*s),gam(-.0042*l-.7034*m+1.7076*s)]};
+  const LAB=skills.map(k=>lab3(k.c)),WATER=lab3('#CFE9F1');
+  const css=(c,a=1)=>`rgba(${c[0]},${c[1]},${c[2]},${a})`;
 
-  const CW=320,CH=424,NX=56,NY=74,NV=(NX+1)*(NY+1),ASP=CH/CW;
-  const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,smooth=(a,b,v)=>{v=clamp((v-a)/(b-a),0,1);return v*v*(3-2*v)};
-  const program=(v,f)=>{const p=gl.createProgram();for(const [t,src] of [[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){const s=gl.createShader(t);gl.shaderSource(s,'#version 300 es\nprecision highp float;\n'+src);gl.compileShader(s);gl.attachShader(p,s)}gl.linkProgram(p);
-    const u={},n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);for(let i=0;i<n;i++){const a=gl.getActiveUniform(p,i).name;u[a]=gl.getUniformLocation(p,a)}return {p,u}};
-  const sheet=program(`
-    layout(location=0) in vec3 pos;layout(location=1) in vec3 nor;layout(location=2) in vec2 uv;
-    uniform mat3 rot;uniform vec2 at,res;uniform float size;out vec3 vP,vN,vL;out vec2 vUv;
-    void main(){vec3 p=rot*pos;vP=p;vL=pos;vN=rot*nor;vUv=uv;vec2 q=at+vec2(p.x,-p.y)*size;gl_Position=vec4(q.x/res.x*2.-1.,1.-q.y/res.y*2.,-p.z*.5,1.);}`,`
-    in vec3 vP,vN,vL;in vec2 vUv;uniform sampler2D tex;uniform vec3 col;uniform float c,ball,face;out vec4 o;
-    void main(){
-      vec2 px=vUv*vec2(320.,424.);   /* punched holes, ruled lines and the margin of a notebook page */
-      for(int i=0;i<3;i++)if(distance(px,vec2(15.,62.+float(i)*150.))<5.2)discard;
-      float wy=fwidth(px.y),wx=fwidth(px.x),ry=abs(fract((px.y-22.)/22.+.5)-.5)*22.;
-      float rule=(1.-smoothstep(.5+c*.15,.6+c*.15+wy,ry))*step(30.,px.y)*clamp(2.2-wy*.45,0.,1.),edge=(1.-smoothstep(.6,.7+wx*1.1,abs(px.x-34.)));
-      vec3 page=mix(mix(col,vec3(.33,.45,.72),rule*mix(.42,.58,c)),vec3(.88,.33,.36),edge*mix(.55,.8,c));
-      vec3 f=normalize(cross(dFdx(vP),dFdy(vP)));if(f.z<0.)f=-f;
-      vec3 s=normalize(vN);if(s.z<0.)s=-s;
-      vec3 n=normalize(mix(s,f,smoothstep(.05,.45,c)));
-      vec3 L=normalize(vec3(-.45,.62,.72));
-      float d=dot(n,L),flatD=L.z,k=mix(mix(.45,1.7,face),.6,smoothstep(0.,.5,c));
-      float lit=1.+(d-flatD)*k;
-      lit*=mix(1.,mix(.76,1.14,smoothstep(ball*.45,ball*1.05,length(vP))),smoothstep(.45,1.,c));
-      vec3 base=page;
-      if(gl_FrontFacing)base=mix(page,texture(tex,vUv).rgb,1.-smoothstep(.72,.95,c));
-      lit=clamp(lit,mix(.42,.6,c),1.32);
-      vec3 q=lit<1.?base*mix(vec3(lit),pow(base,vec3(.6))*.5+.5,.22):mix(base,vec3(1.),(lit-1.)*.62);
-      o=vec4(q,1.);
-    }`);
-  const shade=program(`
-    uniform vec4 box;uniform vec2 res;out vec2 q;
-    void main(){vec2 k=vec2(gl_VertexID&1,gl_VertexID>>1)*2.-1.;q=k*(box.zw+60.);vec2 p=box.xy+q;gl_Position=vec4(p.x/res.x*2.-1.,1.-p.y/res.y*2.,0.,1.);}`,`
-    in vec2 q;uniform vec4 box;uniform float r,blur,a;out vec4 o;
-    void main(){vec2 d=abs(q)-box.zw+r;float s=length(max(d,0.))+min(max(d.x,d.y),0.)-r;float k=1.-smoothstep(-blur,blur,s);o=vec4(0.,0.,0.,k*k*a);}`);
-
-  /* shared: the flat sheet's texture coordinates and triangles */
-  const uv=new Float32Array(NV*2),ix=new Uint16Array(NX*NY*6);
-  for(let y=0,i=0;y<=NY;y++)for(let x=0;x<=NX;x++,i++){uv[i*2]=x/NX;uv[i*2+1]=y/NY}
-  for(let y=0,k=0;y<NY;y++)for(let x=0;x<NX;x++){const a=y*(NX+1)+x,b=a+1,c=a+NX+1,d=c+1;ix.set((x+y)&1?[a,c,b,b,c,d]:[a,c,d,a,d,b],k);k+=6}
-  const uvB=gl.createBuffer(),ixB=gl.createBuffer();
-  gl.bindBuffer(gl.ARRAY_BUFFER,uvB);gl.bufferData(gl.ARRAY_BUFFER,uv,gl.STATIC_DRAW);
-
-  const BALL=.235;
-  const items=skills.map((k,i)=>{
-    let s=(i+333)*7919;const rnd=()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296};
-    const folds=[];
-    for(let j=0;j<64;j++){const z=rnd()*2-1,a=rnd()*6.283,r=Math.sqrt(1-z*z);folds.push([r*Math.cos(a),r*Math.sin(a),z,.84+rnd()*.26])}
-    /* soft dents that stay in the paper after it is smoothed out */
-    const dents=[];for(let j=0;j<11;j++){const a=rnd()*6.283,f=4+rnd()*11;dents.push([Math.cos(a)*f,Math.sin(a)*f,rnd()*6.283,1/f])}
-    const vao=gl.createVertexArray(),pB=gl.createBuffer(),nB=gl.createBuffer();gl.bindVertexArray(vao);
-    for(const [n,b,z] of [[0,pB,3],[1,nB,3],[2,uvB,2]]){gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.enableVertexAttribArray(n);gl.vertexAttribPointer(n,z,gl.FLOAT,false,0,0)}
-    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ixB);
-    const hex=parseInt(k.c.slice(1),16);
-    return {k,i,folds,dents,vao,pB,nB,P:new Float32Array(NV*3),N:new Float32Array(NV*3),col:[hex>>16,hex>>8&255,hex&255].map(v=>v/255),
-      c:1,made:-1,open:0,rx:rnd()*2-1,ry:rnd()*2-1,rz:rnd()*6-3,lift:0,anim:null,tex:null,
-      k1:.9+rnd()*.2,r:60,x:0,y:0,vx:0,vy:0,w:0,sq:0,sv:0,small:0,held:null,tossed:0,bumped:-1e4,in:-1};
-  });
-  gl.bindVertexArray(null);
-  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ixB);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,ix,gl.STATIC_DRAW);
-
-  function make(t){
-    if(t.made===t.c)return;t.made=t.c;
-    const {P,N,folds,dents,c}=t,close=Math.pow(1-c,1.7),wob=mix(.0011,.05,smooth(0,.7,c));
-    let ex=0;
-    for(let i=0,v=0;i<NV;i++,v+=3){
-      const u=uv[i*2],w=uv[i*2+1];let x=u-.5,y=(.5-w)*ASP,z=0;
-      for(const d of dents){const q=Math.sin(x*d[0]+y*d[1]+d[2]);z+=(1-Math.abs(q)*2)*d[3]*5}
-      z*=wob*2;
-      for(let r=0;r<2;r++)for(const f of folds){
-        const lim=BALL*f[3]+close*1.05,h=x*f[0]+y*f[1]+z*f[2]-lim;
-        if(h>0){x-=2*h*f[0];y-=2*h*f[1];z-=2*h*f[2]}
-      }
-      P[v]=x;P[v+1]=y;P[v+2]=z;ex=Math.max(ex,Math.abs(x));
-    }
-    N.fill(0);
-    for(let k=0;k<ix.length;k+=3){
-      const a=ix[k]*3,b=ix[k+1]*3,d=ix[k+2]*3,ux=P[b]-P[a],uy=P[b+1]-P[a+1],uz=P[b+2]-P[a+2],vx=P[d]-P[a],vy=P[d+1]-P[a+1],vz=P[d+2]-P[a+2];
-      const nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;
-      for(const q of [a,b,d]){N[q]+=nx;N[q+1]+=ny;N[q+2]+=nz}
-    }
-    gl.bindBuffer(gl.ARRAY_BUFFER,t.pB);gl.bufferData(gl.ARRAY_BUFFER,P,gl.DYNAMIC_DRAW);
-    gl.bindBuffer(gl.ARRAY_BUFFER,t.nB);gl.bufferData(gl.ARRAY_BUFFER,N,gl.DYNAMIC_DRAW);
-  }
-
-  /* what is written on the paper */
-  function write(t,photo){
-    const S=3,q=document.createElement('canvas');q.width=CW*S;q.height=CH*S;const g=q.getContext('2d'),{k}=t;g.scale(S,S);
-    g.fillStyle=k.c;g.fillRect(0,0,CW,CH);
-    g.fillStyle='rgba(84,115,184,.42)';for(let y=44;y<CH;y+=22)g.fillRect(0,y-.6,CW,1.2);
-    g.fillStyle='rgba(224,84,92,.55)';g.fillRect(33.3,0,1.4,CH);
-    const px=46,pw=CW-px-16,ph=132,py=22;
-    if(photo){const r=Math.max(pw/photo.naturalWidth,ph/photo.naturalHeight),w=pw/r,h=ph/r;g.drawImage(photo,(photo.naturalWidth-w)/2,(photo.naturalHeight-h)/2,w,h,px,py,pw,ph)}
-    else{
-      g.fillStyle='rgba(255,255,255,.72)';g.fillRect(px,py,pw,ph);
-      g.strokeStyle=g.fillStyle=k.ink;g.lineWidth=1.5;g.lineJoin='round';g.globalAlpha=.6;
-      g.save();g.translate(px+pw/2-14,py+ph/2-26);g.scale(1.17,1.17);g.beginPath();g.roundRect(2,3,20,17,2.5);g.moveTo(10,9);g.arc(8.4,9,1.6,0,7);g.moveTo(3,18);g.lineTo(9.5,12.5);g.lineTo(13,15.5);g.lineTo(16,13);g.lineTo(21,17.5);g.stroke();g.restore();
-      g.font='400 13px Geist,sans-serif';g.textAlign='center';g.fillText('Image to come',px+pw/2,py+ph/2+22);g.globalAlpha=1;g.textAlign='left';
-    }
-    /* the words sit on the ruled lines */
-    let y=198-5;
-    const para=(txt,font)=>{g.font=font;let line='';for(const w of txt.split(' ')){if(g.measureText(line+w).width>pw){g.fillText(line,px,y);y+=22;line=''}line+=w+' '}g.fillText(line,px,y);y+=22};
-    g.fillStyle=k.ink;para(k.t,'700 27px Gabarito,sans-serif');
-    para(k.d,'400 15px Geist,sans-serif');y+=22;
-    para(k.k,'500 13px Geist,sans-serif');
-    t.tex??=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t.tex);
-    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,q);gl.generateMipmap(gl.TEXTURE_2D);
-    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
-    for(const w of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,w,gl.CLAMP_TO_EDGE);
-    const an=gl.getExtension('EXT_texture_filter_anisotropic');if(an)gl.texParameterf(gl.TEXTURE_2D,an.TEXTURE_MAX_ANISOTROPY_EXT,4);
-  }
-
-  /* layout: the pile spans the page, and the canvas reaches above it so an open or flying paper has room */
-  const G=2700,N=items.length;
-  let W=0,H=0,up=0,floor=0,card=CW,dpr=1,cur=null,box={l:0,r:0,t:0,w:0},started=false,calmFor=0;
+  /* the flask, in the drawing's own units */
+  const CX=200,CY=196,R=88,MOUTH=30;
+  const UP=300;                /* the canvas reaches this far above the bench, so vapour has room to rise */
+  let W=0,H=0,dpr=1,S=1,OX=0,OY=0;
+  const mix=[];              /* what is in the flask: {i, w: how far it has dissolved, a: where its colour swirls} */
+  let level=.17,heat=0,flame=0,lit=0,tint=[...WATER],swirl=0,surge=0,flash=0,running=false,seen=false,raf=0,last=0,T=0;
+  let drops=[],bubbles=[],puffs=[],rings=[],sparks=[];
+  const has=i=>mix.some(m=>m.i===i),goal=()=>.17+Math.min(8,mix.length)*.064;
+  const names=()=>mix.map(m=>skills[m.i].t);
   function place(){
     const page=el.closest('.cs').parentElement.getBoundingClientRect(),home=el.parentElement.getBoundingClientRect();
     el.style.marginLeft=page.left-home.left+'px';el.style.width=page.width+'px';
-    const w=page.width,h=el.clientHeight;if(!w)return;
-    const old=W;W=w;card=Math.min(CW,w-24);up=Math.max(0,card*ASP-h+60)+70;H=h+up;floor=H-3;dpr=Math.min(2,devicePixelRatio||1);
-    cv.style.cssText=`left:0;top:${-up}px;width:${W}px;height:${H}px`;
-    cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
-    const R=clamp(W*(W<=700?.112:.07),36,96),ew=clamp(W*.17,116,214),gap=W<=700?12:24;
-    el.style.setProperty('--ew',ew+'px');box={w:ew,r:W-gap,l:W-gap-ew,t:H-ew*.66};
-    items.forEach((t,i)=>{t.r=R*t.k1;const b=row[i];b.style.width=b.style.height=t.r*2+'px';
-      if(!started){t.x=clamp((i*.382%1)*(box.l-R)+R*.6,t.r,box.l-t.r);t.y=-t.r-i*R*1.1-20}
-      else if(old&&t!==cur)t.x=clamp(t.x*W/old,t.r,W-t.r);
-      if(t.in>=0)seat(t)});
-    if(cur){aim(cur);putHit()}
-    if(started&&calm.matches)rush();
-    calmFor=0;ask();
+    W=el.clientWidth;H=el.clientHeight;if(!W)return;dpr=Math.min(2,devicePixelRatio||1);
+    cv.width=Math.round(W*dpr);cv.height=Math.round((H+UP)*dpr);cv.style.cssText=`top:${-UP}px;width:${W}px;height:${H+UP}px`;
+    const o=el.getBoundingClientRect(),r=rig.getBoundingClientRect();S=r.width/400;OX=r.left-o.left;OY=r.top-o.top;
+    if(!card.hidden)seat();draw();wake();
   }
-  /* where an open paper goes: near its place in the pile, clear of the envelope if there is room */
-  const aim=t=>{const m=card/2+12;t.ox=clamp(t.x,m,Math.max(m,Math.min(W-m,box.l-card/2-16)));t.oy=clamp(t.y,card*ASP/2+14,H-card*ASP/2-22)};
-  /* a paper's place inside the envelope */
-  const seat=t=>{t.x=box.l+box.w*(.24+.52*(t.in*.618%1));t.y=box.t+box.w*(t.in%2?.03:-.03);t.vx=t.vy=t.w=0};
-  const loose=t=>t!==cur&&t.in<0;
+  const surface=()=>CY+R-2*R*level;
+  function target(){let L=0,a=0,b=0,n=0,c=0;const base=mix.length?.0:1;L+=WATER[0]*base;a+=WATER[1]*base;b+=WATER[2]*base;n+=base;
+    for(const m of mix){const q=LAB[m.i];L+=q[0];a+=q[1];b+=q[2];c+=Math.hypot(q[1],q[2]);n++}
+    L/=n;a/=n;b/=n;if(!mix.length)return [L,a,b];
+    const have=Math.hypot(a,b)||.001,want=Math.max(have,.13,c/mix.length*.85);if(have<.02){a=.12;b=-.08}else{a*=want/have;b*=want/have}
+    /* yellows and limes look muddy when dark, so they stay bright */
+    return [clamp(L,.62,.86)*.35+.65*(.7+.16*Math.max(0,Math.cos(Math.atan2(b,a)-1.75))),a,b]}
+  const mixRGB=()=>rgb(tint);
 
-  function hitBy(t,v){if(v<150)return;t.sv-=Math.min(9,v*.012);if(v>520&&performance.now()-knock>110){knock=performance.now();sfx.crumple(.16,Math.min(.4,v/3200))}}
-  let knock=0;
-  function step(dt){
-    const now=performance.now();
-    for(const t of items){
-      if(!loose(t))continue;
-      if(t.held){const k=20;t.vx=clamp((t.held.x-t.x)*k,-3200,3200);t.vy=clamp((t.held.y-t.y)*k,-3200,3200)}
-      else t.vy+=G*dt;
-      t.x+=t.vx*dt;t.y+=t.vy*dt;if(!t.anim)t.rz-=t.w*dt;
-      const r=t.r;
-      const lw=Math.max(r,46);if(t.x<lw){t.x=lw;if(t.vx<0){hitBy(t,-t.vx);t.vx*=-.45}}
-      if(t.x>W-r){t.x=W-r;if(t.vx>0){hitBy(t,t.vx);t.vx*=-.45}}
-      if(t.y>floor-r){t.y=floor-r;if(t.vy>0){hitBy(t,t.vy);t.vy=t.vy<90?0:-t.vy*.36}
-        t.w+=(t.vx/r-t.w)*.2;t.vx*=1-1.6*dt;if(Math.abs(t.vx)<5)t.vx=0}
-      /* the envelope: thrown papers can drop in at the top, everything else rolls off it */
-      const open=t.held||now-t.tossed<2200;
-      if(open&&!t.held&&t.vy>0&&t.x>box.l+r*.1&&t.x<box.r&&t.y>box.t-r*.7&&t.y<box.t+box.w*.4){post(t);continue}
-      if(!t.held){
-        const cx=clamp(t.x,box.l,box.r),cy=Math.max(t.y,box.t);let dx=t.x-cx,dy=t.y-cy,d=Math.hypot(dx,dy);
-        if(!d){t.x=box.l-r;t.vx=-60}
-        else if(d<r&&!(open&&t.y<box.t)){dx/=d;dy/=d;t.x+=dx*(r-d);t.y+=dy*(r-d);const v=t.vx*dx+t.vy*dy;if(v<0){hitBy(t,-v);t.vx-=1.35*v*dx;t.vy-=1.35*v*dy}
-          if(t.y<box.t)t.vx-=900*dt}
-      }
-    }
-    for(let i=0;i<N;i++)for(let j=i+1;j<N;j++){
-      const a=items[i],b=items[j];if(!loose(a)||!loose(b))continue;
-      let dx=b.x-a.x,dy=b.y-a.y;const R=(a.r+b.r)*.95,d2=dx*dx+dy*dy;if(d2>=R*R)continue;
-      const d=Math.sqrt(d2)||.01;dx/=d;dy/=d;
-      /* a held or freshly bumped paper shoves the others aside */
-      const wa=a.held?0:now-a.bumped<260?.15:1,wb=b.held?0:now-b.bumped<260?.15:1,ma=wa+wb?wa/(wa+wb):.5,mb=1-ma,push=Math.min((R-d)*.45,6);
-      a.x-=dx*push*ma;a.y-=dy*push*ma;b.x+=dx*push*mb;b.y+=dy*push*mb;
-      const v=(b.vx-a.vx)*dx+(b.vy-a.vy)*dy;
-      if(v<0){const q=-v*(v<-90?1.3:1);a.vx-=dx*q*ma;a.vy-=dy*q*ma;b.vx+=dx*q*mb;b.vy+=dy*q*mb;hitBy(a,-v);hitBy(b,-v)}
-      /* paper is rough: neighbours drag on each other instead of sliding away */
-      const tx=-dy,ty=dx,s=((b.vx-a.vx)*tx+(b.vy-a.vy)*ty)*.035;
-      a.vx+=tx*s*ma;a.vy+=ty*s*ma;b.vx-=tx*s*mb;b.vy-=ty*s*mb;a.w*=.994;b.w*=.994;
-    }
-  }
-  const rush=()=>{for(let i=0;i<1600;i++)step(1/240);items.forEach(t=>{t.vx=t.vy=t.w=t.sq=t.sv=0})};
-
-  /* the envelope */
-  const inside=()=>items.filter(t=>t.in>=0).sort((a,b)=>a.in-b.in),list=new Intl.ListFormat('en',{type:'conjunction'});
-  function address(){
-    const n=inside(),names=list.format(n.map(t=>t.k.l));
-    env.href='mailto:ezesarah82@gmail.com'+(n.length?'?subject='+encodeURIComponent('I need help with '+names):'');
-    env.querySelector('b').textContent=n.length?'Send to Ose':'I need…';
-    env.querySelector('small').textContent=n.length?`${n.length} ${n.length>1?'skills':'skill'} inside`:W<=700?'drop papers here':'drop papers in here';
-    env.setAttribute('aria-label',n.length?`Email Ose about ${names}`:'Email Ose');out.hidden=!n.length;
-  }
-  function post(t){
-    let i=0;while(items.some(o=>o.in===i))i++;
-    t.in=i;t.held=null;t.tossed=0;seat(t);row[t.i].classList.add('in');row[t.i].setAttribute('aria-label',`Take ${t.k.l} out of the envelope`);
-    env.classList.remove('gulp');void env.offsetWidth;env.classList.add('gulp');sfx.crumple(.3,.7);sfx.drop();address();
-    live.textContent=t.k.t+' is in the envelope.';
-  }
-  function unpost(t){
-    t.in=-1;t.y=box.t-t.r*1.02;t.x=clamp(t.x,box.l,box.r-t.r*.4);t.vx=-(260+Math.random()*420);t.vy=-(700+Math.random()*350);t.w=-5;
-    row[t.i].classList.remove('in');row[t.i].removeAttribute('aria-label');sfx.crumple(.24,.5);address();if(calm.matches)rush();calmFor=0;ask();
-  }
-  out.addEventListener('click',()=>{inside().forEach(unpost);live.textContent='The envelope is empty.';env.focus({preventScroll:true})});
-  const putHit=()=>{hit.style.cssText=`left:${cur.ox-card/2}px;top:${cur.oy-card*ASP/2-up}px;width:${card}px;height:${card*ASP}px`};
-
+  /* ---- drawing ---- */
+  function wave(x){const t=T,k=1+heat*1.6+surge*3;return Math.sin(x*.05+t*2.2)*1.5*k+Math.sin(x*.11-t*3.1)*.8*k+rings.reduce((s,r)=>s+Math.sin((Math.abs(x-CX)-r.t*90)*.16)*r.p*Math.exp(-Math.abs(x-CX)*.02),0)}
+  function flameShape(w,h,sway){g.beginPath();g.moveTo(CX-w,340);g.bezierCurveTo(CX-w*1.25,340-h*.45,CX-w*.35+sway*.5,340-h*.7,CX+sway,340-h);g.bezierCurveTo(CX+w*.35+sway*.5,340-h*.7,CX+w*1.25,340-h*.45,CX+w,340);g.closePath()}
   function draw(){
-    gl.viewport(0,0,cv.width,cv.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-    const order=[...items].sort((a,b)=>(a===cur)-(b===cur)||(a.c<1)-(b.c<1)||(b.in>=0)-(a.in>=0));
-    for(const t of order){
-      if(cur&&t.in>=0)continue;
-      make(t);
-      const o=t.open,x=mix(t.x,t.ox||0,o),y=mix(t.y,t.oy||0,o)-t.lift;
-      row[t.i].style.transform=`translate(${(t.x-t.r).toFixed(1)}px,${(t.y-t.r-up).toFixed(1)}px)`;
-      const size=mix(t.r*2/(BALL*2.06),card,smooth(0,1,1-t.c))*(1-t.small*.42),{rx,ry,rz}=t;
-      const [a,b,c,d,e,f]=[Math.cos(rx),Math.sin(rx),Math.cos(ry),Math.sin(ry),Math.cos(rz),Math.sin(rz)];
-      const M=[e*c,f*c,-d, e*d*b-f*a,f*d*b+e*a,c*b, e*d*a+f*b,f*d*a-e*b,c*a];   /* Rz · Ry · Rx, column by column */
-      const sq=clamp(t.sq,-.17,.17);for(let v=0;v<9;v+=3){M[v]*=1-sq;M[v+1]*=1+sq}   /* stretch going up, squash coming down */
-      /* the shadow follows the outline the paper has right now */
-      let hx=0,hy=0;for(let v=0;v<t.P.length;v+=21){const X=t.P[v],Y=t.P[v+1],Z=t.P[v+2];hx=Math.max(hx,Math.abs(M[0]*X+M[3]*Y+M[6]*Z));hy=Math.max(hy,Math.abs(M[1]*X+M[4]*Y+M[7]*Z))}
-      const round=smooth(.1,.6,t.c),half=hx*size*mix(.97,.88,round),halfY=hy*size*mix(.97,.88,round);
-      gl.enable(gl.BLEND);gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.disable(gl.DEPTH_TEST);
-      gl.useProgram(shade.p);gl.uniform2f(shade.u.res,W,H);
-      const far=6+t.lift*.3;
-      gl.uniform4f(shade.u.box,x+far*.9,y+far,half,halfY);gl.uniform1f(shade.u.r,mix(4,Math.min(half,halfY),round));gl.uniform1f(shade.u.blur,14+far*.8);gl.uniform1f(shade.u.a,.24*mix(1,.35+.65*Math.abs(c*a),1-round));
-      gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
-      gl.disable(gl.BLEND);gl.enable(gl.DEPTH_TEST);gl.clear(gl.DEPTH_BUFFER_BIT);
-      gl.useProgram(sheet.p);const u=sheet.u;
-      gl.uniformMatrix3fv(u.rot,false,M);
-      gl.uniform2f(u.at,x,y);gl.uniform2f(u.res,W,H);gl.uniform1f(u.size,size);gl.uniform3fv(u.col,t.col);gl.uniform1f(u.c,t.c);gl.uniform1f(u.ball,BALL);gl.uniform1f(u.face,Math.pow(Math.abs(c*a),6));
-      gl.bindTexture(gl.TEXTURE_2D,t.tex);gl.bindVertexArray(t.vao);gl.drawElements(gl.TRIANGLES,ix.length,gl.UNSIGNED_SHORT,0);gl.bindVertexArray(null);
-    }
+    g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H+UP);
+    g.setTransform(dpr*S,0,0,dpr*S,OX*dpr,(OY+UP)*dpr);
+    const c=mixRGB();
+    /* burner: a lazy yellow flame first, then the air opens and it turns blue */
+    if(flame>.01){const f=flame,b=clamp((lit-.55)/.5,0,1),j=Math.sin(T*23)*1.6+Math.sin(T*37)*1.1,h=(50+j)*f,sw=Math.sin(T*9)*(1-b)*5;
+      const gl=g.createRadialGradient(CX,300,4,CX,300,120);gl.addColorStop(0,b>.5?`rgba(90,160,255,${.28*f})`:`rgba(255,190,70,${.32*f})`);gl.addColorStop(1,'rgba(255,190,70,0)');g.fillStyle=gl;g.fillRect(60,190,280,220);
+      g.globalAlpha=.9;flameShape(12,h,sw);g.fillStyle=`rgb(${255-185*b|0},${178-30*b|0},${50+205*b|0})`;g.fill();
+      flameShape(7,h*(.62-.06*b),sw*.5);g.fillStyle=`rgb(${255-75*b|0},${232-2*b|0},${140+115*b|0})`;g.fill();g.globalAlpha=1}
+    /* the liquid */
+    g.save();g.beginPath();g.arc(CX,CY,R,0,6.2832);g.clip();
+    const y=surface();g.beginPath();g.moveTo(CX-R-4,CY+R+6);for(let x=CX-R-4;x<=CX+R+4;x+=4)g.lineTo(x,y+wave(x));g.lineTo(CX+R+4,CY+R+6);g.closePath();g.clip();
+    g.fillStyle=css(c,.94);g.fillRect(CX-R,CY-R-20,R*2,R*2+30);
+    const depth=CY+R-y,my=y+depth*.55;
+    mix.forEach((m,n)=>{const k=rgb(LAB[m.i]);
+      for(let j=0;j<3;j++){const a=m.a+swirl*(j%2?1:-.8)+j*2.1,rr=R*(.25+.42*((n*.37+j*.29)%1)),x=CX+Math.cos(a)*rr,yy=my+Math.sin(a)*depth*.34-(1-m.w)*depth*.4,sz=(24+j*9)*(.5+m.w*.7)*(depth/120+.45);
+        const G=g.createRadialGradient(x,yy,0,x,yy,sz);G.addColorStop(0,css(k,.8*(1-m.w*.42)));G.addColorStop(1,css(k,0));g.fillStyle=G;g.fillRect(x-sz,yy-sz,sz*2,sz*2)}});
+    for(const b of bubbles){g.beginPath();g.arc(b.x,b.y,b.r,0,6.2832);g.fillStyle='rgba(255,255,255,.28)';g.fill();g.lineWidth=1;g.strokeStyle='rgba(255,255,255,.85)';g.stroke()}
+    const sh=g.createLinearGradient(CX-R,0,CX+R,0);sh.addColorStop(0,'rgba(20,20,40,.16)');sh.addColorStop(.3,'rgba(20,20,40,0)');sh.addColorStop(1,'rgba(20,20,40,.1)');g.fillStyle=sh;g.fillRect(CX-R,CY-R,R*2,R*2);
+    g.beginPath();for(let x=CX-R;x<=CX+R;x+=4)g.lineTo(x,y+wave(x)+1.5);g.strokeStyle='rgba(255,255,255,.7)';g.lineWidth=3;g.stroke();
+    g.restore();
+    for(const d of drops){const k=css(rgb(LAB[d.i])),s=clamp(d.v/500,0,.5);g.fillStyle=k;g.beginPath();g.ellipse(d.x,d.y,d.r*(1-s*.35),d.r*(1+s),0,0,6.2832);g.fill();g.beginPath();g.arc(d.x-d.r*.3,d.y-d.r*.3,d.r*.28,0,6.2832);g.fillStyle='rgba(255,255,255,.75)';g.fill()}
+    /* vapour: flat, rounded puffs in the colour of the mix */
+    for(const p of puffs){const l=p.t/p.life,a=Math.min(1,l*6)*(1-l)**1.3*p.a;g.beginPath();g.arc(p.x,p.y,p.r*(.35+.65*Math.sqrt(l)),0,6.2832);g.fillStyle=css(p.c,a);g.fill()}
+    for(const s of sparks){const l=s.t/s.life;g.globalAlpha=1-l;g.fillStyle=css(s.c);g.beginPath();g.arc(s.x,s.y,s.r*(1-l*.6),0,6.2832);g.fill()}g.globalAlpha=1;
+    if(flash>.01){const f=flash,G=g.createRadialGradient(CX,CY-20,0,CX,CY-20,(420+120*(1-f)));G.addColorStop(0,`rgba(255,255,255,${f})`);G.addColorStop(.3,css(c,f*.6));G.addColorStop(1,css(c,0));g.fillStyle=G;g.fillRect(-OX/S,-(OY+UP)/S,W/S,(H+UP)/S)}
   }
-  let raf=0,last=0;const ask=()=>{if(!raf){if(performance.now()-last>60)last=performance.now()-16;raf=requestAnimationFrame(frame)}};
+  const puff=(o={})=>{const c=mixRGB(),k=rnd(.35,.8);puffs.push({x:CX+rnd(-10,10),y:MOUTH-4,vx:rnd(-9,9),vy:rnd(-46,-28),r:rnd(12,24),t:0,life:rnd(1.8,2.9),a:.5,c:c.map(v=>Math.round(v+(255-v)*k)),...o})};
+  let pb=0,pp=0;
+  function step(dt){
+    T+=dt;const boil=heat*(mix.length?1:.35)+surge;
+    level+=(goal()-level)*Math.min(1,dt*2.4);
+    const t=target(),k=Math.min(1,dt*1.7);tint=tint.map((v,i)=>v+(t[i]-v)*k);
+    lit=flame>.02||burner.getAttribute('aria-pressed')==='true'?lit+dt:0;const on=burner.getAttribute('aria-pressed')==='true';
+    flame+=((on?1:0)-flame)*Math.min(1,dt*7);heat+=((on?1:0)-heat)*Math.min(1,dt*(on?.7:1.2));
+    surge+=((running?1.6:0)-surge)*Math.min(1,dt*3);flash=Math.max(0,flash-dt*1.5);
+    swirl+=dt*(.35+boil*1.3+(mix.some(m=>m.w<.9)?1.5:0));
+    mix.forEach(m=>m.w+=(1-m.w)*Math.min(1,dt*.9));
+    pb+=dt*(mix.length?1.2+boil*15:boil*9);while(pb>1){pb--;if(bubbles.length<46){const a=rnd(-.8,.8);bubbles.push({x:CX+Math.sin(a)*R*.8,y:CY+Math.cos(a)*R*.86,r:rnd(1.6,3.4+boil*2.2),w:rnd(0,6)})}}
+    bubbles=bubbles.filter(b=>{b.y-=dt*(34+b.r*11+boil*20);b.x+=Math.sin(T*5+b.w)*dt*12;b.r+=dt*.5;return b.y-b.r>surface()+wave(b.x)});
+    if(heat>.45&&!calm.matches){pp+=dt*(1.6+surge*7);while(pp>1){pp--;puff()}}
+    puffs=puffs.filter(p=>{p.t+=dt;p.x+=(p.vx+Math.sin(T*1.7+p.r)*8)*dt;p.y+=p.vy*dt;p.vy*=1-dt*.35;p.vx*=1-dt*.5;return p.t<p.life});
+    sparks=sparks.filter(s=>{s.t+=dt;s.vy+=520*dt;s.x+=s.vx*dt;s.y+=s.vy*dt;return s.t<s.life});
+    rings=rings.filter(r=>{r.t+=dt;r.p*=1-dt*2.2;return r.p>.15});
+    drops=drops.filter(d=>{if(d.wait>0){d.wait-=dt;return true}d.v+=900*dt;d.y+=d.v*dt;if(d.y<surface()-2)return true;land(d);return false});
+  }
+  function land(d){
+    rings.push({t:0,p:4.5});sfx.plop(d.n);for(let i=0;i<5;i++)sparks.push({x:d.x+rnd(-6,6),y:surface()-2,vx:rnd(-60,60),vy:rnd(-130,-60),r:rnd(1.2,2.6),t:0,life:.4,c:rgb(LAB[d.i])});
+    if(d.last)dissolve(d.i);
+  }
+  const coming=new Set();
+  function dissolve(i){coming.delete(i);if(!has(i))mix.push({i,w:0,a:rnd(0,6)});tell()}
+  const active=()=>flame>.01||heat>.01||flash>0||surge>.02||drops.length||puffs.length||sparks.length||rings.length||mix.length;
   function frame(now){
-    raf=0;if(!cv.isConnected)return off();
-    let busy=false;const dt=Math.min(.033,(now-last)/1000||.016);last=now;
-    const was=items.map(t=>[t.x,t.y]);
-    if(started&&!(calm.matches&&!items.some(t=>t.held))){const n=Math.max(1,Math.round(dt*240));for(let i=0;i<n;i++)step(dt/n)}
-    let most=0;items.forEach((t,i)=>{most=Math.max(most,Math.hypot(t.x-was[i][0],t.y-was[i][1])/dt)});
-    for(const t of items){
-      if(t.anim){const p=clamp((now-t.anim.t0)/t.anim.ms,0,1);t.anim.f(p);if(p<1)busy=true;else t.anim=null}
-      /* squash on landing, then a quick wobble back */
-      if(Math.abs(t.sq)>.002||Math.abs(t.sv)>.02){for(let k=0;k<4;k++){t.sv+=(-t.sq*620-t.sv*16)*dt/4;t.sq+=t.sv*dt/4}busy=true}else t.sq=t.sv=0;
-      const s=t.in>=0?1:0;if(Math.abs(s-t.small)>.004){t.small+=(s-t.small)*Math.min(1,dt*14);busy=true}else t.small=s;
-      if(t.held)busy=true;
-    }
-    /* stop drawing once the pile has come to rest */
-    calmFor=most<9?calmFor+dt:0;if(started&&!calm.matches&&calmFor<.4)busy=true;
-    draw();if(busy)ask();
+    raf=0;if(!el.isConnected)return off();
+    const dt=Math.min(.04,(now-last)/1000||.016);last=now;step(dt);draw();if(seen&&active())wake();
   }
-  const run=(t,ms,f)=>{if(calm.matches){t.anim=null;f(1)}else t.anim={t0:performance.now(),ms,f};ask()};
-  const turn=a=>a-Math.round(a/6.28318)*6.28318;   /* shortest way back to upright */
+  function wake(){if(!raf){if(performance.now()-last>80)last=performance.now()-16;raf=requestAnimationFrame(frame)}}
 
-  function open(t){
-    if(cur===t)return;if(cur)close();
-    cur=t;aim(t);const b=row[t.i];b.setAttribute('aria-expanded','true');el.classList.add('reading');t.held=null;t.vx=t.vy=t.w=0;
-    say.innerHTML=words(t.k);hit.hidden=false;putHit();sfx.crumple(.75);
-    const s={c:t.c,o:t.open,rx:turn(t.rx),ry:turn(t.ry),rz:turn(t.rz)},tilt=(t.i%2?1:-1)*.012;
-    run(t,1050,p=>{
-      const m=smooth(0,.7,p),e=1-Math.pow(1-p,3);
-      t.c=p===1?0:s.c*Math.pow(1-smooth(0,1,p),1.25);t.open=mix(s.o,1,m);t.lift=Math.sin(Math.min(1,p*1.25)*Math.PI)*26;
-      t.rx=mix(s.rx,0,e);t.ry=mix(s.ry,0,e);t.rz=mix(s.rz,tilt,smooth(0,.85,p));
-    });
-    /* keep the whole paper on screen */
-    const r=el.getBoundingClientRect(),top=r.top-up+t.oy-card*ASP/2,bot=top+card*ASP,over=top<112?top-112:bot>innerHeight-16?Math.min(bot-innerHeight+16,top-112):0;
-    if(over)scrollBy({top:over,behavior:calm.matches?'auto':'smooth'});
+  /* ---- what the bench says ---- */
+  const eq=n=>n.length?n.map(m=>`<b style="--c:${skills[m.i].c}" title="${skills[m.i].t}">${skills[m.i].s}</b>`).join('<i>+</i>')+'<i>→</i> your project':'';
+  function tell(){
+    q('.eq').innerHTML=eq(mix)||'The flask is empty. Add a skill.';
+    vs.forEach((v,i)=>{const on=has(i)||coming.has(i),b=v.querySelector('.vs-add'),n=skills[i].t.toLowerCase();v.classList.toggle('in',on);b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?`Take ${n} out of the flask`:`Add ${n} to the flask`);v.querySelector('.lq').style.transform=on?'translateY(9px)':''});
+    run.setAttribute('aria-disabled',!mix.length);rinse.hidden=!mix.length;
+    const c=mix.length?rgb(target()):[191,227,238];el.style.setProperty('--mix',css(c));dlg.style.setProperty('--mix',css(c));
+    live.textContent=mix.length?`In the flask: ${list.format(names())}.`:'The flask is empty.';wake();
   }
-  function close(){
-    const t=cur;if(!t)return;cur=null;el.classList.remove('reading');
-    /* it crumples up in mid-air and drops back onto the pile */
-    t.x=t.ox;t.y=t.oy;t.vx=(t.i%2?1:-1)*60;t.vy=-260;t.tossed=0;calmFor=0;row[t.i].setAttribute('aria-expanded','false');hit.hidden=true;say.textContent='';sfx.crumple(.45);
-    const s={c:t.c,o:t.open,rx:t.rx,ry:t.ry,rz:t.rz},w=t.i%2?1:-1;
-    run(t,820,p=>{
-      const e=smooth(0,1,p);
-      t.c=mix(s.c,1,1-Math.pow(1-smooth(.08,1,p),1.6));t.open=mix(s.o,0,smooth(.25,1,p));t.lift=Math.sin(p*Math.PI)*18;
-      t.ry=mix(s.ry,Math.PI*.96*w,smooth(0,.6,p));t.rx=mix(s.rx,.5,e);t.rz=mix(s.rz,1.3*w,e);
-    });
+  /* let n drops fall from the mouth of the flask */
+  function drip(i,wait=0,n=3){for(let j=0;j<n;j++)drops.push({i,n:j,x:CX+rnd(-3,3),y:MOUTH-14,v:20,r:rnd(4.4,6),wait:wait+j*.16,last:j===n-1});wake()}
+  function take(i){coming.delete(i);const k=mix.findIndex(m=>m.i===i);if(k>=0)mix.splice(k,1);drops=drops.filter(d=>d.i!==i);tell()}
+  /* the pipette: dips into the glass, draws the colour up, carries it over and lets it go */
+  function pipette(i){
+    if(has(i)||coming.has(i))return;coming.add(i);tell();
+    if(calm.matches)return dissolve(i);
+    const o=el.getBoundingClientRect(),b=vs[i].querySelector('.vs-b').getBoundingClientRect(),h=112,x0=b.left-o.left+b.width/2-11,y0=b.top-o.top-h+b.height*.24,x1=OX+CX*S-11,y1=OY+(MOUTH-20)*S-h;
+    const p=document.createElement('div');p.className='pip';
+    p.innerHTML=`<svg viewBox="0 0 22 112"><path d="M4 22V11Q4 1 11 1t7 10v11z" fill="#F07F5E" stroke="var(--gl)" stroke-width="1.6"/><path d="M7 24h8v58l-2.6 28h-2.8L7 82z" fill="var(--glass)"/><g clip-path="inset(0)"><path class="fl" d="M7.6 50h6.8v32l-2.4 27h-2L7.6 82z" fill="${skills[i].c}"/></g><path d="M7 24h8v58l-2.6 28h-2.8L7 82zM4 22h14" fill="none" stroke="var(--gl)" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
+    el.append(p);const at=(x,y,r=0)=>`translate(${x}px,${y}px) rotate(${r}deg)`,lift=Math.min(y0,y1)-26;
+    const fl=p.querySelector('.fl');fl.style.transformOrigin='50% 100%';fl.style.transformBox='fill-box';
+    fl.animate([{transform:'scaleY(0)'},{transform:'scaleY(0)',offset:.2},{transform:'scaleY(1)',offset:.36},{transform:'scaleY(1)',offset:.78},{transform:'scaleY(0)',offset:.96},{transform:'scaleY(0)'}],{duration:1500,fill:'both'});
+    p.animate([{transform:at(x0,y0-46),opacity:0,easing:'cubic-bezier(.3,0,.3,1)'},{transform:at(x0,y0),opacity:1,offset:.17},{transform:at(x0,y0),offset:.34,easing:'cubic-bezier(.4,0,.6,1)'},{transform:at((x0+x1)/2,lift,x1>x0?9:-9),offset:.54,easing:'cubic-bezier(.3,0,.3,1)'},{transform:at(x1,y1),offset:.75},{transform:at(x1,y1),opacity:1,offset:.95},{transform:at(x1,y1-20),opacity:0}],{duration:1500,fill:'both'}).onfinish=()=>p.remove();
+    sfx.sip();setTimeout(()=>{if(coming.has(i)&&el.isConnected)drip(i)},1150);
   }
-  const press=t=>{if(t.in>=0)unpost(t);else if(cur===t)close();else open(t)};
-  /* the keyboard presses the buttons; the mouse and fingers are followed on the whole pile, because papers move */
-  row.forEach((b,i)=>b.addEventListener('click',e=>{if(!e.detail&&performance.now()-touched>700)press(items[i])}));
-  const spot=e=>{const r=el.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top+up}};
-  const under=(p,room=1)=>{let best=null,m=1e9;for(const t of items){if(t===cur)continue;const d=Math.hypot(t.x-p.x,t.y-p.y)/(t.r*(t.in>=0?.6:1));if(d<room&&d<m){m=d;best=t}}return best};
-  let touched=-1e9,down=null,over=null,seen=null,bumped=null;
-  el.addEventListener('pointerdown',e=>{
-    if(e.button||!e.isPrimary||!started||e.target.closest('.pp-x,.pp-env,.pp-out'))return;
-    const p=spot(e);let t=under(p,1.05);
-    if(!t&&bumped&&performance.now()-bumped.bumped<900&&Math.hypot(bumped.x-p.x,bumped.y-p.y)<bumped.r*2.4)t=bumped;   /* it hopped away just as you clicked */
-    down={t,p,id:e.pointerId,dx:t?t.x-p.x:0,dy:t?t.y-p.y:0,moved:false};
+
+  /* ---- reagent card ---- */
+  let open=-1;
+  function seat(){
+    const o=el.getBoundingClientRect(),b=vs[open].querySelector('.vs-b').getBoundingClientRect(),w=card.offsetWidth,h=card.offsetHeight,cx=b.left-o.left+b.width/2;
+    const x=W<=900?(W-w)/2:clamp(cx<W/2?b.right-o.left+10:b.left-o.left-w-10,12,W-w-12),y=clamp(b.top-o.top+b.height/2-h/2,-40,H-h-14);
+    card.style.left=x+'px';card.style.top=y+'px';card.style.setProperty('--ox',cx-x+'px');card.style.setProperty('--oy',b.top-o.top+b.height*.7-y+'px');
+  }
+  function show(i){
+    if(open===i)return hide(true);if(open>=0)vs[open].classList.remove('picked');
+    open=i;const k=skills[i],inn=has(i)||coming.has(i);vs[i].classList.add('picked');card.style.setProperty('--c',k.c);sfx.clink(i);
+    card.innerHTML=`<div class="rc-h"><div class="rc-s" aria-hidden="true"><small>${i+1}</small><b>${k.s}</b></div><h3 id="rcT">${k.t}</h3></div><button type="button" class="rc-x" aria-label="Close">${X}</button>
+      ${k.img?`<img class="rc-i" src="${k.img}" alt="${k.alt||''}">`:'<div class="rc-i" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="m4 18 5.5-5 3.5 3 3-2.5 4.5 4"/></svg>Image to come</div>'}
+      <div class="rc-t"><p>${k.d}</p><p class="rc-k"><b>Contains:</b> ${k.k}</p><button type="button" class="rc-go">${inn?'Take it out of the flask':'Add it to the flask'}</button></div>`;
+    card.hidden=true;void card.offsetWidth;card.hidden=false;seat();
+    card.querySelector('.rc-x').addEventListener('click',()=>hide(true));
+    card.querySelector('.rc-go').addEventListener('click',()=>{hide(true);has(i)||coming.has(i)?take(i):pipette(i)});
+    card.querySelector('.rc-go').focus({preventScroll:true});
+    const r=card.getBoundingClientRect(),over=r.top<112?r.top-112:r.bottom>innerHeight-12?Math.min(r.bottom-innerHeight+12,r.top-112):0;if(over)scrollBy({top:over,behavior:calm.matches?'auto':'smooth'});
+  }
+  function hide(back){if(open<0)return;const v=vs[open];open=-1;card.hidden=true;v.classList.remove('picked');if(back)v.querySelector('.vs-b').focus({preventScroll:true})}
+
+  /* ---- picking glassware up ---- */
+  vs.forEach((v,i)=>{
+    const b=v.querySelector('.vs-b');let d=null,moved=0;
+    v.querySelector('.vs-add').addEventListener('click',()=>{hide();has(i)||coming.has(i)?take(i):pipette(i)});
+    b.addEventListener('click',()=>{if(performance.now()-moved>250)show(i)});
+    b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&!e.buttons)sfx.clink(i,.4)});
+    b.addEventListener('pointerdown',e=>{if(e.button||!e.isPrimary||running)return;d={x:e.clientX,y:e.clientY,on:false,id:e.pointerId}});
+    b.addEventListener('pointermove',e=>{
+      if(!d||e.pointerId!==d.id)return;const x=e.clientX-d.x,y=e.clientY-d.y;
+      if(!d.on){if(Math.hypot(x,y)<6)return;d.on=true;hide();v.classList.add('drag');b.setPointerCapture(e.pointerId);sfx.pick()}
+      const o=el.getBoundingClientRect(),px=(e.clientX-o.left-OX)/S,py=(e.clientY-o.top-OY)/S,near=Math.hypot(px-CX,py-120)<165;d.near=near;d.side=px<CX?1:-1;
+      const r=near?d.side*38:clamp((e.movementX||0)*1.2,-14,14);
+      el.classList.toggle('over',near);b.style.transform=`translate(${x}px,${y}px) rotate(${r}deg)`;b.style.setProperty('--tilt',r+'deg');
+    });
+    const end=e=>{
+      if(!d||e.pointerId!==d.id)return;const s=d;d=null;el.classList.remove('over');if(!s.on)return;moved=performance.now();v.classList.remove('drag');
+      if(e.type!=='pointerup'||!s.near||has(i)||coming.has(i)){b.style.transform='';b.style.setProperty('--tilt','0deg');return}
+      /* tip it over the mouth of the flask, then put it back on its shelf */
+      const o=el.getBoundingClientRect(),home=v.getBoundingClientRect(),w=b.offsetWidth,h=b.offsetHeight,tx=OX+(CX-s.side*8)*S-s.side*h*.86-(home.left-o.left+home.width/2),ty=OY+(MOUTH-34)*S-(home.top-o.top+h)+w*.2;
+      v.classList.add('pour');v.style.zIndex=20;b.style.transform=`translate(${tx}px,${ty}px) rotate(${s.side*98}deg)`;b.style.setProperty('--tilt',s.side*80+'deg');coming.add(i);tell();
+      setTimeout(()=>{if(coming.has(i))drip(i,0,5)},calm.matches?0:300);
+      setTimeout(()=>{v.classList.remove('pour');b.style.transform='';b.style.setProperty('--tilt','0deg');setTimeout(()=>v.style.zIndex='',500)},calm.matches?50:1150);
+    };
+    b.addEventListener('pointerup',end);b.addEventListener('pointercancel',end);
   });
-  el.addEventListener('pointermove',e=>{
-    const p=spot(e),now=performance.now();
-    if(down&&e.pointerId===down.id){
-      const {t}=down;if(!t||t.in>=0)return;
-      if(!down.moved){if(Math.hypot(p.x-down.p.x,p.y-down.p.y)<6)return;down.moved=true;if(cur)close();try{el.setPointerCapture(e.pointerId)}catch(_){}el.classList.add('grab');sfx.crumple(.2,.5)}
-      t.held={x:clamp(p.x+down.dx,t.r,W-t.r),y:clamp(p.y+down.dy,-60,floor-t.r)};t.tossed=now;calmFor=0;
-      el.classList.toggle('near',Math.abs(t.held.x-(box.l+box.r)/2)<box.w*.7&&t.held.y>box.t-t.r*2.4);ask();return;
-    }
-    if(e.pointerType!=='mouse'||e.buttons||cur||calm.matches||!started)return;
-    /* passing the mouse over a paper bumps it: gently and it hops, quickly and it is knocked over its neighbours */
-    const ms=seen?Math.max(8,now-seen.t):16,vx=seen?clamp((p.x-seen.x)/ms*1000,-2600,2600):0,sp=seen?Math.hypot(p.x-seen.x,p.y-seen.y)/ms*1000:0;seen={...p,t:now};
-    const t=e.target.closest('.pp-env,.pp-out')?null:under(p);
-    if(t&&t!==over&&t.in<0&&now-t.bumped>420){
-      t.bumped=now;bumped=t;t.vy=-(620+Math.min(420,sp*.32));t.vx+=clamp(vx*.42,-520,520)+(sp<250?(t.x-p.x)*.8:0);t.w+=t.vx/t.r*.6;t.sv+=2.5;t.tossed=0;calmFor=0;sfx.crumple(.24,.5);ask();
-    }
-    over=t;
+
+  /* ---- burner, reaction, message ---- */
+  function light(on){if((burner.getAttribute('aria-pressed')==='true')===on)return;burner.setAttribute('aria-pressed',on);const t=on?'Turn the burner off':'Light the burner';burner.setAttribute('aria-label',t);burner.firstElementChild.textContent=t;if(on)sfx.ignite();wake()}
+  burner.addEventListener('click',()=>light(burner.getAttribute('aria-pressed')!=='true'));
+  rinse.addEventListener('click',()=>{hide();mix.length=0;drops=[];coming.clear();light(false);tell();run.focus({preventScroll:true})});
+  run.addEventListener('click',()=>{
+    if(running)return;hide();
+    if(!mix.length){vs.forEach((v,i)=>v.querySelector('.vs-b').animate([{transform:'none'},{transform:'translateY(-10px)'},{transform:'none'}],{duration:380,delay:i*45,easing:'ease-out'}));live.textContent='Add a skill first.';return}
+    if(calm.matches)return report();
+    running=true;light(true);sfx.boil();setTimeout(()=>rig.classList.add('shake'),350);wake();
+    setTimeout(()=>{if(!el.isConnected)return;
+      flash=1;sfx.poof();rig.classList.remove('shake');rings.push({t:0,p:12});const c=mixRGB();
+      for(let i=0;i<30;i++){const a=rnd(-2.7,-.44),v=rnd(60,250);puff({vx:Math.cos(a)*v,vy:Math.sin(a)*v,r:rnd(26,64),life:rnd(1.1,2.3),a:.85})}
+      for(let i=0;i<34;i++){const a=rnd(-2.5,-.64),v=rnd(260,620);sparks.push({x:CX,y:MOUTH,vx:Math.cos(a)*v,vy:Math.sin(a)*v,r:rnd(2.5,6),t:0,life:rnd(.8,1.5),c:rgb(LAB[mix[i%mix.length].i])})}
+      running=false;setTimeout(()=>{if(el.isConnected)report()},480)},1500);
   });
-  el.addEventListener('pointerleave',()=>{over=seen=null});
-  const drop=(e,gone)=>{
-    if(!down||e.pointerId!==down.id)return;const {t,moved}=down;down=null;touched=performance.now();el.classList.remove('grab','near');
-    if(moved&&t){t.held=null;t.tossed=performance.now();calmFor=0;
-      if(!gone&&t.x>box.l&&t.x<box.r&&t.y>box.t-t.r*1.5)post(t);else if(calm.matches)rush();ask()}
-    else if(!gone){if(t)press(t);else if(cur)close()}
-  };
-  el.addEventListener('pointerup',e=>drop(e));el.addEventListener('pointercancel',e=>drop(e,true));
-  hit.addEventListener('click',()=>{if(performance.now()-touched>450)close()});   /* not the tap that opened it */
-  const outside=e=>{if(cur&&!e.target.closest('.pp'))close()},esc=e=>{if(e.key==='Escape'&&cur){e.stopPropagation();close()}};
+  const sub=dlg.querySelector('#synS'),msg=dlg.querySelector('#synM');
+  function links(){const s=encodeURIComponent(sub.value),m=encodeURIComponent(msg.value.replace(/\r?\n/g,'\r\n'));
+    dlg.querySelector('[data-go=mail]').href=`mailto:${MAIL}?subject=${s}&body=${m}`;dlg.querySelector('[data-go=gmail]').href=`https://mail.google.com/mail/?view=cm&fs=1&to=${MAIL}&su=${s}&body=${m}`}
+  function report(){
+    dlg.querySelector('.eq').innerHTML=eq(mix);sub.value='New Project Synthesis: '+names().join(' + ');
+    msg.value=`Hi Ose,\n\nI have a project that needs ${list.format(names().map(n=>n.toLowerCase()))}.\n\nWhat it’s about:\n\nWhen I’d like to start:\n\n`;
+    links();dlg.showModal();
+    if(matchMedia('(hover:hover)').matches){msg.focus({preventScroll:true});msg.setSelectionRange(msg.value.length,msg.value.length)}   /* on phones this would pop the keyboard over the message */
+  }
+  sub.addEventListener('input',links);msg.addEventListener('input',links);
+  sub.addEventListener('keydown',e=>{if(e.key==='Enter')e.preventDefault()});
+  dlg.querySelector('[data-go=copy]').addEventListener('click',async e=>{const b=e.currentTarget;let ok=true;try{await navigator.clipboard.writeText(`To: ${MAIL}\nSubject: ${sub.value}\n\n${msg.value}`)}catch(_){ok=false;msg.select()}b.textContent=ok?'Copied':'Copy it from the box above';setTimeout(()=>b.textContent='Copy message',2000)});
+  dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+  dlg.addEventListener('close',()=>{light(false);run.focus({preventScroll:true})});
+
+  const outside=e=>{if(open>=0&&!e.target.closest('.rc,.vs-b'))hide()},esc=e=>{if(e.key==='Escape'&&open>=0){e.stopPropagation();hide(true)}};
   document.addEventListener('click',outside);document.addEventListener('keydown',esc,true);
-  const ro=new ResizeObserver(place);ro.observe(el.parentElement);
-  /* they drop onto the page the first time you reach them */
-  const io=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;io.disconnect();started=true;el.classList.add('on');calmFor=0;if(calm.matches)rush();ask()},{threshold:.3});
-  io.observe(el);
-  function off(){cancelAnimationFrame(raf);ro.disconnect();io.disconnect();document.removeEventListener('click',outside);document.removeEventListener('keydown',esc,true);gl.getExtension('WEBGL_lose_context')?.loseContext();papersOff=null}
-  papersOff=off;
-  cv.addEventListener('webglcontextlost',()=>{if(cv.isConnected&&papersOff===off){hit.hidden=true;flat()}});
-
-  items.forEach(t=>write(t));
-  Promise.all(['700 27px Gabarito','400 15px Geist','500 13px Geist'].map(f=>document.fonts.load(f))).catch(()=>{}).then(()=>{if(papersOff!==off)return;items.forEach(t=>write(t));ask()});
-  items.forEach(t=>{if(!t.k.img)return;const m=new Image();m.onload=()=>{t.photo=m;if(papersOff===off){write(t,m);ask()}};m.src=t.k.img});
-  place();address();
+  const ro=new ResizeObserver(place);ro.observe(el.parentElement);ro.observe(rig);
+  const io=new IntersectionObserver(es=>{seen=es[es.length-1].isIntersecting;if(seen)wake()},{rootMargin:'60px'});io.observe(el);
+  function off(){cancelAnimationFrame(raf);ro.disconnect();io.disconnect();document.removeEventListener('click',outside);document.removeEventListener('keydown',esc,true);labOff=null}
+  labOff=off;tell();place();
 }
 function openMore(){
   startReading('more-about');
@@ -2345,15 +2356,8 @@ function openMore(){
         <div><a class="ma-mail" href="mailto:ezesarah82@gmail.com">ezesarah82@gmail.com</a>
         <div class="ma-links"><button type="button" id="maCopy">Copy email address</button>${A.links.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t} ↗</a>`).join('')}</div></div>
       </div>
-      <p class="pp-tip"><span class="on-hover">Click on</span><span class="on-tap">Tap</span> a paper to reveal an arsenal, or toss the ones you need into the envelope.</p>
-      <div class="pp" id="pp">
-        <div class="pp-back" aria-hidden="true"><svg viewBox="0 0 200 206"><path d="M4 78 92 6q8-6 16 0l88 72z" fill="#E3AE1B"/><rect y="74" width="200" height="132" rx="9" fill="#C99512"/></svg></div>
-        <canvas aria-hidden="true"></canvas>
-        ${A.skills.map(k=>`<button type="button" class="pp-b" aria-expanded="false" aria-controls="ppSay"><span>${k.l}</span></button>`).join('')}
-        <a class="pp-env" href="mailto:ezesarah82@gmail.com"><svg viewBox="0 0 200 132" preserveAspectRatio="none" aria-hidden="true"><path d="M0 9Q0 0 8 4L92 50q8 4 16 0L192 4q8-4 8 5v114a9 9 0 0 1-9 9H9a9 9 0 0 1-9-9z" fill="#F2C230"/><path d="M3 129 84 60M197 129 116 60" stroke="#D9A81F" stroke-width="1.5" fill="none"/></svg><b></b><small></small></a>
-        <button type="button" class="pp-out" hidden>Take them out</button>
-        <button type="button" class="pp-x" tabindex="-1" aria-hidden="true" hidden></button>
-        <div class="pp-say" id="ppSay" aria-live="polite"></div><div class="pp-live" aria-live="polite"></div></div>`]
+      <p class="lab-tip"><span class="on-hover">Click a bottle to read its label. Drag it over the flask, or press +, to add it.</span><span class="on-tap">Tap a bottle to read its label. Tap + to add it to the flask.</span></p>
+      ${labHTML(A.skills)}`]
   ];
   $('#v-case').innerHTML=`<div class="cs" id="cs" data-case="more">
     <div class="cs-top"><button class="cs-back" id="csBack"><span>←</span> About me</button></div>
@@ -2369,7 +2373,7 @@ function openMore(){
     $$('.xp-h[aria-expanded=true]').forEach(o=>o.setAttribute('aria-expanded','false'));
     b.setAttribute('aria-expanded',open);
   }));
-  papers($('#pp'),A.skills);
+  lab($('#lab'),A.skills);
   /* photos flip while the mouse is over them; a tap or the keyboard turns them too. The short waits stop them
      flickering when the mouse only passes by, or when the page scrolls under it. */
   const flip=(b,open)=>{
