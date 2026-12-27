@@ -260,6 +260,12 @@ html:not(.reading) .main{height:calc(100vh - 16px);height:calc(100dvh - 16px);mi
 
 /* ───────── inner pages (framework placeholders) ───────── */
 .page-wrap{max-width:1040px;margin:0 auto;padding:48px 28px 64px}
+/* Articles sits in the middle of the screen, with the same space above and below */
+#v-articles .page-wrap{display:flex;flex-direction:column;justify-content:center;min-height:100%;padding-block:56px}
+#v-articles .page-wrap>*{width:100%}
+/* Community work is only as tall as its envelopes, so the next section starts right under it */
+#v-community{bottom:auto;max-height:100%}
+#v-community .page-wrap{padding-block:56px 48px}
 .ph{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:28px}
 .ph h1{font-size:clamp(32px,4vw,44px);line-height:1.05;letter-spacing:-.01em;margin:0}
 .ph p{margin:10px 0 0;color:var(--ink2);max-width:520px}
@@ -688,7 +694,7 @@ html:not(.reading) .main{height:calc(100vh - 16px);height:calc(100dvh - 16px);mi
 .ma-jump a:hover{background:var(--hover)}
 .ma-jump a.on{background:var(--ink);color:var(--panel)}
 .ma-sec{padding:clamp(40px,5vw,72px) 0 clamp(24px,3vw,40px)}
-.ma-sec h3{margin:clamp(44px,5vw,64px) 0 14px}
+.ma-sec h3{font-size:clamp(26px,3vw,36px);line-height:1.14;margin:clamp(56px,7vw,96px) 0 18px}
 /* work experience: quiet rows that open */
 .xp{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .xp>li{border-bottom:1px solid var(--line)}
@@ -715,8 +721,20 @@ html:not(.reading) .main{height:calc(100vh - 16px);height:calc(100dvh - 16px);mi
    Twelve reagents on a bench, one flask in the middle. Skills go in the flask, the reaction turns them into an email. */
 .cs[data-case=more]{padding-bottom:0}
 #cs-skills{padding-bottom:0}
+/* on the home page the bench stands on the bottom edge of its section */
+.skc{--lw:clamp(1000px,130vh,1240px);display:flex;max-width:calc(var(--lw) + 32px);min-height:100%;padding-bottom:0;padding-top:clamp(28px,4.5vh,48px)}
+.skc-in{flex:1;display:flex;flex-direction:column;min-width:0}
+.skc h1{margin:0 0 clamp(12px,2vh,20px);font-size:min(clamp(32px,4vw,44px),10vw);line-height:1.05}
+/* lines up with the sections above */
+.skc .ma-work{width:100%;max-width:984px;margin-inline:auto}
+.skc .ma-work p{font-size:16.5px;line-height:1.65;color:var(--ink2)}
+.skc .lab-tip{margin-top:clamp(44px,6.4vh,76px)!important}
+.skc .lab-in{max-width:var(--lw)}
+.skc .lab{flex:none;margin-top:auto}
+.skc .lab-tip+.lab{padding-top:clamp(36px,4.2vh,56px)}
 .ma-work{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px 64px;align-items:end}
-.ma-work p{max-width:36em;margin:0}.ma-work p+p{margin-top:12px;font-size:15px;color:var(--ink3)}
+.ma-work p{max-width:36em;margin:0}
+#cs-skills .ma-work{align-items:start}
 .ma-work .ma-links{margin-top:18px}
 .lab{--gl:#1D1C19;--glass:rgba(255,255,255,.5);--steel:#B9B7AE;--steel2:#8F8D85;--bench:#ECE9E0;--edge:#D9D5C9;--tag:#fff;--mix:#BFE3EE;
   position:relative;margin-top:clamp(28px,4vw,52px);overflow-x:clip;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
@@ -1585,6 +1603,10 @@ article.folder:hover .cover .phone{transform:rotate(2deg) translateY(-8px)}
         <div class="envs" id="volGrid"></div>
       </div>
     </section>
+    <!-- SKILLS AND CONTACT -->
+    <section class="view" id="v-skills" aria-label="Skills and contact">
+      <div class="page-wrap skc" id="skWrap"></div>
+    </section>
     </div>
     <section id="v-case" aria-label="Case study"></section>
   </main>
@@ -1610,7 +1632,8 @@ const PAGES=[
   {id:'work',label:'Work',icon:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/>'},
   {id:'about',label:'About me',icon:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'},
   {id:'articles',label:'Articles',icon:'<path d="M5 4h10l4 4v12H5z"/><path d="M15 4v4h4M8 12h8M8 16h5"/>'},
-  {id:'community',label:'Community work',icon:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>'}
+  {id:'community',label:'Community work',icon:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>'},
+  {id:'skills',label:'Skills & contact',icon:'<path d="M9 3h6M10 3v6L4.6 18.2A1.9 1.9 0 0 0 6.3 21h11.4a1.9 1.9 0 0 0 1.7-2.8L14 9V3M7.5 14.5h9"/>'}
 ];
 
 /* Bookshelf: placeholders until Ose picks the real list. status: 'Reading' or 'Read' */
@@ -1723,7 +1746,6 @@ const ABOUT={
     {s:'Ai',t:'AI-assisted design',c:'#2FC4B2',img:'img/skills/ai-assisted-design.webp',alt:'Ose laughing beside a printed welcome sign for the Tērvete park app',k:['Claude Code','Figma Make']},
     {s:'Te',t:'Testing',c:'#F573AC',img:'img/skills/testing.webp',alt:'A tester using the app and sticker book beside a cardboard sticker machine',k:['Usability tests','A/B tests','Heuristic evaluation','Conversion optimization']},
     {s:'Wd',t:'Web design',c:'#F9A78F',img:'',k:['Framer','Webflow','WordPress']}],
-  also:'I use Figma (advanced), Adobe Creative Suite, FigJam, Miro, Notion, Obsidian, Zapworks, Framer, Webflow and AI-assisted prototyping (Claude Code, Figma Make). I also have professional proficiency in English and Igbo.',
   links:[['LinkedIn','https://www.linkedin.com/in/callmeose/'],['Medium','https://medium.com/@ezinnepixel']]
 };
 const WORK=['Case study one','Case study two','Case study three','Case study four'];
@@ -1813,7 +1835,8 @@ const VIEWS=PAGES.map(p=>document.getElementById('v-'+p.id));
 const idx=id=>PAGES.findIndex(p=>p.id===id);
 /* ═════════ section switching ═════════
    Works like swiping through a photo library: the page stays under your finger, a light flick is enough, and it glides
-   to rest at the speed you let go. The sections on either side are kept ready just off screen, so nothing loads mid-swipe. */
+   to rest at the speed you let go. The sections on either side are kept ready just off screen, so nothing loads mid-swipe.
+   A section can be shorter than the screen (Community work): the next one then shows below it. */
 const pager=(()=>{
   const box=$('#views'),calm=matchMedia('(prefers-reduced-motion:reduce)');
   let at=0,pair=null,p=0,raf=0,busy=false,wait=0,goneAt=-1e4;
@@ -1821,20 +1844,23 @@ const pager=(()=>{
   const edge=d=>{const v=VIEWS[at];return d>0?v.scrollTop>=end(v)-1:v.scrollTop<=0};
   const put=(v,y)=>{if(Math.abs(v.scrollTop-y)>.5)v.scrollTop=y};
   /* p: 0 = the upper section of the pair fills the screen, 1 = the lower one does */
+  let far=1,below=null,belowAt=0;      /* far: how many pixels lie between the pair. below: what shows under a short section */
+  const place=(v,y)=>{v.style.transform=`translate3d(0,${y.toFixed(2)}px,0)`};
   function draw(){
-    const [a,b]=pair,h=H();
-    VIEWS[a].style.transform=`translate3d(0,${(-p*h).toFixed(2)}px,0)`;
-    VIEWS[b].style.transform=`translate3d(0,${((1-p)*h).toFixed(2)}px,0)`;
+    const [a,b]=pair;
+    place(VIEWS[a],-p*far);place(VIEWS[b],(1-p)*far);
+    if(below)place(below,(1-p)*far+belowAt);
   }
   function couple(a,b){
-    pair=[a,b];
-    VIEWS.forEach((v,i)=>{const on=i===a||i===b;v.classList.toggle('moving',on);if(on)v.classList.add('seen')});
+    pair=[a,b];far=VIEWS[a].offsetHeight||H();belowAt=VIEWS[b].offsetHeight;
+    below=belowAt<H()-1&&VIEWS[b+1]||null;if(below)put(below,0);
+    VIEWS.forEach((v,i)=>{const on=i===a||i===b||v===below;v.classList.toggle('moving',on);if(on)v.classList.add('seen')});
   }
   function settle(){
     VIEWS.forEach((v,i)=>{
       const near=Math.abs(i-at)===1;
       v.classList.remove('moving');v.classList.toggle('on',i===at);v.classList.toggle('near',near);v.inert=i!==at;
-      v.style.transform=near?`translate3d(0,${i<at?-100:100}%,0)`:'';
+      v.style.transform=near?`translate3d(0,${i<at?'-100%':VIEWS[at].offsetHeight+'px'},0)`:'';
       if(near){v.classList.add('seen');put(v,i<at?end(v):0)}
     });
     pair=null;busy=false;
@@ -1842,7 +1868,7 @@ const pager=(()=>{
   /* a spring that never overshoots. v is the speed it starts with, in screens per second */
   function glide(to,v=0,W=12.5){
     cancelAnimationFrame(raf);busy=true;
-    const x0=p-to,t0=performance.now(),h=H();
+    const x0=p-to,t0=performance.now(),h=far;
     if(calm.matches||!x0){p=to;draw();return rest()}
     v=x0>0?Math.max(-W*x0,Math.min(v,2)):Math.min(-W*x0,Math.max(v,-2));
     const f=now=>{const t=Math.max(0,now-t0)/1000,x=(x0+(v+W*x0)*t)*Math.exp(-W*t);
@@ -1869,7 +1895,7 @@ const pager=(()=>{
       p=d>0?0:1;couple(Math.min(at,to),Math.max(at,to));put(VIEWS[to],d>0?0:end(VIEWS[to]));
     }
     const down=at===pair[0];
-    p=Math.max(0,Math.min(1,p+d/H()));put(VIEWS[at],down?end(VIEWS[at]):0);
+    p=Math.max(0,Math.min(1,p+d/far));put(VIEWS[at],down?end(VIEWS[at]):0);
     draw();if(pulled()<=0)settle();
     return true;
   }
@@ -1904,7 +1930,7 @@ const pager=(()=>{
     const v=dir*Math.min(3,m*60/H());
     if(notch||calm.matches){may=false;moved=true;step(dir,v);return}
     clearTimeout(wait);
-    if(pull(d)&&pulled()*H()>=30){may=false;moved=true;commit(v)}
+    if(pull(d)&&pulled()*far>=30){may=false;moved=true;commit(v)}
     else wait=setTimeout(()=>{if(pair&&!busy)back()},110);
   },{passive:false});
 
@@ -1929,7 +1955,7 @@ const pager=(()=>{
   function lift(){
     if(ty===null)return;ty=null;if(!pair||busy)return;
     const [t0,y0]=trail[0],[t1,y1]=trail[trail.length-1],v=performance.now()-t1>70||t1-t0<8?0:(y0-y1)/(t1-t0);   /* px per ms */
-    const out=at===pair[0]?v:-v,f=pulled(),px=f*H(),vp=v*1000/H();
+    const out=at===pair[0]?v:-v,f=pulled(),px=f*far,vp=v*1000/far;
     (out>.2&&px>14)||(f>.38&&out>-.1)?commit(vp):back(vp);
   }
   box.addEventListener('touchend',lift);box.addEventListener('touchcancel',lift);
@@ -1944,7 +1970,11 @@ const pager=(()=>{
     if(edge(d)&&Math.abs(d)<1e6){if(!e.repeat&&PAGES[at+Math.sign(d)]){const n=at+Math.sign(d);to(n,true,d<0);setActive(PAGES[n].id)}}
     else v.scrollBy({top:d,behavior:calm.matches||e.repeat?'auto':'smooth'});
   });
-  addEventListener('resize',()=>{if(busy||ty!==null)return;settle()});
+  const refit=()=>{if(!busy&&!pair&&ty===null&&!reading)settle()};
+  addEventListener('resize',refit);
+  const ro=new ResizeObserver(refit);VIEWS.forEach(v=>ro.observe(v));
+  /* a click on the section that shows under a short one goes there */
+  box.addEventListener('click',e=>{if(e.target===box&&!busy&&!pair&&VIEWS[at+1])step(1)});
 
   function to(i,smooth,atEnd){
     clearTimeout(wait);cancelAnimationFrame(raf);
@@ -2082,16 +2112,16 @@ const GLASS=[
   /* measuring cone */    {b:'M22 24l31 100h14L98 24z',y:46,l:[60,68],x:'<path class="gn" d="M14 21q6 0 8 3h79"/><path class="gl" d="M56 124h8v14h-8zM32 138h56v8H32z"/><path class="gt" d="M53 92h11M55 100h7M56 108h6"/><path class="gs" d="M33 34l5 16"/>'},
   /* wash bottle */       {b:'M29 66q0-16 16-18h30q16 2 16 18v68q0 12-12 12H41q-12 0-12-12z',y:72,l:[60,108],x:'<path class="gn" d="M60 32V18q0-8-8-8H36q-7 0-10 7l-4 9" style="stroke-width:3.4"/><path d="M45 32h30v16H45z" fill="#F07F5E" stroke="var(--gl)" stroke-width="1.7" stroke-linejoin="round"/><path class="gt" d="M51 36v8M57 36v8M63 36v8M69 36v8"/><path class="gs" d="M38 66v24"/>'}
 ];
-const vessel=(k,i)=>{const g=GLASS[i%GLASS.length],[lx,ly]=g.l;
-  return `<div class="vs" style="--c:${k.c}" data-i="${i}"><button type="button" class="vs-b" aria-haspopup="dialog" aria-label="${k.t}: read the label"><svg viewBox="0 0 120 150" aria-hidden="true"><defs><clipPath id="vc${i}"><path d="${g.b}"/></clipPath></defs>
-    <path class="gl" d="${g.b}"/><g clip-path="url(#vc${i})"><g class="tl"><g class="lq"><path d="M-240 ${g.y}q15-5 30 0${'t30 0'.repeat(20)}V360H-240z" fill="${k.c}"/></g></g></g><path class="gn" d="${g.b}"/>${g.x}
+const vessel=(k,i,uid)=>{const g=GLASS[i%GLASS.length],[lx,ly]=g.l;
+  return `<div class="vs" style="--c:${k.c}" data-i="${i}"><button type="button" class="vs-b" aria-haspopup="dialog" aria-label="${k.t}: read the label"><svg viewBox="0 0 120 150" aria-hidden="true"><defs><clipPath id="vc-${uid}${i}"><path d="${g.b}"/></clipPath></defs>
+    <path class="gl" d="${g.b}"/><g clip-path="url(#vc-${uid}${i})"><g class="tl"><g class="lq"><path d="M-240 ${g.y}q15-5 30 0${'t30 0'.repeat(20)}V360H-240z" fill="${k.c}"/></g></g></g><path class="gn" d="${g.b}"/>${g.x}
     <rect x="${lx-19}" y="${ly-15}" width="38" height="28" rx="3.5" fill="#fff" stroke="#1D1C19" stroke-width="1.2"/><text class="no" x="${lx-15.5}" y="${ly-7.5}">${i+1}</text><text x="${lx}" y="${ly+8}">${k.s}</text></svg></button>
     <div class="vs-n"><span>${k.t}</span><button type="button" class="vs-add" aria-pressed="false" aria-label="Add ${k.t} to the flask"><svg class="pl" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg><svg class="ok" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8.5 3.2 3L13 5"/></svg></button></div></div>`};
 const X='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg>';
-const labHTML=skills=>`<div class="lab" id="lab">
+const labHTML=(skills,uid)=>`<div class="lab">
   <div class="lab-front"></div>
   <div class="lab-in">
-    <div class="lab-side">${skills.slice(0,6).map((k,i)=>vessel(k,i)).join('')}</div>
+    <div class="lab-side">${skills.slice(0,6).map((k,i)=>vessel(k,i,uid)).join('')}</div>
     <div class="lab-mid"><div class="rig">
       <svg viewBox="0 0 400 440" aria-hidden="true">
         <path d="M318 40v388" stroke="var(--steel2)" stroke-width="8" stroke-linecap="round"/><path d="M96 428h244a7 7 0 0 1 7 7v5H89v-5a7 7 0 0 1 7-7z" fill="var(--steel2)"/>
@@ -2104,22 +2134,32 @@ const labHTML=skills=>`<div class="lab" id="lab">
       <svg class="fg" viewBox="0 0 400 440" aria-hidden="true"><path class="gn" stroke-width="2.2" style="stroke-width:2.4" d="M180 34v72a92 92 0 1 0 40 0V34"/><path class="gn" style="stroke-width:2.4" d="M174 34h52"/><path class="gs" style="stroke-width:6" d="M128 190q6-38 38-54M190 46v44"/><rect x="172" y="68" width="56" height="16" rx="5" fill="var(--steel)" stroke="var(--gl)" stroke-width="1.7"/><path class="gt" style="stroke-width:2;opacity:.8" d="M128 282h144"/><circle class="aim" cx="200" cy="196" r="108"/></svg>
       <button type="button" class="bb" aria-pressed="false" aria-label="Light the burner"><span aria-hidden="true">Light the burner</span></button>
     </div></div>
-    <div class="lab-side">${skills.slice(6).map((k,i)=>vessel(k,i+6)).join('')}</div>
+    <div class="lab-side">${skills.slice(6).map((k,i)=>vessel(k,i+6,uid)).join('')}</div>
     <div class="lab-ctl"><div class="eq" aria-hidden="true"></div><button type="button" class="run" aria-disabled="true">Run reaction</button><button type="button" class="rinse" hidden>Rinse flask</button></div>
   </div>
   <canvas aria-hidden="true"></canvas>
-  <div class="rc" role="dialog" aria-labelledby="rcT" hidden></div>
+  <div class="rc" role="dialog" aria-labelledby="rcT-${uid}" hidden></div>
   <div class="lab-live" aria-live="polite"></div>
 </div>
-<dialog class="syn" aria-labelledby="synT"><form method="dialog"><button class="syn-x" aria-label="Close" value="x">${X}</button>
-  <div class="eq" aria-hidden="true"></div><h2 id="synT"><svg class="lt" role="img" aria-label="It worked!" viewBox="23 -750 3978 1000" style="width:3.978em"><path d="M162 0V-664H23V0ZM484 -196C484 -135 460 -100 408 -100C355 -100 333 -136 333 -198V-400H605V-492H333V-625H205V-185C205 -79 262 13 406 13C545 13 605 -80 605 -184V-324H484ZM1422 0 1563 -492H1429L1354 -176L1277 -492H1145L1077 -176L997 -492H860L1000 0H1133L1211 -286L1289 0ZM1797 -96C1718 -96 1678 -146 1678 -246C1678 -346 1718 -395 1797 -395C1876 -395 1916 -346 1916 -246C1916 -146 1876 -96 1797 -96ZM1797 13C1950 13 2047 -90 2047 -246C2047 -403 1951 -505 1797 -505C1641 -505 1544 -402 1544 -246C1544 -93 1638 13 1797 13ZM2216 0V-256C2216 -335 2255 -375 2335 -375C2347 -375 2359 -374 2371 -372V-505H2354C2301 -505 2251 -499 2208 -433V-492H2086V0ZM2847 0 2686 -311 2851 -492H2692L2530 -305V-672H2399V0H2530V-156L2593 -221L2701 0ZM2945 -294C2950 -362 2993 -402 3045 -402C3096 -402 3144 -367 3146 -294ZM3280 -212C3280 -407 3200 -505 3049 -505C2898 -505 2811 -407 2811 -255C2811 -77 2893 13 3057 13C3162 13 3243 -44 3273 -145H3139C3130 -111 3093 -90 3051 -90C2987 -90 2945 -138 2941 -212ZM3550 -93C3485 -93 3439 -154 3439 -242C3439 -343 3475 -394 3551 -394C3623 -394 3660 -341 3660 -234C3660 -151 3612 -93 3550 -93ZM3783 0V-672H3655V-428C3618 -480 3570 -505 3509 -505C3382 -505 3307 -400 3307 -251C3307 -85 3396 13 3520 13C3580 13 3626 -10 3657 -60L3658 0ZM3993 0V-131H3858V0ZM3961 -184C3987 -343 4000 -480 4000 -590C4000 -617 3998 -642 3996 -664H3858C3853 -644 3853 -620 3853 -593C3853 -481 3866 -343 3892 -184Z"/></svg></h2>
-  <label for="synS">Subject</label><input id="synS" autocomplete="off"><label for="synM">Message</label><textarea id="synM" rows="8"></textarea>
+<dialog class="syn" aria-labelledby="synT-${uid}"><form method="dialog"><button class="syn-x" aria-label="Close" value="x">${X}</button>
+  <div class="eq" aria-hidden="true"></div><h2 id="synT-${uid}"><svg class="lt" role="img" aria-label="It worked!" viewBox="23 -750 3978 1000" style="width:3.978em"><path d="M162 0V-664H23V0ZM484 -196C484 -135 460 -100 408 -100C355 -100 333 -136 333 -198V-400H605V-492H333V-625H205V-185C205 -79 262 13 406 13C545 13 605 -80 605 -184V-324H484ZM1422 0 1563 -492H1429L1354 -176L1277 -492H1145L1077 -176L997 -492H860L1000 0H1133L1211 -286L1289 0ZM1797 -96C1718 -96 1678 -146 1678 -246C1678 -346 1718 -395 1797 -395C1876 -395 1916 -346 1916 -246C1916 -146 1876 -96 1797 -96ZM1797 13C1950 13 2047 -90 2047 -246C2047 -403 1951 -505 1797 -505C1641 -505 1544 -402 1544 -246C1544 -93 1638 13 1797 13ZM2216 0V-256C2216 -335 2255 -375 2335 -375C2347 -375 2359 -374 2371 -372V-505H2354C2301 -505 2251 -499 2208 -433V-492H2086V0ZM2847 0 2686 -311 2851 -492H2692L2530 -305V-672H2399V0H2530V-156L2593 -221L2701 0ZM2945 -294C2950 -362 2993 -402 3045 -402C3096 -402 3144 -367 3146 -294ZM3280 -212C3280 -407 3200 -505 3049 -505C2898 -505 2811 -407 2811 -255C2811 -77 2893 13 3057 13C3162 13 3243 -44 3273 -145H3139C3130 -111 3093 -90 3051 -90C2987 -90 2945 -138 2941 -212ZM3550 -93C3485 -93 3439 -154 3439 -242C3439 -343 3475 -394 3551 -394C3623 -394 3660 -341 3660 -234C3660 -151 3612 -93 3550 -93ZM3783 0V-672H3655V-428C3618 -480 3570 -505 3509 -505C3382 -505 3307 -400 3307 -251C3307 -85 3396 13 3520 13C3580 13 3626 -10 3657 -60L3658 0ZM3993 0V-131H3858V0ZM3961 -184C3987 -343 4000 -480 4000 -590C4000 -617 3998 -642 3996 -664H3858C3853 -644 3853 -620 3853 -593C3853 -481 3866 -343 3892 -184Z"/></svg></h2>
+  <label for="synS-${uid}">Subject</label><input id="synS-${uid}" autocomplete="off"><label for="synM-${uid}">Message</label><textarea id="synM-${uid}" rows="8"></textarea>
   <div class="syn-b"><a class="syn-go" data-go="mail">Send to Ose</a><a data-go="gmail" target="_blank" rel="noopener">Open in Gmail</a><button type="button" data-go="copy">Copy message</button></div>
   <p>“Send to Ose” opens your email app with everything filled in, so you can check it first.</p></form></dialog>`;
-let labOff=null;
+/* skills and contact: the last section of the home page, and the end of My Story */
+const WORK_TITLE='<svg class="lt" role="img" aria-label="What I can do for you" viewBox="3 -750 8693 1000" style="width:8.693em"><path d="M663 0 849 -664H707L599 -234L498 -664H352L260 -234L151 -664H3L191 0H321L426 -432L529 0ZM1320 0V-348C1320 -446 1250 -505 1149 -505C1083 -505 1023 -472 1004 -428V-672H874V0H1004V-282C1004 -348 1040 -402 1105 -402C1164 -402 1189 -379 1189 -305V0ZM1667 -187C1666 -129 1616 -80 1549 -80C1508 -80 1486 -98 1486 -135C1486 -177 1510 -198 1584 -212C1632 -221 1655 -228 1668 -241ZM1798 0V-311C1798 -435 1744 -505 1588 -505C1430 -505 1374 -434 1372 -332H1493C1499 -376 1523 -405 1582 -405C1633 -405 1665 -386 1665 -354C1665 -320 1647 -307 1582 -298C1451 -280 1356 -264 1356 -122C1356 -42 1408 13 1520 13C1586 13 1638 -10 1669 -44C1670 -29 1673 -12 1677 0ZM2126 -196C2126 -135 2102 -100 2050 -100C1997 -100 1975 -136 1975 -198V-400H2247V-492H1975V-625H1847V-185C1847 -79 1904 13 2048 13C2187 13 2247 -80 2247 -184V-324H2126ZM2661 0V-664H2522V0ZM3249 -178C3244 -125 3204 -96 3153 -96C3102 -96 3057 -148 3057 -255C3057 -362 3102 -397 3157 -397C3206 -397 3243 -367 3250 -316H3381C3373 -432 3286 -505 3158 -505C3020 -505 2928 -428 2928 -252C2928 -76 3020 13 3154 13C3273 13 3366 -64 3380 -178ZM3708 -187C3707 -129 3657 -80 3590 -80C3549 -80 3527 -98 3527 -135C3527 -177 3551 -198 3625 -212C3673 -221 3696 -228 3709 -241ZM3839 0V-311C3839 -435 3785 -505 3629 -505C3471 -505 3415 -434 3413 -332H3534C3540 -376 3564 -405 3623 -405C3674 -405 3706 -386 3706 -354C3706 -320 3688 -307 3623 -298C3492 -280 3397 -264 3397 -122C3397 -42 3449 13 3561 13C3627 13 3679 -10 3710 -44C3711 -29 3714 -12 3718 0ZM4334 0V-341C4334 -448 4265 -505 4171 -505C4092 -505 4042 -475 4012 -420V-492H3888V0H4018V-282C4018 -357 4051 -395 4119 -395C4181 -395 4203 -374 4203 -298V0ZM4849 -93C4784 -93 4738 -154 4738 -242C4738 -343 4774 -394 4850 -394C4922 -394 4959 -341 4959 -234C4959 -151 4911 -93 4849 -93ZM5082 0V-672H4954V-428C4917 -480 4869 -505 4808 -505C4681 -505 4606 -400 4606 -251C4606 -85 4695 13 4819 13C4879 13 4925 -10 4956 -60L4957 0ZM5373 -96C5294 -96 5254 -146 5254 -246C5254 -346 5294 -395 5373 -395C5452 -395 5492 -346 5492 -246C5492 -146 5452 -96 5373 -96ZM5373 13C5526 13 5623 -90 5623 -246C5623 -403 5527 -505 5373 -505C5217 -505 5120 -402 5120 -246C5120 -93 5214 13 5373 13ZM6074 0V-400H6158V-492H6074C6074 -549 6089 -567 6155 -567V-672C6015 -672 5946 -612 5946 -492H5873V-400H5946V0ZM6392 -96C6313 -96 6273 -146 6273 -246C6273 -346 6313 -395 6392 -395C6471 -395 6511 -346 6511 -246C6511 -146 6471 -96 6392 -96ZM6392 13C6545 13 6642 -90 6642 -246C6642 -403 6546 -505 6392 -505C6236 -505 6139 -402 6139 -246C6139 -93 6233 13 6392 13ZM6811 0V-256C6811 -335 6850 -375 6930 -375C6942 -375 6954 -374 6966 -372V-505H6949C6896 -505 6846 -499 6803 -433V-492H6681V0ZM7540 15C7540 80 7497 121 7450 121C7382 121 7348 85 7348 27H7227C7227 154 7300 233 7444 233C7570 233 7670 152 7670 13V-492H7540V-192C7540 -139 7499 -100 7440 -100C7385 -100 7357 -131 7357 -192V-492H7227V-173C7227 -65 7304 5 7407 5C7468 5 7522 -21 7540 -65ZM7963 -96C7884 -96 7844 -146 7844 -246C7844 -346 7884 -395 7963 -395C8042 -395 8082 -346 8082 -246C8082 -146 8042 -96 7963 -96ZM7963 13C8116 13 8213 -90 8213 -246C8213 -403 8117 -505 7963 -505C7807 -505 7710 -402 7710 -246C7710 -93 7804 13 7963 13ZM8695 0V-492H8566V-208C8566 -143 8531 -96 8465 -96C8410 -96 8382 -126 8382 -188V-492H8252V-168C8252 -60 8321 13 8419 13C8487 13 8538 -13 8572 -69V0Z"/></svg>';
+const workHTML=(uid,title='')=>`<div class="ma-work">
+    <div>${title}<p>If you have a project or role, I’m open to work and would love to hear from you.</p></div>
+    <div><a class="ma-mail" href="mailto:ezesarah82@gmail.com">ezesarah82@gmail.com</a>
+    <div class="ma-links"><button type="button" class="ma-copy">Copy email address</button>${ABOUT.links.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t} ↗</a>`).join('')}</div></div>
+  </div>
+  <p class="lab-tip"><span class="on-hover">Click a bottle to read its label. Drag it over the flask, or press +, to add it.</span><span class="on-tap">Tap a bottle to read its label. Tap + to add it to the flask.</span></p>
+  ${labHTML(ABOUT.skills,uid)}`;
+let moreLab=null;
+/* runs one bench. Returns a function that switches it off again */
 function lab(el,skills){
-  labOff?.();
-  const MAIL='ezesarah82@gmail.com',q=s=>el.querySelector(s),cv=q('canvas'),g=cv.getContext('2d'),rig=q('.rig'),run=q('.run'),rinse=q('.rinse'),burner=q('.bb'),card=q('.rc'),live=q('.lab-live'),dlg=el.nextElementSibling;
+  const MAIL='ezesarah82@gmail.com',q=s=>el.querySelector(s),cv=q('canvas'),g=cv.getContext('2d'),rig=q('.rig'),run=q('.run'),rinse=q('.rinse'),burner=q('.bb'),card=q('.rc'),live=q('.lab-live'),dlg=el.nextElementSibling,view=el.closest('.view');
+  document.body.append(dlg);   /* outside the sections, so scrolling the message never turns the page */
   const vs=[...el.querySelectorAll('.vs')],calm=matchMedia('(prefers-reduced-motion:reduce)');
   const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),rnd=(a,b)=>a+Math.random()*(b-a),list=new Intl.ListFormat('en',{type:'conjunction'});
   /* colours mix in a perceptual space, and the result is kept lively so a full flask never turns to mud */
@@ -2139,8 +2179,9 @@ function lab(el,skills){
   const has=i=>mix.some(m=>m.i===i),goal=()=>.17+.53*(mix.length/skills.length)**.8;
   const names=()=>mix.map(m=>skills[m.i].t),low=t=>t.replace(/^[A-Z](?![A-Z])/,c=>c.toLowerCase());
   function place(){
-    const page=el.closest('.cs').parentElement.getBoundingClientRect(),home=el.parentElement.getBoundingClientRect();
-    el.style.marginLeft=page.left-home.left+'px';el.style.width=page.width+'px';
+    if(!el.isConnected)return off();
+    const page=view||el.closest('.cs').parentElement,home=el.parentElement.getBoundingClientRect();
+    el.style.marginLeft=page.getBoundingClientRect().left-home.left+'px';el.style.width=page.clientWidth+'px';
     W=el.clientWidth;H=el.clientHeight;if(!W)return;dpr=Math.min(2,devicePixelRatio||1);
     cv.width=Math.round(W*dpr);cv.height=Math.round((H+UP)*dpr);cv.style.cssText=`top:${-UP}px;width:${W}px;height:${H+UP}px`;
     const o=el.getBoundingClientRect(),r=rig.getBoundingClientRect();S=r.width/400;OX=r.left-o.left;OY=r.top-o.top;
@@ -2253,14 +2294,14 @@ function lab(el,skills){
   function show(i){
     if(open===i)return hide(true);if(open>=0)vs[open].classList.remove('picked');
     open=i;const k=skills[i],inn=has(i)||coming.has(i);vs[i].classList.add('picked');card.style.setProperty('--c',k.c);sfx.clink(i);
-    card.innerHTML=`<div class="rc-h"><div class="rc-s" aria-hidden="true"><small>${i+1}</small><b>${k.s}</b></div><h3 id="rcT">${k.t}</h3></div><button type="button" class="rc-x" aria-label="Close">${X}</button>
+    card.innerHTML=`<div class="rc-h"><div class="rc-s" aria-hidden="true"><small>${i+1}</small><b>${k.s}</b></div><h3 id="${card.getAttribute('aria-labelledby')}">${k.t}</h3></div><button type="button" class="rc-x" aria-label="Close">${X}</button>
       ${k.img?`<img class="rc-i" src="${k.img}" alt="${k.alt}" width="1200" height="800">`:''}
       <div class="rc-t"><ul>${k.k.map(x=>`<li>${x}</li>`).join('')}</ul><button type="button" class="rc-go">${inn?'Take it out of the flask':'Add it to the flask'}</button></div>`;
     card.hidden=true;void card.offsetWidth;card.hidden=false;seat();
     card.querySelector('.rc-x').addEventListener('click',()=>hide(true));
     card.querySelector('.rc-go').addEventListener('click',()=>{hide(true);has(i)||coming.has(i)?take(i):pipette(i)});
     card.querySelector('.rc-go').focus({preventScroll:true});
-    const top=el.getBoundingClientRect().top+card.offsetTop,end=top+card.offsetHeight,over=top<112?top-112:end>innerHeight-12?Math.min(end-innerHeight+12,top-112):0;if(over)scrollBy({top:over,behavior:calm.matches?'auto':'smooth'});
+    const top=el.getBoundingClientRect().top+card.offsetTop,end=top+card.offsetHeight,box=view?.getBoundingClientRect(),lo=view?box.top+12:112,hi=(view?box.bottom:innerHeight)-12,over=top<lo?top-lo:end>hi?Math.min(end-hi,top-lo):0;if(over)(view||window).scrollBy({top:over,behavior:calm.matches?'auto':'smooth'});
   }
   function hide(back){if(open<0)return;const v=vs[open];open=-1;card.hidden=true;v.classList.remove('picked');if(back)v.querySelector('.vs-b').focus({preventScroll:true})}
 
@@ -2305,7 +2346,7 @@ function lab(el,skills){
       for(let i=0;i<34;i++){const a=rnd(-2.5,-.64),v=rnd(260,620);sparks.push({x:CX,y:MOUTH,vx:Math.cos(a)*v,vy:Math.sin(a)*v,r:rnd(2.5,6),t:0,life:rnd(.8,1.5),c:rgb(LAB[mix[i%mix.length].i])})}
       running=false;setTimeout(()=>{if(el.isConnected)report()},480)},1500);
   });
-  const sub=dlg.querySelector('#synS'),msg=dlg.querySelector('#synM');
+  const sub=dlg.querySelector('input'),msg=dlg.querySelector('textarea');
   function links(){const s=encodeURIComponent(sub.value),m=encodeURIComponent(msg.value.replace(/\r?\n/g,'\r\n'));
     dlg.querySelector('[data-go=mail]').href=`mailto:${MAIL}?subject=${s}&body=${m}`;dlg.querySelector('[data-go=gmail]').href=`https://mail.google.com/mail/?view=cm&fs=1&to=${MAIL}&su=${s}&body=${m}`}
   function report(){
@@ -2325,9 +2366,12 @@ function lab(el,skills){
   const ro=new ResizeObserver(place);ro.observe(el.parentElement);ro.observe(rig);
   const photos=skills.map(k=>k.img).filter(Boolean);  /* fetched as the bench comes near, so a card opens with its photo */
   const io=new IntersectionObserver(es=>{seen=es[es.length-1].isIntersecting;if(seen){wake();photos.splice(0).forEach(u=>{new Image().src=u})}},{rootMargin:'60px'});io.observe(el);
-  function off(){cancelAnimationFrame(raf);ro.disconnect();io.disconnect();document.removeEventListener('click',outside);document.removeEventListener('keydown',esc,true);labOff=null}
-  labOff=off;tell();place();
+  function off(){cancelAnimationFrame(raf);ro.disconnect();io.disconnect();document.removeEventListener('click',outside);document.removeEventListener('keydown',esc,true);dlg.remove()}
+  tell();place();return off;
 }
+$('#skWrap').innerHTML=`<div class="skc-in">${workHTML('home',`<h1>${WORK_TITLE}</h1>`)}</div>`;
+$('#skWrap .ma-copy').addEventListener('click',copyMail);
+lab($('#skWrap .lab'),ABOUT.skills);
 function openMore(){
   startReading('more-about');
   const A=ABOUT;
@@ -2359,13 +2403,7 @@ function openMore(){
     ['education','Education','<svg class="lt" role="img" aria-label="Education" viewBox="23 -750 4092 1000" style="width:4.092em"><path d="M527 0V-118H158V-289H483V-406H158V-548H511V-664H23V0ZM783 -93C718 -93 672 -154 672 -242C672 -343 708 -394 784 -394C856 -394 893 -341 893 -234C893 -151 845 -93 783 -93ZM1016 0V-672H888V-428C851 -480 803 -505 742 -505C615 -505 540 -400 540 -251C540 -85 629 13 753 13C813 13 859 -10 890 -60L891 0ZM1508 0V-492H1379V-208C1379 -143 1344 -96 1278 -96C1223 -96 1195 -126 1195 -188V-492H1065V-168C1065 -60 1134 13 1232 13C1300 13 1351 -13 1385 -69V0ZM1869 -178C1864 -125 1824 -96 1773 -96C1722 -96 1677 -148 1677 -255C1677 -362 1722 -397 1777 -397C1826 -397 1863 -367 1870 -316H2001C1993 -432 1906 -505 1778 -505C1640 -505 1548 -428 1548 -252C1548 -76 1640 13 1774 13C1893 13 1986 -64 2000 -178ZM2328 -187C2327 -129 2277 -80 2210 -80C2169 -80 2147 -98 2147 -135C2147 -177 2171 -198 2245 -212C2293 -221 2316 -228 2329 -241ZM2459 0V-311C2459 -435 2405 -505 2249 -505C2091 -505 2035 -434 2033 -332H2154C2160 -376 2184 -405 2243 -405C2294 -405 2326 -386 2326 -354C2326 -320 2308 -307 2243 -298C2112 -280 2017 -264 2017 -122C2017 -42 2069 13 2181 13C2247 13 2299 -10 2330 -44C2331 -29 2334 -12 2338 0ZM2787 -196C2787 -135 2763 -100 2711 -100C2658 -100 2636 -136 2636 -198V-400H2908V-492H2636V-625H2508V-185C2508 -79 2565 13 2709 13C2848 13 2908 -80 2908 -184V-324H2787ZM3086 0V-492H2956V0ZM3086 -551V-672H2956V-551ZM3379 -96C3300 -96 3260 -146 3260 -246C3260 -346 3300 -395 3379 -395C3458 -395 3498 -346 3498 -246C3498 -146 3458 -96 3379 -96ZM3379 13C3532 13 3629 -90 3629 -246C3629 -403 3533 -505 3379 -505C3223 -505 3126 -402 3126 -246C3126 -93 3220 13 3379 13ZM4114 0V-341C4114 -448 4045 -505 3951 -505C3872 -505 3822 -475 3792 -420V-492H3668V0H3798V-282C3798 -357 3831 -395 3899 -395C3961 -395 3983 -374 3983 -298V0Z"/></svg>',`${xp(A.study,'s')}`],
     ['experience','Experience','<svg class="lt" role="img" aria-label="Experience" viewBox="23 -750 4444 1000" style="width:4.444em"><path d="M527 0V-118H158V-289H483V-406H158V-548H511V-664H23V0ZM1012 0 844 -251 1007 -492H856L772 -349L689 -492H532L692 -251L527 0H683L767 -148L853 0ZM1270 -98C1198 -98 1161 -151 1161 -258C1161 -341 1209 -399 1271 -399C1336 -399 1382 -338 1382 -250C1382 -149 1346 -98 1270 -98ZM1166 233V-64C1203 -12 1251 13 1312 13C1439 13 1514 -92 1514 -241C1514 -407 1425 -505 1301 -505C1241 -505 1195 -482 1164 -432L1163 -492H1038V233ZM1676 -294C1681 -362 1724 -402 1776 -402C1827 -402 1875 -367 1877 -294ZM2011 -212C2011 -407 1931 -505 1780 -505C1629 -505 1542 -407 1542 -255C1542 -77 1624 13 1788 13C1893 13 1974 -44 2004 -145H1870C1861 -111 1824 -90 1782 -90C1718 -90 1676 -138 1672 -212ZM2178 0V-256C2178 -335 2217 -375 2297 -375C2309 -375 2321 -374 2333 -372V-505H2316C2263 -505 2213 -499 2170 -433V-492H2048V0ZM2494 0V-492H2364V0ZM2494 -551V-672H2364V-551ZM2668 -294C2673 -362 2716 -402 2768 -402C2819 -402 2867 -367 2869 -294ZM3003 -212C3003 -407 2923 -505 2772 -505C2621 -505 2534 -407 2534 -255C2534 -77 2616 13 2780 13C2885 13 2966 -44 2996 -145H2862C2853 -111 2816 -90 2774 -90C2710 -90 2668 -138 2664 -212ZM3486 0V-341C3486 -448 3417 -505 3323 -505C3244 -505 3194 -475 3164 -420V-492H3040V0H3170V-282C3170 -357 3203 -395 3271 -395C3333 -395 3355 -374 3355 -298V0ZM3847 -178C3842 -125 3802 -96 3751 -96C3700 -96 3655 -148 3655 -255C3655 -362 3700 -397 3755 -397C3804 -397 3841 -367 3848 -316H3979C3971 -432 3884 -505 3756 -505C3618 -505 3526 -428 3526 -252C3526 -76 3618 13 3752 13C3871 13 3964 -64 3978 -178ZM4131 -294C4136 -362 4179 -402 4231 -402C4282 -402 4330 -367 4332 -294ZM4466 -212C4466 -407 4386 -505 4235 -505C4084 -505 3997 -407 3997 -255C3997 -77 4079 13 4243 13C4348 13 4429 -44 4459 -145H4325C4316 -111 4279 -90 4237 -90C4173 -90 4131 -138 4127 -212Z"/></svg>',`${xp(A.jobs,'j')}
       <h3><svg class="lt" role="img" aria-label="Community" viewBox="15 -750 4699 1000" style="width:4.699em"><path d="M469 -228C450 -145 400 -98 318 -98C210 -98 156 -185 156 -332C156 -477 210 -566 325 -566C391 -566 450 -521 469 -446H608C595 -580 490 -686 324 -686C134 -686 15 -549 15 -324C15 -96 148 23 322 23C476 23 580 -77 608 -228ZM873 -96C794 -96 754 -146 754 -246C754 -346 794 -395 873 -395C952 -395 992 -346 992 -246C992 -146 952 -96 873 -96ZM873 13C1026 13 1123 -90 1123 -246C1123 -403 1027 -505 873 -505C717 -505 620 -402 620 -246C620 -93 714 13 873 13ZM1866 0V-341C1866 -433 1797 -505 1698 -505C1636 -505 1592 -481 1565 -427C1527 -484 1495 -505 1428 -505C1363 -505 1317 -485 1284 -420V-492H1162V0H1292V-299C1292 -363 1319 -395 1371 -395C1428 -395 1449 -375 1449 -296V0H1579V-294C1579 -354 1614 -399 1662 -399C1708 -399 1739 -357 1739 -298V0ZM2612 0V-341C2612 -433 2543 -505 2444 -505C2382 -505 2338 -481 2311 -427C2273 -484 2241 -505 2174 -505C2109 -505 2063 -485 2030 -420V-492H1908V0H2038V-299C2038 -363 2065 -395 2117 -395C2174 -395 2195 -375 2195 -296V0H2325V-294C2325 -354 2360 -399 2408 -399C2454 -399 2485 -357 2485 -298V0ZM3097 0V-492H2968V-208C2968 -143 2933 -96 2867 -96C2812 -96 2784 -126 2784 -188V-492H2654V-168C2654 -60 2723 13 2821 13C2889 13 2940 -13 2974 -69V0ZM3592 0V-341C3592 -448 3523 -505 3429 -505C3350 -505 3300 -475 3270 -420V-492H3146V0H3276V-282C3276 -357 3309 -395 3377 -395C3439 -395 3461 -374 3461 -298V0ZM3774 0V-492H3644V0ZM3774 -551V-672H3644V-551ZM4104 -196C4104 -135 4080 -100 4028 -100C3975 -100 3953 -136 3953 -198V-400H4225V-492H3953V-625H3825V-185C3825 -79 3882 13 4026 13C4165 13 4225 -80 4225 -184V-324H4104ZM4583 15C4583 80 4540 121 4493 121C4425 121 4391 85 4391 27H4270C4270 154 4343 233 4487 233C4613 233 4713 152 4713 13V-492H4583V-192C4583 -139 4542 -100 4483 -100C4428 -100 4400 -131 4400 -192V-492H4270V-173C4270 -65 4347 5 4450 5C4511 5 4565 -21 4583 -65Z"/></svg></h3>${xp(A.community,'c')}`],
-    ['skills','Skills & contact','<svg class="lt" role="img" aria-label="What I can do for you" viewBox="3 -750 8693 1000" style="width:8.693em"><path d="M663 0 849 -664H707L599 -234L498 -664H352L260 -234L151 -664H3L191 0H321L426 -432L529 0ZM1320 0V-348C1320 -446 1250 -505 1149 -505C1083 -505 1023 -472 1004 -428V-672H874V0H1004V-282C1004 -348 1040 -402 1105 -402C1164 -402 1189 -379 1189 -305V0ZM1667 -187C1666 -129 1616 -80 1549 -80C1508 -80 1486 -98 1486 -135C1486 -177 1510 -198 1584 -212C1632 -221 1655 -228 1668 -241ZM1798 0V-311C1798 -435 1744 -505 1588 -505C1430 -505 1374 -434 1372 -332H1493C1499 -376 1523 -405 1582 -405C1633 -405 1665 -386 1665 -354C1665 -320 1647 -307 1582 -298C1451 -280 1356 -264 1356 -122C1356 -42 1408 13 1520 13C1586 13 1638 -10 1669 -44C1670 -29 1673 -12 1677 0ZM2126 -196C2126 -135 2102 -100 2050 -100C1997 -100 1975 -136 1975 -198V-400H2247V-492H1975V-625H1847V-185C1847 -79 1904 13 2048 13C2187 13 2247 -80 2247 -184V-324H2126ZM2661 0V-664H2522V0ZM3249 -178C3244 -125 3204 -96 3153 -96C3102 -96 3057 -148 3057 -255C3057 -362 3102 -397 3157 -397C3206 -397 3243 -367 3250 -316H3381C3373 -432 3286 -505 3158 -505C3020 -505 2928 -428 2928 -252C2928 -76 3020 13 3154 13C3273 13 3366 -64 3380 -178ZM3708 -187C3707 -129 3657 -80 3590 -80C3549 -80 3527 -98 3527 -135C3527 -177 3551 -198 3625 -212C3673 -221 3696 -228 3709 -241ZM3839 0V-311C3839 -435 3785 -505 3629 -505C3471 -505 3415 -434 3413 -332H3534C3540 -376 3564 -405 3623 -405C3674 -405 3706 -386 3706 -354C3706 -320 3688 -307 3623 -298C3492 -280 3397 -264 3397 -122C3397 -42 3449 13 3561 13C3627 13 3679 -10 3710 -44C3711 -29 3714 -12 3718 0ZM4334 0V-341C4334 -448 4265 -505 4171 -505C4092 -505 4042 -475 4012 -420V-492H3888V0H4018V-282C4018 -357 4051 -395 4119 -395C4181 -395 4203 -374 4203 -298V0ZM4849 -93C4784 -93 4738 -154 4738 -242C4738 -343 4774 -394 4850 -394C4922 -394 4959 -341 4959 -234C4959 -151 4911 -93 4849 -93ZM5082 0V-672H4954V-428C4917 -480 4869 -505 4808 -505C4681 -505 4606 -400 4606 -251C4606 -85 4695 13 4819 13C4879 13 4925 -10 4956 -60L4957 0ZM5373 -96C5294 -96 5254 -146 5254 -246C5254 -346 5294 -395 5373 -395C5452 -395 5492 -346 5492 -246C5492 -146 5452 -96 5373 -96ZM5373 13C5526 13 5623 -90 5623 -246C5623 -403 5527 -505 5373 -505C5217 -505 5120 -402 5120 -246C5120 -93 5214 13 5373 13ZM6074 0V-400H6158V-492H6074C6074 -549 6089 -567 6155 -567V-672C6015 -672 5946 -612 5946 -492H5873V-400H5946V0ZM6392 -96C6313 -96 6273 -146 6273 -246C6273 -346 6313 -395 6392 -395C6471 -395 6511 -346 6511 -246C6511 -146 6471 -96 6392 -96ZM6392 13C6545 13 6642 -90 6642 -246C6642 -403 6546 -505 6392 -505C6236 -505 6139 -402 6139 -246C6139 -93 6233 13 6392 13ZM6811 0V-256C6811 -335 6850 -375 6930 -375C6942 -375 6954 -374 6966 -372V-505H6949C6896 -505 6846 -499 6803 -433V-492H6681V0ZM7540 15C7540 80 7497 121 7450 121C7382 121 7348 85 7348 27H7227C7227 154 7300 233 7444 233C7570 233 7670 152 7670 13V-492H7540V-192C7540 -139 7499 -100 7440 -100C7385 -100 7357 -131 7357 -192V-492H7227V-173C7227 -65 7304 5 7407 5C7468 5 7522 -21 7540 -65ZM7963 -96C7884 -96 7844 -146 7844 -246C7844 -346 7884 -395 7963 -395C8042 -395 8082 -346 8082 -246C8082 -146 8042 -96 7963 -96ZM7963 13C8116 13 8213 -90 8213 -246C8213 -403 8117 -505 7963 -505C7807 -505 7710 -402 7710 -246C7710 -93 7804 13 7963 13ZM8695 0V-492H8566V-208C8566 -143 8531 -96 8465 -96C8410 -96 8382 -126 8382 -188V-492H8252V-168C8252 -60 8321 13 8419 13C8487 13 8538 -13 8572 -69V0Z"/></svg>',`<div class="ma-work">
-        <div><p>If you have a project or role, I’m open to work and would love to hear from you.</p><p>${A.also}</p></div>
-        <div><a class="ma-mail" href="mailto:ezesarah82@gmail.com">ezesarah82@gmail.com</a>
-        <div class="ma-links"><button type="button" id="maCopy">Copy email address</button>${A.links.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t} ↗</a>`).join('')}</div></div>
-      </div>
-      <p class="lab-tip"><span class="on-hover">Click a bottle to read its label. Drag it over the flask, or press +, to add it.</span><span class="on-tap">Tap a bottle to read its label. Tap + to add it to the flask.</span></p>
-      ${labHTML(A.skills)}`]
+    ['skills','Skills & contact',WORK_TITLE,workHTML('more')]
   ];
   $('#v-case').innerHTML=`<div class="cs" id="cs" data-case="more">
     <div class="cs-top"><button class="cs-back" id="csBack"><span>←</span> About me</button></div>
@@ -2375,13 +2413,13 @@ function openMore(){
   </div>`;
   wireToc();
   $('#csBack').addEventListener('click',()=>go('about',false));
-  $('#maCopy').addEventListener('click',copyMail);
+  $('#cs .ma-copy').addEventListener('click',copyMail);
   $$('button.xp-h').forEach(b=>b.addEventListener('click',()=>{
     const open=b.getAttribute('aria-expanded')!=='true';sfx.page();
     $$('.xp-h[aria-expanded=true]').forEach(o=>o.setAttribute('aria-expanded','false'));
     b.setAttribute('aria-expanded',open);
   }));
-  lab($('#lab'),A.skills);
+  moreLab?.();moreLab=lab($('#cs .lab'),A.skills);
   /* photos flip while the mouse is over them; a tap or the keyboard turns them too. The short waits stop them
      flickering when the mouse only passes by, or when the page scrolls under it. */
   const flip=(b,open)=>{
@@ -2681,7 +2719,7 @@ const star=(x,y,r)=>`<path d="M${[...Array(10)].map((_,i)=>{const a=-Math.PI/2+i
 /* envelope names drawn in Coolvetica; a name without a drawing falls back to the heading font */
 const LETTERING={
   Mentoring:'<svg class="lt" role="img" aria-label="Mentoring" viewBox="23 -750 4122 1000" style="width:4.122em"><path d="M667 0V-664H467L347 -177L227 -664H23V0H152V-453L275 0H413L537 -455V0ZM836 -294C841 -362 884 -402 936 -402C987 -402 1035 -367 1037 -294ZM1171 -212C1171 -407 1091 -505 940 -505C789 -505 702 -407 702 -255C702 -77 784 13 948 13C1053 13 1134 -44 1164 -145H1030C1021 -111 984 -90 942 -90C878 -90 836 -138 832 -212ZM1654 0V-341C1654 -448 1585 -505 1491 -505C1412 -505 1362 -475 1332 -420V-492H1208V0H1338V-282C1338 -357 1371 -395 1439 -395C1501 -395 1523 -374 1523 -298V0ZM1982 -196C1982 -135 1958 -100 1906 -100C1853 -100 1831 -136 1831 -198V-400H2103V-492H1831V-625H1703V-185C1703 -79 1760 13 1904 13C2043 13 2103 -80 2103 -184V-324H1982ZM2390 -96C2311 -96 2271 -146 2271 -246C2271 -346 2311 -395 2390 -395C2469 -395 2509 -346 2509 -246C2509 -146 2469 -96 2390 -96ZM2390 13C2543 13 2640 -90 2640 -246C2640 -403 2544 -505 2390 -505C2234 -505 2137 -402 2137 -246C2137 -93 2231 13 2390 13ZM2809 0V-256C2809 -335 2848 -375 2928 -375C2940 -375 2952 -374 2964 -372V-505H2947C2894 -505 2844 -499 2801 -433V-492H2679V0ZM3125 0V-492H2995V0ZM3125 -551V-672H2995V-551ZM3622 0V-341C3622 -448 3553 -505 3459 -505C3380 -505 3330 -475 3300 -420V-492H3176V0H3306V-282C3306 -357 3339 -395 3407 -395C3469 -395 3491 -374 3491 -298V0ZM3907 -98C3843 -98 3796 -154 3796 -242C3796 -343 3834 -392 3907 -392C3981 -392 4018 -341 4018 -234C4018 -151 3970 -98 3907 -98ZM4014 15C4014 80 3959 121 3890 121C3825 121 3782 86 3782 27H3661C3661 154 3762 233 3899 233C4036 233 4144 153 4144 5V-492H4014V-431C3983 -481 3938 -505 3876 -505C3757 -505 3661 -402 3661 -249C3661 -120 3717 4 3879 4C3943 4 3996 -22 4014 -66Z"/></svg>',
-  Community:'<svg class="lt" role="img" aria-label="Community" viewBox="15 -750 4699 1000" style="width:4.699em"><path d="M469 -228C450 -145 400 -98 318 -98C210 -98 156 -185 156 -332C156 -477 210 -566 325 -566C391 -566 450 -521 469 -446H608C595 -580 490 -686 324 -686C134 -686 15 -549 15 -324C15 -96 148 23 322 23C476 23 580 -77 608 -228ZM873 -96C794 -96 754 -146 754 -246C754 -346 794 -395 873 -395C952 -395 992 -346 992 -246C992 -146 952 -96 873 -96ZM873 13C1026 13 1123 -90 1123 -246C1123 -403 1027 -505 873 -505C717 -505 620 -402 620 -246C620 -93 714 13 873 13ZM1866 0V-341C1866 -433 1797 -505 1698 -505C1636 -505 1592 -481 1565 -427C1527 -484 1495 -505 1428 -505C1363 -505 1317 -485 1284 -420V-492H1162V0H1292V-299C1292 -363 1319 -395 1371 -395C1428 -395 1449 -375 1449 -296V0H1579V-294C1579 -354 1614 -399 1662 -399C1708 -399 1739 -357 1739 -298V0ZM2612 0V-341C2612 -433 2543 -505 2444 -505C2382 -505 2338 -481 2311 -427C2273 -484 2241 -505 2174 -505C2109 -505 2063 -485 2030 -420V-492H1908V0H2038V-299C2038 -363 2065 -395 2117 -395C2174 -395 2195 -375 2195 -296V0H2325V-294C2325 -354 2360 -399 2408 -399C2454 -399 2485 -357 2485 -298V0ZM3097 0V-492H2968V-208C2968 -143 2933 -96 2867 -96C2812 -96 2784 -126 2784 -188V-492H2654V-168C2654 -60 2723 13 2821 13C2889 13 2940 -13 2974 -69V0ZM3592 0V-341C3592 -448 3523 -505 3429 -505C3350 -505 3300 -475 3270 -420V-492H3146V0H3276V-282C3276 -357 3309 -395 3377 -395C3439 -395 3461 -374 3461 -298V0ZM3774 0V-492H3644V0ZM3774 -551V-672H3644V-551ZM4104 -196C4104 -135 4080 -100 4028 -100C3975 -100 3953 -136 3953 -198V-400H4225V-492H3953V-625H3825V-185C3825 -79 3882 13 4026 13C4165 13 4225 -80 4225 -184V-324H4104ZM4583 15C4583 80 4540 121 4493 121C4425 121 4391 85 4391 27H4270C4270 154 4343 233 4487 233C4613 233 4713 152 4713 13V-492H4583V-192C4583 -139 4542 -100 4483 -100C4428 -100 4400 -131 4400 -192V-492H4270V-173C4270 -65 4347 5 4450 5C4511 5 4565 -21 4583 -65Z"/></svg>',
+  Volunteer:'<svg class="lt" role="img" aria-label="Volunteer" viewBox="3 -750 3945 1000" style="width:3.945em"><path d="M359 0 584 -664H440L296 -198L151 -664H3L228 0ZM774 -96C695 -96 655 -146 655 -246C655 -346 695 -395 774 -395C853 -395 893 -346 893 -246C893 -146 853 -96 774 -96ZM774 13C927 13 1024 -90 1024 -246C1024 -403 928 -505 774 -505C618 -505 521 -402 521 -246C521 -93 615 13 774 13ZM1193 0V-672H1063V0ZM1683 0V-492H1554V-208C1554 -143 1519 -96 1453 -96C1398 -96 1370 -126 1370 -188V-492H1240V-168C1240 -60 1309 13 1407 13C1475 13 1526 -13 1560 -69V0ZM2178 0V-341C2178 -448 2109 -505 2015 -505C1936 -505 1886 -475 1856 -420V-492H1732V0H1862V-282C1862 -357 1895 -395 1963 -395C2025 -395 2047 -374 2047 -298V0ZM2506 -196C2506 -135 2482 -100 2430 -100C2377 -100 2355 -136 2355 -198V-400H2627V-492H2355V-625H2227V-185C2227 -79 2284 13 2428 13C2567 13 2627 -80 2627 -184V-324H2506ZM2795 -294C2800 -362 2843 -402 2895 -402C2946 -402 2994 -367 2996 -294ZM3130 -212C3130 -407 3050 -505 2899 -505C2748 -505 2661 -407 2661 -255C2661 -77 2743 13 2907 13C3012 13 3093 -44 3123 -145H2989C2980 -111 2943 -90 2901 -90C2837 -90 2795 -138 2791 -212ZM3290 -294C3295 -362 3338 -402 3390 -402C3441 -402 3489 -367 3491 -294ZM3625 -212C3625 -407 3545 -505 3394 -505C3243 -505 3156 -407 3156 -255C3156 -77 3238 13 3402 13C3507 13 3588 -44 3618 -145H3484C3475 -111 3438 -90 3396 -90C3332 -90 3290 -138 3286 -212ZM3792 0V-256C3792 -335 3831 -375 3911 -375C3923 -375 3935 -374 3947 -372V-505H3930C3877 -505 3827 -499 3784 -433V-492H3662V0Z"/></svg>',
   Events:'<svg class="lt" role="img" aria-label="Events" viewBox="23 -750 2857 1000" style="width:2.857em"><path d="M527 0V-118H158V-289H483V-406H158V-548H511V-664H23V0ZM839 0 1016 -492H879L775 -167L672 -492H527L703 0ZM1132 -294C1137 -362 1180 -402 1232 -402C1283 -402 1331 -367 1333 -294ZM1467 -212C1467 -407 1387 -505 1236 -505C1085 -505 998 -407 998 -255C998 -77 1080 13 1244 13C1349 13 1430 -44 1460 -145H1326C1317 -111 1280 -90 1238 -90C1174 -90 1132 -138 1128 -212ZM1950 0V-341C1950 -448 1881 -505 1787 -505C1708 -505 1658 -475 1628 -420V-492H1504V0H1634V-282C1634 -357 1667 -395 1735 -395C1797 -395 1819 -374 1819 -298V0ZM2278 -196C2278 -135 2254 -100 2202 -100C2149 -100 2127 -136 2127 -198V-400H2399V-492H2127V-625H1999V-185C1999 -79 2056 13 2200 13C2339 13 2399 -80 2399 -184V-324H2278ZM2865 -343C2858 -449 2794 -505 2652 -505C2502 -505 2445 -442 2445 -359C2445 -315 2461 -277 2507 -248C2542 -226 2588 -212 2671 -192C2713 -182 2750 -171 2750 -136C2750 -99 2709 -85 2663 -85C2600 -85 2561 -112 2561 -158H2427C2429 -58 2513 13 2664 13C2804 13 2879 -48 2879 -150C2879 -214 2850 -248 2798 -269C2760 -284 2707 -295 2651 -311C2598 -326 2571 -338 2571 -367C2571 -396 2599 -408 2648 -408C2707 -408 2733 -391 2740 -343Z"/></svg>'
 };
 const ENVELOPES=[
@@ -2692,7 +2730,7 @@ const ENVELOPES=[
     {f:'she-code-africa',t:'She Code Africa',s:'UI/UX design mentor, Cycle 1 · September 2025'},
     {f:'techgirls-drive',t:'TechGirls Drive Advocacy',s:'Volunteer mentor · March 2025'},
     {f:'design-chics',t:'Design Chics',s:'Star Girl mentor · 2024'}]},
-  {id:'community',t:'Community',c:'#FFD1A6',d:'#B4461C',
+  {id:'volunteer',t:'Volunteer',c:'#FFD1A6',d:'#B4461C',
    liner:'<circle cx="8" cy="8" r="4.2" stroke-width="2.2"/>',
    stamp:'<g fill="none" stroke-width="4"><circle cx="21" cy="21" r="10" stroke="#fff"/><circle cx="35" cy="21" r="10" stroke="#F2C230"/><circle cx="28" cy="34" r="10" stroke="#FFD1A6"/></g>'},
   {id:'events',t:'Events',c:'#C9F2D3',d:'#1F6B4F',
