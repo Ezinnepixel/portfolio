@@ -783,7 +783,7 @@ html:not(.reading) .main{height:calc(100vh - 16px);height:calc(100dvh - 16px);mi
 .pip{position:absolute;z-index:7;left:0;top:0;width:22px;pointer-events:none}.pip svg{display:block;width:100%;overflow:visible}
 .lab-live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 /* the reagent card: the label on the glass, unfolded */
-.rc{position:absolute;z-index:30;width:min(330px,calc(100vw - 32px));border-radius:16px;background:#FFFEFB;color:#1D1C19;box-shadow:0 1px 0 rgba(20,20,10,.08),0 26px 60px -18px rgba(20,20,10,.45);overflow:hidden;transform-origin:var(--ox,50%) var(--oy,100%);animation:rcin .5s var(--spring)}
+.rc{transition-property:none;position:absolute;z-index:30;width:min(330px,calc(100vw - 32px));border-radius:16px;background:#FFFEFB;color:#1D1C19;box-shadow:0 1px 0 rgba(20,20,10,.08),0 26px 60px -18px rgba(20,20,10,.45);overflow:hidden;transform-origin:var(--ox,50%) var(--oy,100%);animation:rcin .5s var(--spring)}
 .rc[hidden]{display:none}
 @keyframes rcin{from{opacity:0;transform:scale(.25) rotate(-6deg)}}
 .rc-h{display:flex;align-items:stretch;gap:14px;padding:14px;background:var(--c)}
@@ -792,13 +792,11 @@ html:not(.reading) .main{height:calc(100vh - 16px);height:calc(100dvh - 16px);mi
 .rc-h h3{align-self:end;margin:0;font:700 25px/1.05 var(--head);letter-spacing:-.01em}
 .rc-x{position:absolute;right:8px;top:8px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center}.rc-x:hover{background:rgba(0,0,0,.1)}
 .rc-x svg{width:16px;height:16px;stroke:currentColor;stroke-width:2;stroke-linecap:round}
-.rc-i{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
-div.rc-i{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:color-mix(in srgb,var(--c) 16%,#FFFEFB);font-size:13px;color:#5E5C55}
-div.rc-i svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linejoin:round}
+.rc-i{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;background:color-mix(in srgb,var(--c) 16%,#FFFEFB)}
 .rc-t{padding:14px 16px 16px}
-.rc .rc-t p{margin:0;font-size:15px;line-height:1.5;color:#1D1C19}
-.rc .rc-t .rc-k{margin-top:10px;font-size:13.5px;color:#5E5C55}
-.rc-k b{color:#1D1C19;font-weight:500}
+.rc ul{margin:0;padding:0;list-style:none;font-size:15px;line-height:1.4}
+.rc li{position:relative;padding:3px 0 3px 19px}
+.rc li::before{content:"";position:absolute;left:1px;top:9px;width:9px;height:9px;border-radius:50%;background:var(--c)}
 .rc-go{display:block;width:100%;margin-top:14px;padding:11px;border-radius:999px;background:#1D1C19;color:#fff;font-weight:500;transition:transform .3s var(--spring)}
 .rc-go:hover{transform:scale(1.02)}
 /* what the reaction makes: a message, ready to send */
@@ -1710,21 +1708,21 @@ const ABOUT={
     {at:'Tech4Dev',t:'Volunteer Mentor, TechGirls Drive',when:'Mar 2025',where:'Nigeria',d:['Mentored girls who are curious about technology, and helped coordinate the TechGirls Drive Advocacy.']},
     {at:'Design Chics',t:'Design Mentor',when:'2024',where:'Mentoring',d:['Mentored the next generation of female designers in Africa.']},
     {at:'Google Developer Group Enugu',t:'Speaker',when:'Dec 2023',where:'Enugu, Nigeria',d:['Gave a talk called “The Role of Psychology in Conversion Rate Optimization”.']}],
-  /* One reagent each. s = symbol on the label, c = colour of the liquid, img = photo for its card (blank shows a placeholder), k = what it contains.
+  /* One reagent each. s = symbol on the label, c = colour of the liquid, img = photo for its card (3:2, blank shows no photo), k = what it contains, one bullet each.
      Order matters: it picks the glassware (see GLASS). */
   skills:[
-    {s:'Ur',t:'User research',c:'#F2C230',img:'',d:'I talk to people and watch them where things actually happen. For one menu app, that meant about 30 diners.',k:'Interviews, stakeholder interviews, surveys, field research, ethnographic studies'},
-    {s:'Sm',t:'Sense-making',c:'#A9D03A',img:'',d:'I sort through everything I heard until the pattern shows, then turn it into one clear problem to solve.',k:'Affinity mapping, thematic analysis, empathy mapping, user personas, problem framing'},
-    {s:'Fa',t:'Facilitation',c:'#F47C3C',img:'',d:'I run sessions where everyone gets to shape the idea. One workshop with six locals in Tērvete gave us 36 ideas.',k:'Co-creation workshops, team discussions, brainstorms, virtual sessions'},
-    {s:'Sd',t:'Service design',c:'#3FBF74',img:'',d:'I map the whole experience, including the people and processes behind it that nobody sees on a screen.',k:'Service blueprints, user journey maps, ecosystem maps, stakeholder mapping'},
-    {s:'St',t:'Strategy',c:'#EC5B56',img:'',d:'I help decide what to build, what comes first and how it can pay for itself.',k:'Product strategy, roadmapping, prioritisation, business cases, competitor analysis'},
-    {s:'Sy',t:'Storytelling',c:'#D764D3',img:'',d:'I turn the work into a story people can follow, whether I’m pitching to a client or speaking to a room.',k:'Client pitches, team presentations, talks'},
-    {s:'Pd',t:'Product design',c:'#8257F5',img:'',d:'I take apps and dashboards from a rough user flow to finished screens that are ready to build.',k:'User flows, wireframes, UI design, information architecture, accessibility'},
-    {s:'Ds',t:'Design systems',c:'#5CC6F2',img:'',d:'I build shared components and rules, so a product stays consistent and a team can move faster.',k:'Component libraries, style guides, variables'},
-    {s:'Pr',t:'Prototyping',c:'#3B8BF5',img:'',d:'I make ideas real early, so people can react to something they can click, hold or walk through.',k:'Digital prototypes, experience prototypes, storyboards, AR with Zapworks'},
-    {s:'Ai',t:'AI-assisted design',c:'#2FC4B2',img:'',d:'I use AI to get from an idea to something that works sooner. My team’s web app for Tērvete was built this way.',k:'Claude Code, Figma Make'},
-    {s:'Te',t:'Testing',c:'#F573AC',img:'',d:'I put designs in front of people before trusting them. One A/B tested ordering flow raised completed orders by 20%.',k:'Usability tests, A/B tests, heuristic evaluation, conversion optimization'},
-    {s:'Wd',t:'Web design',c:'#F9A78F',img:'',d:'I design websites and build them too. More than 80 so far, for clients in different countries.',k:'Framer, Webflow, WordPress'}],
+    {s:'Ur',t:'User research',c:'#F2C230',img:'',k:['Interviews','Stakeholder interviews','Surveys','Field research','Ethnographic studies']},
+    {s:'Sm',t:'Sense-making',c:'#A9D03A',img:'img/skills/sense-making.webp',alt:'A whiteboard with three personas and their needs, habits, goals and pain points on sticky notes',k:['Affinity mapping','Thematic analysis','Empathy mapping','User personas','Problem framing']},
+    {s:'Fa',t:'Facilitation',c:'#F47C3C',img:'img/skills/facilitation.webp',alt:'Ose handing out worksheets at a workshop, beside a whiteboard of sticky notes',k:['Co-creation workshops','Team discussions','Brainstorms','Virtual sessions']},
+    {s:'Sd',t:'Service design',c:'#3FBF74',img:'img/skills/service-design.webp',alt:'A stakeholder map for the park, drawn as rings with sticky notes',k:['Service blueprints','User journey maps','Ecosystem maps','Stakeholder mapping']},
+    {s:'St',t:'Strategy',c:'#EC5B56',img:'',k:['Product strategy','Roadmapping','Prioritisation','Business cases','Competitor analysis']},
+    {s:'Sy',t:'Storytelling',c:'#D764D3',img:'img/skills/storytelling.webp',alt:'Ose presenting with a microphone beside a slide that reads $271B',k:['Client pitches','Team presentations','Talks']},
+    {s:'Pd',t:'Product design',c:'#8257F5',img:'',k:['User flows','Wireframes','UI design','Information architecture','Accessibility']},
+    {s:'Ds',t:'Design systems',c:'#5CC6F2',img:'',k:['Component libraries','Style guides','Variables']},
+    {s:'Pr',t:'Prototyping',c:'#3B8BF5',img:'',k:['Digital prototypes','Experience prototypes','Storyboards','AR with Zapworks']},
+    {s:'Ai',t:'AI-assisted design',c:'#2FC4B2',img:'img/skills/ai-assisted-design.webp',alt:'Ose laughing beside a printed welcome sign for the Tērvete park app',k:['Claude Code','Figma Make']},
+    {s:'Te',t:'Testing',c:'#F573AC',img:'img/skills/testing.webp',alt:'A tester using the app and sticker book beside a cardboard sticker machine',k:['Usability tests','A/B tests','Heuristic evaluation','Conversion optimization']},
+    {s:'Wd',t:'Web design',c:'#F9A78F',img:'',k:['Framer','Webflow','WordPress']}],
   also:'I use Figma (advanced), Adobe Creative Suite, FigJam, Miro, Notion, Obsidian, Zapworks, Framer, Webflow and AI-assisted prototyping (Claude Code, Figma Make). I also have professional proficiency in English and Igbo.',
   links:[['LinkedIn','https://www.linkedin.com/in/callmeose/'],['Medium','https://medium.com/@ezinnepixel']]
 };
@@ -2256,13 +2254,13 @@ function lab(el,skills){
     if(open===i)return hide(true);if(open>=0)vs[open].classList.remove('picked');
     open=i;const k=skills[i],inn=has(i)||coming.has(i);vs[i].classList.add('picked');card.style.setProperty('--c',k.c);sfx.clink(i);
     card.innerHTML=`<div class="rc-h"><div class="rc-s" aria-hidden="true"><small>${i+1}</small><b>${k.s}</b></div><h3 id="rcT">${k.t}</h3></div><button type="button" class="rc-x" aria-label="Close">${X}</button>
-      ${k.img?`<img class="rc-i" src="${k.img}" alt="${k.alt||''}">`:'<div class="rc-i" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="m4 18 5.5-5 3.5 3 3-2.5 4.5 4"/></svg>Image to come</div>'}
-      <div class="rc-t"><p>${k.d}</p><p class="rc-k"><b>Contains:</b> ${k.k}</p><button type="button" class="rc-go">${inn?'Take it out of the flask':'Add it to the flask'}</button></div>`;
+      ${k.img?`<img class="rc-i" src="${k.img}" alt="${k.alt}" width="1200" height="800">`:''}
+      <div class="rc-t"><ul>${k.k.map(x=>`<li>${x}</li>`).join('')}</ul><button type="button" class="rc-go">${inn?'Take it out of the flask':'Add it to the flask'}</button></div>`;
     card.hidden=true;void card.offsetWidth;card.hidden=false;seat();
     card.querySelector('.rc-x').addEventListener('click',()=>hide(true));
     card.querySelector('.rc-go').addEventListener('click',()=>{hide(true);has(i)||coming.has(i)?take(i):pipette(i)});
     card.querySelector('.rc-go').focus({preventScroll:true});
-    const r=card.getBoundingClientRect(),over=r.top<112?r.top-112:r.bottom>innerHeight-12?Math.min(r.bottom-innerHeight+12,r.top-112):0;if(over)scrollBy({top:over,behavior:calm.matches?'auto':'smooth'});
+    const top=el.getBoundingClientRect().top+card.offsetTop,end=top+card.offsetHeight,over=top<112?top-112:end>innerHeight-12?Math.min(end-innerHeight+12,top-112):0;if(over)scrollBy({top:over,behavior:calm.matches?'auto':'smooth'});
   }
   function hide(back){if(open<0)return;const v=vs[open];open=-1;card.hidden=true;v.classList.remove('picked');if(back)v.querySelector('.vs-b').focus({preventScroll:true})}
 
@@ -2325,7 +2323,8 @@ function lab(el,skills){
   const outside=e=>{if(open>=0&&!e.target.closest('.rc,.vs-b'))hide()},esc=e=>{if(e.key==='Escape'&&open>=0){e.stopPropagation();hide(true)}};
   document.addEventListener('click',outside);document.addEventListener('keydown',esc,true);
   const ro=new ResizeObserver(place);ro.observe(el.parentElement);ro.observe(rig);
-  const io=new IntersectionObserver(es=>{seen=es[es.length-1].isIntersecting;if(seen)wake()},{rootMargin:'60px'});io.observe(el);
+  const photos=skills.map(k=>k.img).filter(Boolean);  /* fetched as the bench comes near, so a card opens with its photo */
+  const io=new IntersectionObserver(es=>{seen=es[es.length-1].isIntersecting;if(seen){wake();photos.splice(0).forEach(u=>{new Image().src=u})}},{rootMargin:'60px'});io.observe(el);
   function off(){cancelAnimationFrame(raf);ro.disconnect();io.disconnect();document.removeEventListener('click',outside);document.removeEventListener('keydown',esc,true);labOff=null}
   labOff=off;tell();place();
 }
