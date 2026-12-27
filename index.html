@@ -260,9 +260,12 @@ html:not(.reading) .main{height:calc(100vh - 16px);height:calc(100dvh - 16px);mi
 
 /* ───────── inner pages (framework placeholders) ───────── */
 .page-wrap{max-width:1040px;margin:0 auto;padding:48px 28px 64px}
-/* short sections sit in the middle of the screen, with the same space above and below */
-:is(#v-articles,#v-community) .page-wrap{display:flex;flex-direction:column;justify-content:center;min-height:100%;padding-block:56px}
-:is(#v-articles,#v-community) .page-wrap>*{width:100%}
+/* Articles sits in the middle of the screen, with the same space above and below */
+#v-articles .page-wrap{display:flex;flex-direction:column;justify-content:center;min-height:100%;padding-block:56px}
+#v-articles .page-wrap>*{width:100%}
+/* Community work is only as tall as its envelopes, so the next section starts right under it */
+#v-community{bottom:auto;max-height:100%}
+#v-community .page-wrap{padding-block:56px 48px}
 .ph{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:28px}
 .ph h1{font-size:clamp(32px,4vw,44px);line-height:1.05;letter-spacing:-.01em;margin:0}
 .ph p{margin:10px 0 0;color:var(--ink2);max-width:520px}
@@ -722,6 +725,8 @@ html:not(.reading) .main{height:calc(100vh - 16px);height:calc(100dvh - 16px);mi
 .skc{--lw:clamp(1000px,130vh,1240px);display:flex;max-width:calc(var(--lw) + 32px);min-height:100%;padding-bottom:0;padding-top:clamp(28px,4.5vh,48px)}
 .skc-in{flex:1;display:flex;flex-direction:column;min-width:0}
 .skc h1{margin:0 0 clamp(12px,2vh,20px);font-size:min(clamp(32px,4vw,44px),10vw);line-height:1.05}
+/* lines up with the sections above */
+.skc .ma-work{width:100%;max-width:984px;margin-inline:auto}
 .skc .ma-work p{font-size:16.5px;line-height:1.65;color:var(--ink2)}
 .skc .lab-tip{margin-top:clamp(44px,6.4vh,76px)!important}
 .skc .lab-in{max-width:var(--lw)}
@@ -1830,7 +1835,8 @@ const VIEWS=PAGES.map(p=>document.getElementById('v-'+p.id));
 const idx=id=>PAGES.findIndex(p=>p.id===id);
 /* ═════════ section switching ═════════
    Works like swiping through a photo library: the page stays under your finger, a light flick is enough, and it glides
-   to rest at the speed you let go. The sections on either side are kept ready just off screen, so nothing loads mid-swipe. */
+   to rest at the speed you let go. The sections on either side are kept ready just off screen, so nothing loads mid-swipe.
+   A section can be shorter than the screen (Community work): the next one then shows below it. */
 const pager=(()=>{
   const box=$('#views'),calm=matchMedia('(prefers-reduced-motion:reduce)');
   let at=0,pair=null,p=0,raf=0,busy=false,wait=0,goneAt=-1e4;
@@ -1838,20 +1844,23 @@ const pager=(()=>{
   const edge=d=>{const v=VIEWS[at];return d>0?v.scrollTop>=end(v)-1:v.scrollTop<=0};
   const put=(v,y)=>{if(Math.abs(v.scrollTop-y)>.5)v.scrollTop=y};
   /* p: 0 = the upper section of the pair fills the screen, 1 = the lower one does */
+  let far=1,below=null,belowAt=0;      /* far: how many pixels lie between the pair. below: what shows under a short section */
+  const place=(v,y)=>{v.style.transform=`translate3d(0,${y.toFixed(2)}px,0)`};
   function draw(){
-    const [a,b]=pair,h=H();
-    VIEWS[a].style.transform=`translate3d(0,${(-p*h).toFixed(2)}px,0)`;
-    VIEWS[b].style.transform=`translate3d(0,${((1-p)*h).toFixed(2)}px,0)`;
+    const [a,b]=pair;
+    place(VIEWS[a],-p*far);place(VIEWS[b],(1-p)*far);
+    if(below)place(below,(1-p)*far+belowAt);
   }
   function couple(a,b){
-    pair=[a,b];
-    VIEWS.forEach((v,i)=>{const on=i===a||i===b;v.classList.toggle('moving',on);if(on)v.classList.add('seen')});
+    pair=[a,b];far=VIEWS[a].offsetHeight||H();belowAt=VIEWS[b].offsetHeight;
+    below=belowAt<H()-1&&VIEWS[b+1]||null;if(below)put(below,0);
+    VIEWS.forEach((v,i)=>{const on=i===a||i===b||v===below;v.classList.toggle('moving',on);if(on)v.classList.add('seen')});
   }
   function settle(){
     VIEWS.forEach((v,i)=>{
       const near=Math.abs(i-at)===1;
       v.classList.remove('moving');v.classList.toggle('on',i===at);v.classList.toggle('near',near);v.inert=i!==at;
-      v.style.transform=near?`translate3d(0,${i<at?-100:100}%,0)`:'';
+      v.style.transform=near?`translate3d(0,${i<at?'-100%':VIEWS[at].offsetHeight+'px'},0)`:'';
       if(near){v.classList.add('seen');put(v,i<at?end(v):0)}
     });
     pair=null;busy=false;
@@ -1859,7 +1868,7 @@ const pager=(()=>{
   /* a spring that never overshoots. v is the speed it starts with, in screens per second */
   function glide(to,v=0,W=12.5){
     cancelAnimationFrame(raf);busy=true;
-    const x0=p-to,t0=performance.now(),h=H();
+    const x0=p-to,t0=performance.now(),h=far;
     if(calm.matches||!x0){p=to;draw();return rest()}
     v=x0>0?Math.max(-W*x0,Math.min(v,2)):Math.min(-W*x0,Math.max(v,-2));
     const f=now=>{const t=Math.max(0,now-t0)/1000,x=(x0+(v+W*x0)*t)*Math.exp(-W*t);
@@ -1886,7 +1895,7 @@ const pager=(()=>{
       p=d>0?0:1;couple(Math.min(at,to),Math.max(at,to));put(VIEWS[to],d>0?0:end(VIEWS[to]));
     }
     const down=at===pair[0];
-    p=Math.max(0,Math.min(1,p+d/H()));put(VIEWS[at],down?end(VIEWS[at]):0);
+    p=Math.max(0,Math.min(1,p+d/far));put(VIEWS[at],down?end(VIEWS[at]):0);
     draw();if(pulled()<=0)settle();
     return true;
   }
@@ -1921,7 +1930,7 @@ const pager=(()=>{
     const v=dir*Math.min(3,m*60/H());
     if(notch||calm.matches){may=false;moved=true;step(dir,v);return}
     clearTimeout(wait);
-    if(pull(d)&&pulled()*H()>=30){may=false;moved=true;commit(v)}
+    if(pull(d)&&pulled()*far>=30){may=false;moved=true;commit(v)}
     else wait=setTimeout(()=>{if(pair&&!busy)back()},110);
   },{passive:false});
 
@@ -1946,7 +1955,7 @@ const pager=(()=>{
   function lift(){
     if(ty===null)return;ty=null;if(!pair||busy)return;
     const [t0,y0]=trail[0],[t1,y1]=trail[trail.length-1],v=performance.now()-t1>70||t1-t0<8?0:(y0-y1)/(t1-t0);   /* px per ms */
-    const out=at===pair[0]?v:-v,f=pulled(),px=f*H(),vp=v*1000/H();
+    const out=at===pair[0]?v:-v,f=pulled(),px=f*far,vp=v*1000/far;
     (out>.2&&px>14)||(f>.38&&out>-.1)?commit(vp):back(vp);
   }
   box.addEventListener('touchend',lift);box.addEventListener('touchcancel',lift);
@@ -1961,7 +1970,11 @@ const pager=(()=>{
     if(edge(d)&&Math.abs(d)<1e6){if(!e.repeat&&PAGES[at+Math.sign(d)]){const n=at+Math.sign(d);to(n,true,d<0);setActive(PAGES[n].id)}}
     else v.scrollBy({top:d,behavior:calm.matches||e.repeat?'auto':'smooth'});
   });
-  addEventListener('resize',()=>{if(busy||ty!==null)return;settle()});
+  const refit=()=>{if(!busy&&!pair&&ty===null&&!reading)settle()};
+  addEventListener('resize',refit);
+  const ro=new ResizeObserver(refit);VIEWS.forEach(v=>ro.observe(v));
+  /* a click on the section that shows under a short one goes there */
+  box.addEventListener('click',e=>{if(e.target===box&&!busy&&!pair&&VIEWS[at+1])step(1)});
 
   function to(i,smooth,atEnd){
     clearTimeout(wait);cancelAnimationFrame(raf);
